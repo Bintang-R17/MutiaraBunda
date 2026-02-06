@@ -18,4 +18,30 @@ class Pasien extends Model
         'jenis_kelamin',
         'created_at',
     ];
+
+    /**
+     * Relasi ke tabel tambah_data (history pemeriksaan)
+     */
+    public function pemeriksaan()
+    {
+        return $this->hasMany(Pemeriksaan::class, 'id_pasien', 'id')
+                    ->orderBy('tanggal_periksa', 'desc');
+    }
+
+    /**
+     * Relasi ke visits (sistem bidan)
+     */
+    public function visits()
+    {
+        return $this->hasMany(Visit::class, 'patient_id', 'id')
+                    ->orderBy('waktu_datang', 'desc');
+    }
+
+    /**
+     * Get umur pasien dalam tahun
+     */
+    public function getUmurAttribute(): int
+    {
+        return \Carbon\Carbon::parse($this->tanggal_lahir)->age;
+    }
 }

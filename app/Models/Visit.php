@@ -1,0 +1,115 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+class Visit extends Model
+{
+    protected $fillable = [
+        'patient_id',
+        'bidan_id',
+        'jenis_kunjungan',
+        'waktu_datang',
+        'waktu_selesai',
+        'catatan_singkat',
+        'status',
+    ];
+
+    protected $casts = [
+        'waktu_datang' => 'datetime',
+        'waktu_selesai' => 'datetime',
+    ];
+
+    /**
+     * Relasi ke Pasien
+     */
+    public function patient(): BelongsTo
+    {
+        return $this->belongsTo(Pasien::class, 'patient_id');
+    }
+
+    /**
+     * Relasi ke User (Bidan)
+     */
+    public function bidan(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'bidan_id');
+    }
+
+    /**
+     * Polymorphic relationship - get specific record based on jenis_kunjungan
+     */
+    public function record()
+    {
+        return match($this->jenis_kunjungan) {
+            'hamil' => $this->pregnancyRecord(),
+            'anak' => $this->childRecord(),
+            'imunisasi' => $this->immunizationRecord(),
+            'umum' => $this->generalRecord(),
+            default => null,
+        };
+    }
+
+    /**
+     * Relasi ke Pregnancy Record
+     */
+    public function pregnancyRecord(): HasOne
+    {
+        return $this->hasOne(PregnancyRecord::class);
+    }
+
+    /**
+     * Relasi ke Child Record
+     */
+    public function childRecord(): HasOne
+    {
+        return $this->hasOne(ChildRecord::class);
+    }
+
+    /**
+     * Relasi ke Immunization Record
+     */
+    public function immunizationRecord(): HasOne
+    {
+        return $this->hasOne(ImmunizationRecord::class);
+    }
+
+    /**
+     * Relasi ke General Record
+     */
+    public function generalRecord(): HasOne
+    {
+        return $this->hasOne(GeneralRecord::class);
+    }
+
+    /**
+     * Scope untuk filter berdasarkan jenis kunjungan
+     */
+    public function scopeJenis($query, string $jenis)
+    {
+        return $query->where('jenis_kunjungan', $jenis);
+    }
+
+    /**
+     * Scope untuk kunjungan hari ini
+     */
+    public function scopeToday($query)
+    {
+        return $query->whereDate('waktu_datang', today());
+    }
+
+    /**
+     * Get durasi kunjungan dalam menit
+     */
+    public function getDurationAttribute(): ?int
+    {
+        if (!$this->waktu_selesai) {
+            return null;
+        }
+        
+        return $this->waktu_datang->diffInMinutes($this->waktu_selesai);
+    }
+}

@@ -13,10 +13,9 @@ return new class extends Migration
     {
         Schema::create('obat', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_obat');
-            $table->integer('stok');
+            $table->string('nama', 255);
+            $table->string('jenis_obat', 50);
             $table->decimal('harga', 10, 2);
-            $table->timestamps();
         });
     }
 

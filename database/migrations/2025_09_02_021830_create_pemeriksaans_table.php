@@ -11,14 +11,26 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('pemeriksaans', function (Blueprint $table) {
+        Schema::create('tambah_data', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('pasien_id'); 
-            $table->string('diagnosa');
-            $table->text('catatan')->nullable();
-            $table->timestamps();
+            $table->string('id_pemeriksaan', 20);
+            $table->unsignedBigInteger('id_pasien');
+            $table->dateTime('tanggal_periksa');
+            $table->string('tensi', 20);
+            $table->decimal('suhu', 4, 1);
+            $table->integer('umur');
+            $table->float('tinggi_badan');
+            $table->float('berat_badan');
+            $table->string('nama_pemeriksa', 100);
+            $table->text('diagnosa');
+            $table->text('tindakan');
+            $table->decimal('total_harga', 10, 2);
+            $table->enum('status', ['pending', 'completed']);
 
-            $table->foreign('pasien_id')->references('id')->on('pasiens')->onDelete('cascade');
+            // Index untuk foreign key dari obat_pemeriksaan
+            $table->unique('id_pemeriksaan');
+
+            $table->foreign('id_pasien')->references('id')->on('pasien')->onDelete('cascade');
         });
     }
 
@@ -28,6 +40,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('pemeriksaans');
+        Schema::dropIfExists('tambah_data');
     }
 };

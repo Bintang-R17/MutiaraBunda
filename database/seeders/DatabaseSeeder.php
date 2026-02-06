@@ -12,11 +12,21 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        $this->call([
+            // User Management (harus pertama)
+            UserSeeder::class,
+            
+            // Master Data
+            PasienSeeder::class,
+            ObatSeeder::class,
+            
+            // Transaksi (harus setelah master data)
+            PemeriksaanSeeder::class,
+            ObatPemeriksaanSeeder::class,
+            
+            // Marketing seeders tidak dipanggil disini
+            // (AboutSectionSeeder, FacilitySeeder, ContactSectionSeeder, 
+            // HeroSectionSeeder, ServiceSeeder) - run manually jika diperlukan
+        ]);
     }
 }

@@ -14,9 +14,9 @@ return [
     |
     */
 
-    'title' => 'AdminLTE 3',
+    'title' => 'Mutiara Bunda',
     'title_prefix' => '',
-    'title_postfix' => '',
+    'title_postfix' => ' - Admin Panel',
 
     /*
     |--------------------------------------------------------------------------
@@ -48,7 +48,7 @@ return [
     */
 
     'google_fonts' => [
-        'allowed' => true,
+        'allowed' => false,
     ],
 
     /*
@@ -63,12 +63,12 @@ return [
     |
     */
 
-    'logo' => '<b>Admin</b>LTE',
+    'logo' => '<b>Mutiara</b>Bunda',
     'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
-    'logo_img_class' => 'brand-image img-circle elevation-3',
+    'logo_img_class' => 'brand-image img-circle elevation-0 opacity-75',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',
-    'logo_img_alt' => 'Admin Logo',
+    'logo_img_alt' => 'Mutiara Bunda Logo',
 
     /*
     |--------------------------------------------------------------------------
@@ -196,7 +196,7 @@ return [
     'classes_content_wrapper' => '',
     'classes_content_header' => '',
     'classes_content' => '',
-    'classes_sidebar' => 'sidebar-dark-primary elevation-4',
+    'classes_sidebar' => 'sidebar-light-primary elevation-1',
     'classes_sidebar_nav' => '',
     'classes_topnav' => 'navbar-white navbar-light',
     'classes_topnav_nav' => 'navbar-expand',
@@ -256,8 +256,8 @@ return [
     |
     */
 
-    'use_route_url' => false,
-    'dashboard_url' => 'home',
+    'use_route_url' => true,
+    'dashboard_url' => 'management.dashboard',
     'logout_url' => 'logout',
     'login_url' => 'login',
     'register_url' => 'register',
@@ -301,12 +301,6 @@ return [
     'menu' => [
         // Navbar items:
         [
-            'text' => 'Data Pasien', 'url' => '/pasien', 'icon' => 'fas fa-user-injured',
-        ],
-        [
-            'text' => 'Data Obat', 'url' => '/obat', 'icon' => 'fas fa-user-injured',
-        ],
-        [
             'type' => 'navbar-search',
             'text' => 'search',
             'topnav_right' => true,
@@ -321,82 +315,85 @@ return [
             'type' => 'sidebar-menu-search',
             'text' => 'search',
         ],
+
+        // ===== DASHBOARD =====
+        ['header' => 'Dashboard'],
         [
-            'text' => 'blog',
-            'url' => 'admin/blog',
-            'can' => 'manage-blog',
+            'text' => 'Management',
+            'route' => 'management.dashboard',
+            'icon' => 'fas fa-tachometer-alt',
+            'icon_color' => 'primary',
         ],
         [
-            'text' => 'pages',
-            'url' => 'admin/pages',
-            'icon' => 'far fa-fw fa-file',
-            'label' => 4,
-            'label_color' => 'success',
+            'text' => 'Analytics',
+            'route' => 'management.analytics',
+            'icon' => 'fas fa-chart-bar',
+            'icon_color' => 'primary',
         ],
-        ['header' => 'account_settings'],
+
+        // ===== MARKETING / LANDING PAGE =====
+        ['header' => 'Marketing & Content'],
         [
-            'text' => 'profile',
-            'url' => 'admin/settings',
-            'icon' => 'fas fa-fw fa-user',
-        ],
-        [
-            'text' => 'change_password',
-            'url' => 'admin/settings',
-            'icon' => 'fas fa-fw fa-lock',
+            'text' => 'Hero Section',
+            'route' => 'management.hero.index',
+            'icon' => 'fas fa-star',
+            'icon_color' => 'gray',
         ],
         [
-            'text' => 'multilevel',
-            'icon' => 'fas fa-fw fa-share',
+            'text' => 'Layanan',
+            'route' => 'management.services.index',
+            'icon' => 'fas fa-heart-pulse',
+            'icon_color' => 'gray',
+        ],
+        [
+            'text' => 'About',
+            'route' => 'management.about.index',
+            'icon' => 'fas fa-info-circle',
+            'icon_color' => 'gray',
+        ],
+        [
+            'text' => 'Facilities',
+            'route' => 'management.facilities.index',
+            'icon' => 'fas fa-hospital',
+            'icon_color' => 'gray',
+        ],
+        [
+            'text' => 'Contact',
+            'route' => 'management.contact.index',
+            'icon' => 'fas fa-address-book',
+            'icon_color' => 'gray',
+        ],
+
+        // ===== ADMINISTRASI AREA =====
+        ['header' => 'Administrasi'],
+        [
+            'text' => 'Pasien',
+            'route' => 'administrasi.pasien.index',
+            'icon' => 'fas fa-users',
+            'icon_color' => 'primary',
+        ],
+        [
+            'text' => 'Obat',
+            'route' => 'administrasi.obat.index',
+            'icon' => 'fas fa-pills',
+            'icon_color' => 'primary',
+        ],
+        [
+            'text' => 'Pemeriksaan',
+            'icon' => 'fas fa-clipboard',
+            'icon_color' => 'primary',
             'submenu' => [
                 [
-                    'text' => 'level_one',
-                    'url' => '#',
+                    'text' => 'Daftar Pemeriksaan',
+                    'route' => 'administrasi.pemeriksaan.index',
+                    'icon' => 'fas fa-list',
                 ],
                 [
-                    'text' => 'level_one',
-                    'url' => '#',
-                    'submenu' => [
-                        [
-                            'text' => 'level_two',
-                            'url' => '#',
-                        ],
-                        [
-                            'text' => 'level_two',
-                            'url' => '#',
-                            'submenu' => [
-                                [
-                                    'text' => 'level_three',
-                                    'url' => '#',
-                                ],
-                                [
-                                    'text' => 'level_three',
-                                    'url' => '#',
-                                ],
-                            ],
-                        ],
-                    ],
-                ],
-                [
-                    'text' => 'level_one',
-                    'url' => '#',
+                    'text' => 'Tambah Baru',
+                    'route' => 'administrasi.pemeriksaan.create',
+                    'icon' => 'fas fa-plus',
                 ],
             ],
-        ],
-        ['header' => 'labels'],
-        [
-            'text' => 'important',
-            'icon_color' => 'red',
-            'url' => '#',
-        ],
-        [
-            'text' => 'warning',
-            'icon_color' => 'yellow',
-            'url' => '#',
-        ],
-        [
-            'text' => 'information',
-            'icon_color' => 'cyan',
-            'url' => '#',
         ],
     ],
 
@@ -435,6 +432,21 @@ return [
     */
 
     'plugins' => [
+        'CustomAdminLTE' => [
+            'active' => true,
+            'files' => [
+                [
+                    'type' => 'css',
+                    'asset' => true,
+                    'location' => 'css/adminlte-custom.css',
+                ],
+                [
+                    'type' => 'js',
+                    'asset' => true,
+                    'location' => 'js/dark-mode-toggle.js',
+                ],
+            ],
+        ],
         'Datatables' => [
             'active' => false,
             'files' => [
