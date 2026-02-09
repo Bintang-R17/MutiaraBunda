@@ -88,7 +88,6 @@
                     <option value="umum">Konsultasi Umum</option>
                     <option value="hamil">Ibu Hamil (ANC)</option>
                     <option value="anak">Tumbuh Kembang Anak</option>
-                    <option value="imunisasi">Imunisasi</option>
                 </select>
                 <small class="form-text text-muted">Form akan berubah sesuai jenis kunjungan yang dipilih</small>
             </div>
@@ -179,7 +178,7 @@
                 </h5>
                 
                 <div class="alert alert-info">
-                    <strong>Info:</strong> Tensi & Berat Badan sudah terisi di atas. Tambahkan data khusus kehamilan di bawah.
+                    <strong>Info:</strong> Keluhan, Tensi & Berat Badan sudah terisi di atas. Tambahkan data khusus kehamilan di bawah.
                 </div>
                 
                 <div class="row">
@@ -197,18 +196,6 @@
                                    class="form-control" step="0.1" placeholder="Opsional">
                         </div>
                     </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="keluhan_hamil">Keluhan Ibu Hamil</label>
-                    <textarea name="keluhan_hamil" id="keluhan_hamil" class="form-control" rows="2" 
-                              placeholder="Keluhan khusus kehamilan (mual, pusing, dll)"></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="tindakan_saran_hamil">Tindakan & Saran <span class="text-danger">*</span></label>
-                    <textarea name="tindakan_saran_hamil" id="tindakan_saran_hamil" class="form-control" rows="3" 
-                              placeholder="Saran untuk ibu hamil"></textarea>
                 </div>
             </div>
 
@@ -233,50 +220,6 @@
                     <label for="tindakan_edukasi">Tindakan & Edukasi <span class="text-danger">*</span></label>
                     <textarea name="tindakan_edukasi" id="tindakan_edukasi" class="form-control" rows="3" 
                               placeholder="Tindakan yang dilakukan dan edukasi untuk orang tua"></textarea>
-                </div>
-            </div>
-
-            {{-- SECTION IMUNISASI --}}
-            <div id="section-imunisasi" class="dynamic-section" style="display: none;">
-                <hr class="my-4">
-                <h5 class="mb-3 text-success">
-                    <x-heroicon name="shield-check" class="w-5 h-5 inline-block" /> Data Imunisasi
-                </h5>
-                
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label for="jenis_imunisasi">Jenis Imunisasi <span class="text-danger">*</span></label>
-                            <select name="jenis_imunisasi" id="jenis_imunisasi" class="form-control">
-                                <option value="">-- Pilih Jenis --</option>
-                                <option value="BCG">BCG</option>
-                                <option value="Hepatitis B">Hepatitis B</option>
-                                <option value="Polio">Polio</option>
-                                <option value="DPT">DPT</option>
-                                <option value="Campak">Campak</option>
-                                <option value="MMR">MMR</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label for="dosis_ke">Dosis Ke- <span class="text-danger">*</span></label>
-                            <input type="number" name="dosis_ke" id="dosis_ke" 
-                                   class="form-control" min="1" max="5" value="1">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="lokasi_suntik">Lokasi Suntik</label>
-                    <input type="text" name="lokasi_suntik" id="lokasi_suntik" 
-                           class="form-control" placeholder="Contoh: Lengan kiri, Paha kanan">
-                </div>
-
-                <div class="form-group">
-                    <label for="catatan_reaksi">Catatan & Reaksi</label>
-                    <textarea name="catatan_reaksi" id="catatan_reaksi" class="form-control" rows="3" 
-                              placeholder="Catat reaksi alergi atau efek samping jika ada"></textarea>
                 </div>
             </div>
 
@@ -358,13 +301,10 @@ $(document).ready(function() {
         // Show specific section and set required fields
         if (jenis === 'hamil') {
             $('#section-hamil').show();
-            $('#usia_kehamilan, #tindakan_saran_hamil').prop('required', true);
+            $('#usia_kehamilan').prop('required', true);
         } else if (jenis === 'anak') {
             $('#section-anak').show();
             $('#tindakan_edukasi').prop('required', true);
-        } else if (jenis === 'imunisasi') {
-            $('#section-imunisasi').show();
-            $('#jenis_imunisasi, #dosis_ke').prop('required', true);
         }
     });
 

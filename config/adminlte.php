@@ -373,6 +373,12 @@ return [
             'icon_color' => 'primary',
         ],
         [
+            'text' => 'Bayi',
+            'route' => 'administrasi.bayi.index',
+            'icon' => 'fas fa-baby',
+            'icon_color' => 'pink',
+        ],
+        [
             'text' => 'Obat',
             'route' => 'administrasi.obat.index',
             'icon' => 'fas fa-pills',
@@ -391,6 +397,23 @@ return [
                 [
                     'text' => 'Tambah Baru',
                     'route' => 'administrasi.pemeriksaan.create',
+                    'icon' => 'fas fa-plus',
+                ],
+            ],
+        ],
+        [
+            'text' => 'Imunisasi',
+            'icon' => 'fas fa-syringe',
+            'icon_color' => 'success',
+            'submenu' => [
+                [
+                    'text' => 'Daftar Imunisasi',
+                    'route' => 'administrasi.imunisasi.index',
+                    'icon' => 'fas fa-list',
+                ],
+                [
+                    'text' => 'Registrasi Baru',
+                    'route' => 'administrasi.imunisasi.create',
                     'icon' => 'fas fa-plus',
                 ],
             ],

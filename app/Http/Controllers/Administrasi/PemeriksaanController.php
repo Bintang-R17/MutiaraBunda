@@ -46,8 +46,6 @@ class PemeriksaanController extends Controller
             // Validasi kondisional untuk jenis kunjungan
             'usia_kehamilan'      => 'required_if:jenis_kunjungan,hamil|nullable|integer|min:1|max:42',
             'tinggi_fundus'       => 'nullable|numeric|min:0',
-            'keluhan_hamil'       => 'nullable|string',
-            'tindakan_saran_hamil' => 'required_if:jenis_kunjungan,hamil|nullable|string',
             
             'keluhan_anak'        => 'nullable|string',
             'tindakan_edukasi'    => 'required_if:jenis_kunjungan,anak|nullable|string',
@@ -69,7 +67,6 @@ class PemeriksaanController extends Controller
             'nama_pemeriksa.min' => 'Nama pemeriksa minimal 3 karakter',
             
             'usia_kehamilan.required_if' => 'Usia kehamilan wajib diisi untuk kunjungan ibu hamil',
-            'tindakan_saran_hamil.required_if' => 'Tindakan & saran wajib diisi untuk kunjungan ibu hamil',
             
             'tindakan_edukasi.required_if' => 'Tindakan & edukasi wajib diisi untuk kunjungan anak',
             
@@ -141,7 +138,8 @@ class PemeriksaanController extends Controller
                 // 3. SIMPAN RECORD SPESIFIK SESUAI JENIS KUNJUNGAN
                 $this->saveVisitRecord($visit, $validated['jenis_kunjungan'], $validated);
 
-                return redirect()->route('administrasi.pemeriksaan.index')
+                // Redirect ke halaman print setelah berhasil menyimpan
+                return redirect()->route('administrasi.pemeriksaan.print', $pemeriksaan->id_pemeriksaan)
                     ->with('success', 'Pendaftaran pemeriksaan berhasil! ID: ' . $idPemeriksaan);
             });
         } catch (\Illuminate\Database\QueryException $e) {
@@ -169,11 +167,11 @@ class PemeriksaanController extends Controller
                 PregnancyRecord::create([
                     'visit_id' => $visit->id,
                     'usia_kehamilan' => $data['usia_kehamilan'],
-                    'tekanan_darah' => $data['tensi'] ?? '-',  // Gunakan tensi dari form utama
+                    'tekanan_darah' => $data['tensi'] ?? '-',
                     'berat_badan' => $data['berat_badan'] ?? 0,
                     'tinggi_fundus' => $data['tinggi_fundus'] ?? null,
-                    'keluhan_utama' => $data['keluhan_hamil'] ?? null,
-                    'tindakan_saran' => $data['tindakan_saran_hamil'],
+                    'keluhan_utama' => $data['diagnosa'], // Gunakan keluhan dari form utama
+                    'tindakan_saran' => null, // Akan diisi setelah pemeriksaan dokter
                 ]);
                 break;
 
@@ -385,8 +383,30 @@ class PemeriksaanController extends Controller
     // Print PDF pemeriksaan
     public function print(Pemeriksaan $pemeriksaan)
     {
-        // Contoh: gunakan view 'pemeriksaan.pdf' (buat jika belum ada)
-        // return PDF::loadView('pemeriksaan.pdf', compact('pemeriksaan'))->stream();
-        return view('Receptionist.pemeriksaan.pdf', compact('pemeriksaan'));
+        // Load relasi pasien
+        $pemeriksaan->load('pasien');
+        
+        // Load visit data jika ada
+        $visit = Visit::where('patient_id', $pemeriksaan->id_pasien)
+                     ->whereDate('waktu_datang', $pemeriksaan->tanggal_periksa)
+                     ->with(['pregnancyRecord', 'childRecord', 'immunizationRecord', 'generalRecord'])
+                     ->first();
+        
+        // Get specific record based on jenis kunjungan (default umum jika tidak ada)
+        $visitRecord = null;
+        $jenisKunjungan = 'umum';
+        
+        if ($visit) {
+            $jenisKunjungan = $visit->jenis_kunjungan;
+            $visitRecord = match($visit->jenis_kunjungan) {
+                'hamil' => $visit->pregnancyRecord,
+                'anak' => $visit->childRecord,
+                'imunisasi' => $visit->immunizationRecord,
+                'umum' => $visit->generalRecord,
+                default => null,
+            };
+        }
+        
+        return view('Receptionist.pemeriksaan.print', compact('pemeriksaan', 'visit', 'visitRecord', 'jenisKunjungan'));
     }
 }

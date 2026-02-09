@@ -5,6 +5,8 @@ use App\Http\Controllers\LandingPageController;
 use App\Http\Controllers\Administrasi\ObatController;
 use App\Http\Controllers\Administrasi\PasienController;
 use App\Http\Controllers\Administrasi\PemeriksaanController;
+use App\Http\Controllers\Administrasi\ImmunizationController;
+use App\Http\Controllers\Administrasi\BabyController;
 use App\Http\Controllers\VisitController;
 use App\Http\Controllers\Management\DashboardController;
 use App\Http\Controllers\Management\AnalyticsController;
@@ -51,14 +53,26 @@ Route::prefix('administrasi')->name('administrasi.')->group(function () {
     // Obat Management
     Route::resource('obat', ObatController::class);
 
+    // Bayi Management
+    Route::resource('bayi', BabyController::class);
+
     // Pemeriksaan Management
     Route::resource('pemeriksaan', PemeriksaanController::class);
     Route::get('pemeriksaan/{pemeriksaan}/print', [PemeriksaanController::class, 'print'])
         ->name('pemeriksaan.print');
 
+    // Imunisasi Management
+    Route::resource('imunisasi', ImmunizationController::class);
+    Route::get('imunisasi/{imunisasi}/proses', [ImmunizationController::class, 'proses'])
+        ->name('imunisasi.proses');
+    Route::put('imunisasi/{imunisasi}/proses', [ImmunizationController::class, 'updateProses'])
+        ->name('imunisasi.updateProses');
+
     // AJAX Routes
     Route::get('ajax/pasien-search', [PasienController::class, 'searchAjax'])
         ->name('ajax.pasien-search');
+    Route::get('ajax/bayi-search', [BabyController::class, 'searchAjax'])
+        ->name('ajax.bayi-search');
 });
 
 // ============================================
