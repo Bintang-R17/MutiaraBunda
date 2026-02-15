@@ -12,20 +12,23 @@ class HeroSectionSeeder extends Seeder
      */
     public function run(): void
     {
-        HeroSection::create([
-            'title' => 'Kesehatan Keluarga Anda',
-            'highlighted_text' => 'Prioritas Kami',
-            'description' => 'Klinik Mutiara Bunda memberikan pelayanan kesehatan terbaik dengan pendekatan holistik, didukung oleh tim medis profesional dan fasilitas modern untuk kenyamanan Anda.',
-            'primary_button_text' => 'Layanan Kami',
-            'primary_button_link' => '#layanan',
-            'secondary_button_text' => 'Hubungi Sekarang',
-            'secondary_button_link' => 'tel:+6285725594681',
-            'badge_1_text' => 'Berpengalaman 10+ th',
-            'badge_2_text' => 'Fasilitas Modern',
-            'hero_image' => null,
-            'clinic_experience' => '10+ tahun',
-            'doctors_count' => 10,
-            'is_active' => true,
-        ]);
+        HeroSection::updateOrCreate(
+            ['id' => 1],
+            [
+                'title' => 'Kesehatan Keluarga Anda',
+                'highlighted_text' => 'Prioritas Kami',
+                'description' => 'Klinik Mutiara Bunda memberikan pelayanan kesehatan terbaik dengan pendekatan holistik, didukung oleh tim medis profesional dan fasilitas modern untuk kenyamanan Anda dan keluarga.',
+                'primary_button_text' => 'Lihat Layanan',
+                'primary_button_link' => '#layanan',
+                'secondary_button_text' => 'Hubungi Kami',
+                'secondary_button_link' => '#kontak',
+                'badge_1_text' => 'Berpengalaman 14+ Tahun',
+                'badge_2_text' => 'Fasilitas Modern & Lengkap',
+                'hero_image' => 'assets/images/hero/hero-doctor.jpg',
+                'clinic_experience' => '14+ tahun',
+                'doctors_count' => 12,
+                'is_active' => true,
+            ]
+        );
     }
 }

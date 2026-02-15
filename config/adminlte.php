@@ -363,6 +363,12 @@ return [
             'icon' => 'fas fa-address-book',
             'icon_color' => 'gray',
         ],
+        [
+            'text' => 'Site Settings',
+            'route' => 'management.site-settings.index',
+            'icon' => 'fas fa-cog',
+            'icon_color' => 'gray',
+        ],
 
         // ===== ADMINISTRASI AREA =====
         ['header' => 'Administrasi'],

@@ -3,12 +3,18 @@
     <div class="container">
         <!-- Brand -->
         <a class="navbar-brand d-flex align-items-center" href="{{ url('/') }}">            
-            <img src="{{ asset('assets/images/logo.png') }}" alt="Logo Mutiara Bunda" class="d-inline-block align-top logo-img me-2">
+            @if($siteSetting && $siteSetting->logo_path)
+                <img src="{{ asset($siteSetting->logo_path) }}" alt="{{ $siteSetting->site_name }}" class="logo-img me-2" style="height: 50px; width: auto;">
+            @else
+                <i class="fas fa-hospital text-primary me-2" style="font-size: 2rem;"></i>
+            @endif
             <div class="brand-text">
-                <span class="fw-bold">{{ config('app.clinic_name', 'Mutiara Bunda') }}</span>
-                <small class="d-block text-muted" style="font-size: 0.7rem; line-height: 1">
-                    {{ config('app.clinic_subtitle', 'Praktek Mandiri Bidan') }}
-                </small>
+                <span class="fw-bold">{{ $siteSetting->site_name ?? 'Klinik Mutiara Bunda' }}</span>
+                @if($siteSetting && $siteSetting->site_subtitle)
+                    <small class="d-block text-muted" style="font-size: 0.7rem; line-height: 1">
+                        {{ $siteSetting->site_subtitle }}
+                    </small>
+                @endif
             </div>
         </a>
 

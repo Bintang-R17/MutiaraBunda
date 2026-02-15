@@ -24,9 +24,14 @@ class DatabaseSeeder extends Seeder
             PemeriksaanSeeder::class,
             ObatPemeriksaanSeeder::class,
             
-            // Marketing seeders tidak dipanggil disini
-            // (AboutSectionSeeder, FacilitySeeder, ContactSectionSeeder, 
-            // HeroSectionSeeder, ServiceSeeder) - run manually jika diperlukan
+            // Landing Page Sections
+            SiteSettingSeeder::class,
+            HeroSectionSeeder::class,
+            AboutSectionSeeder::class,
+            ServiceSeeder::class,
+            FacilitySeeder::class,
+            ContactSectionSeeder::class,
+            TestimonialSeeder::class,
         ]);
     }
 }

@@ -12,19 +12,22 @@ class AboutSectionSeeder extends Seeder
      */
     public function run(): void
     {
-        AboutSection::create([
-            'title' => 'Tentang Klinik Mutiara Bunda',
-            'lead_text' => 'Didirikan pada tahun 2010, Klinik Mutiara Bunda berkomitmen untuk memberikan layanan kesehatan terbaik bagi masyarakat.',
-            'description' => 'Dengan tim dokter dan tenaga medis yang berpengalaman, kami menyediakan layanan kesehatan yang komprehensif dalam lingkungan yang nyaman dan modern. Kami terus mengembangkan fasilitas dan layanan untuk memenuhi kebutuhan kesehatan pasien kami.',
-            'image_path' => null,
-            'patients_count' => 1000,
-            'doctors_count' => 10,
-            'experience_years' => 15,
-            'service_24h' => true,
-            'professional_team' => true,
-            'modern_equipment' => true,
-            'clean_environment' => true,
-            'is_active' => true,
-        ]);
+        AboutSection::updateOrCreate(
+            ['id' => 1],
+            [
+                'title' => 'Tentang Klinik Mutiara Bunda',
+                'lead_text' => 'Klinik Mutiara Bunda adalah klinik kesehatan terpercaya yang telah melayani masyarakat Boyolali dan sekitarnya sejak tahun 2010.',
+                'description' => 'Dengan tim dokter dan tenaga medis profesional yang berpengalaman, kami menyediakan layanan kesehatan komprehensif mulai dari pemeriksaan umum, kesehatan ibu dan anak, hingga layanan gawat darurat 24 jam. Fasilitas modern dan lingkungan yang bersih serta nyaman menjadi prioritas kami untuk memberikan pelayanan kesehatan terbaik bagi Anda dan keluarga.',
+                'image_path' => 'assets/images/about/klinik-depan.jpg',
+                'patients_count' => 5000,
+                'doctors_count' => 12,
+                'experience_years' => 14,
+                'service_24h' => true,
+                'professional_team' => true,
+                'modern_equipment' => true,
+                'clean_environment' => true,
+                'is_active' => true,
+            ]
+        );
     }
 }

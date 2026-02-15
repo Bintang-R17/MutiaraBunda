@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\Marketing\FacilityController;
 use App\Http\Controllers\Admin\Marketing\ContactSectionController;
 use App\Http\Controllers\Admin\Marketing\HeroSectionController;
 use App\Http\Controllers\Admin\Marketing\ServiceController;
+use App\Http\Controllers\Admin\Marketing\SiteSettingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -147,6 +148,18 @@ Route::prefix('management')->name('management.')->group(function () {
             Route::put('/{service}', [ServiceController::class, 'update'])->name('update');
             Route::delete('/{service}', [ServiceController::class, 'destroy'])->name('destroy');
             Route::patch('/{service}/toggle-active', [ServiceController::class, 'toggleActive'])->name('toggle-active');
+        });
+
+        // Site Settings
+        Route::prefix('site-settings')->name('site-settings.')->group(function () {
+            Route::get('/', [SiteSettingController::class, 'index'])->name('index');
+            Route::get('/create', [SiteSettingController::class, 'create'])->name('create');
+            Route::post('/', [SiteSettingController::class, 'store'])->name('store');
+            Route::get('/{siteSetting}', [SiteSettingController::class, 'show'])->name('show');
+            Route::get('/{siteSetting}/edit', [SiteSettingController::class, 'edit'])->name('edit');
+            Route::put('/{siteSetting}', [SiteSettingController::class, 'update'])->name('update');
+            Route::delete('/{siteSetting}', [SiteSettingController::class, 'destroy'])->name('destroy');
+            Route::patch('/{siteSetting}/toggle-active', [SiteSettingController::class, 'toggleActive'])->name('toggle-active');
         });
     });
 

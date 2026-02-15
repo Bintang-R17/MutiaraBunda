@@ -12,22 +12,26 @@ class ContactSectionSeeder extends Seeder
      */
     public function run(): void
     {
-        ContactSection::create([
-            'title' => 'Hubungi Kami',
-            'description' => 'Kami siap membantu menjawab pertanyaan Anda dan memberikan informasi yang dibutuhkan tentang layanan kesehatan kami.',
-            'address' => 'Kopen, Teras, Boyolali, Jawa Tengah',
-            'phone' => '+6285725594681',
-            'phone_alt' => null,
-            'email' => 'info@mutiarabunda.com',
-            'email_alt' => null,
-            'whatsapp' => '+6285725594681',
-            'operating_hours' => 'Senin - Minggu: 24 Jam',
-            'social_media' => [
-                'facebook' => 'https://facebook.com/mutiarabunda',
-                'instagram' => 'https://instagram.com/mutiarabunda',
-                'twitter' => 'https://twitter.com/mutiarabunda',
-            ],
-            'is_active' => true,
-        ]);
+        ContactSection::updateOrCreate(
+            ['id' => 1],
+            [
+                'title' => 'Hubungi Kami',
+                'description' => 'Kami siap melayani Anda 24 jam setiap hari. Jangan ragu untuk menghubungi kami jika Anda memiliki pertanyaan atau membutuhkan bantuan medis.',
+                'address' => 'Jl. Raya Kopen, Kopen, Teras, Boyolali, Jawa Tengah 57372',
+                'phone' => '+6285725594681',
+                'phone_alt' => '(0276) 123456',
+                'email' => 'info@klinik-mutiarabunda.com',
+                'email_alt' => 'admin@klinik-mutiarabunda.com',
+                'whatsapp' => '+6285725594681',
+                'operating_hours' => 'Senin - Minggu: 24 Jam (Buka Setiap Hari)',
+                'social_media' => [
+                    'facebook' => 'https://facebook.com/klinikmutiarabunda',
+                    'instagram' => 'https://instagram.com/klinik.mutiarabunda',
+                    'twitter' => 'https://twitter.com/mutiarabunda',
+                    'youtube' => 'https://youtube.com/@klinikmutiarabunda',
+                ],
+                'is_active' => true,
+            ]
+        );
     }
 }

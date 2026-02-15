@@ -5,12 +5,14 @@
             <!-- Brand Section -->
             <div class="col-lg-4">
                 <div class="d-flex align-items-center mb-3">
-                    <a href="#" class="d-block">
-                        <img src="{{ asset('assets/images/logo.png') }}" class="logo-img" alt="{{ config('app.clinic_name') }}">
-                    </a>
+                    @if($siteSetting && $siteSetting->logo_path)
+                        <img src="{{ asset($siteSetting->logo_path) }}" alt="{{ $siteSetting->site_name }}" class="logo-img" style="height: 60px; width: auto;">
+                    @else
+                        <i class="fas fa-hospital text-white" style="font-size: 3rem;"></i>
+                    @endif
                 </div>
                 <p class="mb-4">
-                    {{ config('app.clinic_motto', 'Melayani dengan hati untuk kesehatan yang lebih baik bagi masyarakat Indonesia.') }}
+                    {{ $siteSetting->footer_text ?? 'Melayani dengan hati untuk kesehatan yang lebih baik bagi masyarakat Indonesia.' }}
                 </p>
                 <div class="social-icons">
                     @if(config('app.social.facebook'))
