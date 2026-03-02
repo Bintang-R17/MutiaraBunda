@@ -136,8 +136,8 @@ return [
     'usermenu_enabled' => true,
     'usermenu_header' => false,
     'usermenu_header_class' => 'bg-primary',
-    'usermenu_image' => false,
-    'usermenu_desc' => false,
+    'usermenu_image' => true,
+    'usermenu_desc' => true,
     'usermenu_profile_url' => false,
 
     /*
@@ -154,7 +154,7 @@ return [
 
     'layout_topnav' => null,
     'layout_boxed' => null,
-    'layout_fixed_sidebar' => null,
+    'layout_fixed_sidebar' => true,
     'layout_fixed_navbar' => null,
     'layout_fixed_footer' => null,
     'layout_dark_mode' => null,
@@ -319,112 +319,112 @@ return [
         // ===== DASHBOARD =====
         ['header' => 'Dashboard'],
         [
-            'text' => 'Management',
+            'text' => 'Management & Analytics',
             'route' => 'management.dashboard',
             'icon' => 'fas fa-tachometer-alt',
             'icon_color' => 'primary',
         ],
-        [
-            'text' => 'Analytics',
-            'route' => 'management.analytics',
-            'icon' => 'fas fa-chart-bar',
-            'icon_color' => 'primary',
-        ],
 
-        // ===== MARKETING / LANDING PAGE =====
-        ['header' => 'Marketing & Content'],
+        // ===== PELAYANAN CLINIC =====
+        ['header' => 'Pelayanan & Medis'],
         [
-            'text' => 'Hero Section',
-            'route' => 'management.hero.index',
-            'icon' => 'fas fa-star',
-            'icon_color' => 'gray',
-        ],
-        [
-            'text' => 'Layanan',
-            'route' => 'management.services.index',
-            'icon' => 'fas fa-heart-pulse',
-            'icon_color' => 'gray',
-        ],
-        [
-            'text' => 'About',
-            'route' => 'management.about.index',
-            'icon' => 'fas fa-info-circle',
-            'icon_color' => 'gray',
-        ],
-        [
-            'text' => 'Facilities',
-            'route' => 'management.facilities.index',
-            'icon' => 'fas fa-hospital',
-            'icon_color' => 'gray',
-        ],
-        [
-            'text' => 'Contact',
-            'route' => 'management.contact.index',
-            'icon' => 'fas fa-address-book',
-            'icon_color' => 'gray',
-        ],
-        [
-            'text' => 'Site Settings',
-            'route' => 'management.site-settings.index',
-            'icon' => 'fas fa-cog',
-            'icon_color' => 'gray',
-        ],
-
-        // ===== ADMINISTRASI AREA =====
-        ['header' => 'Administrasi'],
-        [
-            'text' => 'Pasien',
-            'route' => 'administrasi.pasien.index',
-            'icon' => 'fas fa-users',
-            'icon_color' => 'primary',
-        ],
-        [
-            'text' => 'Bayi',
-            'route' => 'administrasi.bayi.index',
-            'icon' => 'fas fa-baby',
-            'icon_color' => 'pink',
-        ],
-        [
-            'text' => 'Obat',
-            'route' => 'administrasi.obat.index',
-            'icon' => 'fas fa-pills',
-            'icon_color' => 'primary',
-        ],
-        [
-            'text' => 'Pemeriksaan',
-            'icon' => 'fas fa-clipboard',
+            'text' => 'Layanan Pasien',
+            'icon' => 'fas fa-user-injured',
             'icon_color' => 'primary',
             'submenu' => [
                 [
-                    'text' => 'Daftar Pemeriksaan',
-                    'route' => 'administrasi.pemeriksaan.index',
-                    'icon' => 'fas fa-list',
+                    'text' => 'Data Pasien',
+                    'route' => 'administrasi.pasien.index',
+                    'icon' => 'fas fa-users',
                 ],
                 [
-                    'text' => 'Tambah Baru',
+                    'text' => 'Daftar Pemeriksaan',
+                    'route' => 'administrasi.pemeriksaan.index',
+                    'icon' => 'fas fa-clipboard-list',
+                ],
+                [
+                    'text' => 'Pemeriksaan Baru',
                     'route' => 'administrasi.pemeriksaan.create',
-                    'icon' => 'fas fa-plus',
+                    'icon' => 'fas fa-plus-circle',
                 ],
             ],
         ],
         [
-            'text' => 'Imunisasi',
-            'icon' => 'fas fa-syringe',
-            'icon_color' => 'success',
+            'text' => 'Layanan Ibu & Anak',
+            'icon' => 'fas fa-baby-carriage',
+            'icon_color' => 'pink',
             'submenu' => [
+                [
+                    'text' => 'Data Bayi',
+                    'route' => 'administrasi.bayi.index',
+                    'icon' => 'fas fa-baby',
+                ],
                 [
                     'text' => 'Daftar Imunisasi',
                     'route' => 'administrasi.imunisasi.index',
-                    'icon' => 'fas fa-list',
+                    'icon' => 'fas fa-shield-virus',
                 ],
                 [
-                    'text' => 'Registrasi Baru',
+                    'text' => 'Registrasi Imunisasi',
                     'route' => 'administrasi.imunisasi.create',
                     'icon' => 'fas fa-plus',
                 ],
             ],
         ],
+        [
+            'text' => 'Apotek & Obat',
+            'route' => 'administrasi.obat.index',
+            'icon' => 'fas fa-pills',
+            'icon_color' => 'success',
+        ],
+
+        // ===== MARKETING / LANDING PAGE =====
+        ['header' => 'Marketing & Website'],
+        [
+            'text' => 'Web Management',
+            'icon' => 'fas fa-globe',
+            'icon_color' => 'info',
+            'submenu' => [
+                [
+                    'text' => 'Hero Section',
+                    'route' => 'management.hero.index',
+                    'icon' => 'fas fa-star',
+                ],
+                [
+                    'text' => 'Layanan Kami',
+                    'route' => 'management.services.index',
+                    'icon' => 'fas fa-heart-pulse',
+                ],
+                [
+                    'text' => 'Tentang Kami',
+                    'route' => 'management.about.index',
+                    'icon' => 'fas fa-info-circle',
+                ],
+                [
+                    'text' => 'Fasilitas',
+                    'route' => 'management.facilities.index',
+                    'icon' => 'fas fa-hospital',
+                ],
+                [
+                    'text' => 'Tim Bidan',
+                    'route' => 'management.marketing.team.index',
+                    'icon' => 'fas fa-user-nurse',
+                ],
+                [
+                    'text' => 'Hubungi Kami',
+                    'route' => 'management.contact.index',
+                    'icon' => 'fas fa-address-book',
+                ],
+                [
+                    'text' => 'Site Settings',
+                    'route' => 'management.site-settings.index',
+                    'icon' => 'fas fa-cog',
+                ],
+            ],
+        ],
+
     ],
+
 
     /*
     |--------------------------------------------------------------------------

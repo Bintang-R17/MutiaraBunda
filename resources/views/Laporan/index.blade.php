@@ -1,0 +1,128 @@
+@extends('adminlte::page')
+
+@section('title', 'Report Center')
+
+@section('content_header')
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Report Center</h1>
+        <p class="text-muted mb-0 small">Pilih jenis laporan yang ingin Anda akses</p>
+    </div>
+    <div>
+        <a href="{{ route('management.dashboard') }}" class="btn btn-outline-secondary btn-sm shadow-sm">
+            <i class="fas fa-chart-line mr-1"></i> Kembali ke Dashboard
+        </a>
+    </div>
+</div>
+@stop
+
+@section('content')
+
+<div class="row">
+    {{-- LAPORAN TERINTEGRASI (UTAMA) --}}
+    <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="icon-box bg-primary-light rounded-lg p-3 mr-3">
+                        <i class="fas fa-layer-group text-primary fa-2x"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-weight-bold text-gray-900 mb-1">Laporan Terintegrasi</h4>
+                        <span class="badge badge-success px-2 py-1" style="font-size: 0.7rem;">KOMPREHENSIF</span>
+                    </div>
+                </div>
+                
+                <p class="text-muted mb-4">
+                    Gabungan data identitas pasien, rekam medis klinis, dan rincian transaksi dalam satu tabel yang dapat ditarik ke Excel.
+                </p>
+
+                <div class="features mb-4">
+                    <div class="small text-muted mb-2"><i class="fas fa-check text-success mr-2"></i> Data Pasien & NIK Terenkripsi</div>
+                    <div class="small text-muted mb-2"><i class="fas fa-check text-success mr-2"></i> Diagnosa & Rincian Obat</div>
+                    <div class="small text-muted"><i class="fas fa-check text-success mr-2"></i> Export Excel Langsung</div>
+                </div>
+
+                <a href="{{ route('administrasi.laporan.comprehensive') }}" class="btn btn-primary btn-block py-2 font-weight-bold">
+                    <i class="fas fa-table mr-2"></i> BUKA LAPORAN
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {{-- LAPORAN KEUANGAN --}}
+    <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="icon-box bg-success-light rounded-lg p-3 mr-3">
+                        <i class="fas fa-wallet text-success fa-2x"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-weight-bold text-gray-900 mb-1">Laporan Keuangan</h4>
+                        <span class="badge badge-info px-2 py-1" style="font-size: 0.7rem;">FINANCE</span>
+                    </div>
+                </div>
+                
+                <p class="text-muted mb-4">
+                    Laporan rincian pendapatan dan arus kas (cashflow) berdasarkan kunjungan pasien untuk keperluan pembukuan.
+                </p>
+
+                <div class="features mb-4">
+                    <div class="small text-muted mb-2"><i class="fas fa-check text-info mr-2"></i> Pendapatan Per Periode</div>
+                    <div class="small text-muted mb-2"><i class="fas fa-check text-info mr-2"></i> Rincian Biaya Tindakan/Obat</div>
+                    <div class="small text-muted"><i class="fas fa-check text-info mr-2"></i> Audit Cashflow Harian</div>
+                </div>
+
+                <a href="{{ route('administrasi.laporan.keuangan') }}" class="btn btn-success btn-block py-2 font-weight-bold">
+                    <i class="fas fa-money-bill-wave mr-2"></i> BUKA LAPORAN KEUANGAN
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@stop
+
+@push('css')
+<style>
+    /* Consistent UI Design System */
+    .bg-primary-light { background-color: #eff6ff; }
+    .bg-success-light { background-color: #f0fdf4; }
+    
+    .text-gray-900 { color: #111827 !important; }
+    .text-muted { color: #6b7280 !important; }
+    
+    .card {
+        border-radius: 0.75rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05) !important;
+    }
+    
+    .btn-primary {
+        background-color: #2563eb;
+        border-color: #2563eb;
+        border-radius: 0.5rem;
+    }
+    
+    .btn-success {
+        background-color: #10b981;
+        border-color: #10b981;
+        border-radius: 0.5rem;
+    }
+    
+    .btn-outline-secondary { border-radius: 0.5rem; }
+    
+    .icon-box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+    }
+</style>
+@endpush

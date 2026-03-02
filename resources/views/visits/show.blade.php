@@ -14,7 +14,7 @@
         @php
             $badges = [
                 'hamil' => ['text' => 'Ibu Hamil', 'color' => 'danger'],
-                'anak' => ['text' => 'Tumbuh Kembang Anak', 'color' => 'primary'],
+                'anak' => ['text' => 'Pemeriksaan Anak', 'color' => 'primary'],
                 'imunisasi' => ['text' => 'Imunisasi', 'color' => 'success'],
                 'umum' => ['text' => 'Konsultasi Umum', 'color' => 'info'],
             ];
@@ -72,7 +72,7 @@
                 <table class="table table-sm table-borderless">
                     <tr>
                         <td width="140"><strong>Umur</strong></td>
-                        <td>: {{ \Carbon\Carbon::parse($visit->patient->tanggal_lahir)->age }} tahun</td>
+                        <td>: {{ $visit->patient->umur_lengkap }}</td>
                     </tr>
                     <tr>
                         <td><strong>No. Telepon</strong></td>
@@ -223,7 +223,7 @@
             <!-- Child Record -->
             <div class="card shadow-sm">
                 <div class="card-header bg-primary text-white">
-                    <h3 class="card-title">Data Tumbuh Kembang Anak</h3>
+                    <h3 class="card-title">Data Pemeriksaan Anak</h3>
                 </div>
                 <div class="card-body">
                     <div class="row mb-3">

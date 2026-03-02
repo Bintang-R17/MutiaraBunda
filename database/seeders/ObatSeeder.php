@@ -2,14 +2,14 @@
 
 namespace Database\Seeders;
 
+use App\Models\Obat;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 
 class ObatSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('obat')->insert([
+        $obats = [
             [
                 'id' => 1,
                 'nama' => 'Paracetamol 500mg',
@@ -46,6 +46,13 @@ class ObatSeeder extends Seeder
                 'jenis_obat' => 'Sirup',
                 'harga' => 18000,
             ],
-        ]);
+        ];
+
+        foreach ($obats as $obat) {
+            Obat::updateOrCreate(
+                ['id' => $obat['id']],
+                $obat
+            );
+        }
     }
 }

@@ -17,6 +17,9 @@ class Baby extends Model
         'nama_ibu',
         'nama_ayah',
         'alamat',
+        'dukuh',
+        'rt',
+        'rw',
         'no_telp',
         'berat_lahir',
         'tinggi_lahir',
@@ -28,6 +31,7 @@ class Baby extends Model
         'tanggal_lahir' => 'datetime',
         'berat_lahir' => 'decimal:2',
         'tinggi_lahir' => 'decimal:2',
+        'nik' => 'encrypted',
     ];
 
     /**

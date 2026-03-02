@@ -1,47 +1,63 @@
-{{-- resources/views/sections/doctors.blade.php --}}
-<section id="dokter" class="py-5">
+{{-- resources/views/sections/team.blade.php --}}
+<section id="bidan" class="py-5">
     <div class="container py-5">
-        <h2 class="text-center section-title">Tim Kesehatan Profesional</h2>
+        <h2 class="text-center section-title">Tim Bidan Profesional</h2>
         <div class="row g-4">
             @php
-            $doctors = [
-                [
-                    'photo' => 'dokter/1.jpg',
-                    'name' => 'Erni Puji Estri',
-                    'speciality' => 'Bidan',
-                    'experience' => '10+',
-                    'description' => 'Spesialis dalam penanganan penyakit umum dengan pengalaman lebih dari 10 tahun.',
-                    'schedule' => 'Senin - Sabtu',
-                    'education' => 'S1 Kebidanan'
-                ],
-                [
-                    'photo' => 'dokter/2.jpg',
-                    'name' => 'dr. Sarah Wijaya',
-                    'speciality' => 'Spesialis Anak',
-                    'experience' => '15+',
-                    'description' => 'Berpengalaman menangani kesehatan dan tumbuh kembang anak sejak 2010.',
-                    'schedule' => 'Selasa, Kamis, Sabtu',
-                    'education' => 'Sp.A'
-                ],
-                [
-                    'photo' => 'dokter/3.jpg',
-                    'name' => 'drg. Budi Santoso',
-                    'speciality' => 'Dokter Gigi',
-                    'experience' => '12+',
-                    'description' => 'Ahli dalam perawatan gigi estetik dan penanganan masalah gigi kompleks.',
-                    'schedule' => 'Senin - Jumat',
-                    'education' => 'drg.'
-                ],
-                [
-                    'photo' => 'dokter/4.jpg',
-                    'name' => 'dr. Dian Pertiwi',
-                    'speciality' => 'Spesialis Kandungan',
-                    'experience' => '8+',
-                    'description' => 'Berpengalaman dalam menangani kehamilan berisiko tinggi dan kesehatan reproduksi.',
-                    'schedule' => 'Senin, Rabu, Jumat',
-                    'education' => 'Sp.OG'
-                ]
-            ];
+            // Fallback hardcoded data jika database belum ada
+            if (!isset($teams) || $teams->count() == 0) {
+                $doctors = [
+                    [
+                        'photo' => 'bidan/erni-puji-estri.jpg',
+                        'name' => 'Erni Puji Estri',
+                        'speciality' => 'Bidan',
+                        'experience' => '10',
+                        'description' => 'Spesialis dalam penanganan penyakit umum dengan pengalaman lebih dari 10 tahun.',
+                        'schedule' => 'Senin - Sabtu',
+                        'education' => 'S1 Kebidanan'
+                    ],
+                    [
+                        'photo' => 'bidan/sri-wahyuni.jpg',
+                        'name' => 'Bidan Sri Wahyuni',
+                        'speciality' => 'Bidan',
+                        'experience' => '15',
+                        'description' => 'Berpengalaman dalam kesehatan ibu dan anak, serta KB.',
+                        'schedule' => 'Selasa, Kamis, Sabtu',
+                        'education' => 'D3 Kebidanan'
+                    ],
+                    [
+                        'photo' => 'bidan/dewi-sartika.jpg',
+                        'name' => 'Bidan Dewi Sartika',
+                        'speciality' => 'Bidan',
+                        'experience' => '12',
+                        'description' => 'Ahli dalam persalinan normal dan perawatan ibu hamil.',
+                        'schedule' => 'Senin - Jumat',
+                        'education' => 'D3 Kebidanan'
+                    ],
+                    [
+                        'photo' => 'bidan/dian-pertiwi.jpg',
+                        'name' => 'Bidan Dian Pertiwi',
+                        'speciality' => 'Bidan',
+                        'experience' => '8',
+                        'description' => 'Berpengalaman dalam KB, KIA, dan kesehatan reproduksi.',
+                        'schedule' => 'Senin, Rabu, Jumat',
+                        'education' => 'D4 Kebidanan'
+                    ]
+                ];
+            } else {
+                // Convert collection to array format untuk consistency
+                $doctors = $teams->map(function($team) {
+                    return [
+                        'photo' => $team->photo ?? 'bidan/default.jpg',
+                        'name' => $team->name,
+                        'speciality' => $team->speciality,
+                        'experience' => $team->experience,
+                        'description' => $team->description,
+                        'schedule' => $team->schedule,
+                        'education' => $team->education
+                    ];
+                })->toArray();
+            }
             @endphp
 
             @foreach($doctors as $doctor)
@@ -142,8 +158,8 @@
         <!-- Call to Action -->
         <div class="text-center mt-5">
             <div class="bg-light p-4 rounded-4">
-                <h4 class="mb-3">Butuh Konsultasi Medis?</h4>
-                <p class="mb-4">Tim dokter profesional kami siap memberikan pelayanan terbaik untuk kesehatan Anda dan keluarga.</p>
+                <h4 class="mb-3">Butuh Konsultasi Kebidanan?</h4>
+                <p class="mb-4">Tim bidan profesional kami siap memberikan pelayanan terbaik untuk kesehatan Anda dan keluarga.</p>
                 <div class="d-flex flex-wrap gap-2 justify-content-center">
                     {{-- <a href="{{ route('appointment.create') }}" class="btn btn-custom-secondary btn-lg px-4">
                         <i class="bi bi-calendar-plus me-2"></i>Buat Janji Temu

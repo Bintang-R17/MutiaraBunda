@@ -28,6 +28,18 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
 
+        // 1. RATE LIMITING: Proteksi terhadap mass-access data NIK
+        RateLimiter::for('nik.access', function (Request $request) {
+            return Limit::perMinute(10)->by($request->user()?->id ?: $request->ip())->response(function (Request $request, array $headers) {
+                Log::warning('NIK Access Rate Limit Exceeded', [
+                    'ip' => $request->ip(),
+                    'user_id' => $request->user()?->id,
+                    'path' => $request->fullUrl()
+                ]);
+                return response('Terlalu banyak permintaan akses data sensitif. Silakan coba lagi nanti.', 429, $headers);
+            });
+        });
+
         $this->routes(function () {
             Route::middleware('api')
                 ->prefix('api')

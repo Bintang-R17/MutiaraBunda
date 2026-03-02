@@ -52,7 +52,7 @@
                 <label class="text-muted small mb-1">Usia</label>
                 <p class="mb-0 font-weight-semibold text-gray-900">
                     @if($pemeriksaan->pasien)
-                        {{ \Carbon\Carbon::parse($pemeriksaan->pasien->tanggal_lahir)->age }} tahun
+                        {{ $pemeriksaan->pasien->umur_lengkap }}
                     @else
                         -
                     @endif
@@ -241,11 +241,11 @@
         </div>
 
     @elseif($visit->jenis_kunjungan === 'anak')
-        {{-- DATA TUMBUH KEMBANG ANAK --}}
+        {{-- DATA PEMERIKSAAN ANAK --}}
         <div class="card border-0 shadow-sm mb-4">
             <div class="card-header bg-primary text-white">
                 <h3 class="card-title font-weight-semibold mb-0">
-                    <x-heroicon name="user" class="w-5 h-5 inline-block" /> Data Tumbuh Kembang Anak
+                    <x-heroicon name="user" class="w-5 h-5 inline-block" /> Data Pemeriksaan Anak
                 </h3>
             </div>
             <div class="card-body">

@@ -120,7 +120,7 @@
         <div class="row mt-5">
             <div class="col-12">
                 <div class="bg-light p-4 rounded-4">
-                    <h4 class="text-center mb-4">Cara Menuju Klinik</h4>
+                    <h4 class="text-center mb-4">Cara Menuju BPM</h4>
                     <div class="row g-4">
                         <div class="col-md-4 text-center">
                             <i class="bi bi-bus-front text-primary mb-3" style="font-size: 3rem;"></i>

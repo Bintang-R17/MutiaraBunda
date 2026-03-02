@@ -1,9 +1,9 @@
 @extends('adminlte::page')
 
-@section('title', isset($visit) ? 'Edit Kunjungan Tumbuh Kembang Anak' : 'Kunjungan Tumbuh Kembang Anak')
+@section('title', isset($visit) ? 'Edit Kunjungan Pemeriksaan Anak' : 'Kunjungan Pemeriksaan Anak')
 
 @section('content_header')
-    <h1>{{ isset($visit) ? 'Edit' : 'Tambah' }} Kunjungan Tumbuh Kembang Anak</h1>
+    <h1>{{ isset($visit) ? 'Edit' : 'Tambah' }} Kunjungan Pemeriksaan Anak</h1>
 @stop
 
 @section('content')
@@ -22,7 +22,7 @@
             <h5 class="mb-0">{{ $patient->nama ?? $visit->patient->nama }}</h5>
             <p class="text-muted mb-0">
                 {{ $patient->jenis_kelamin ?? $visit->patient->jenis_kelamin }} • 
-                {{ \Carbon\Carbon::parse($patient->tanggal_lahir ?? $visit->patient->tanggal_lahir)->age }} tahun
+                {{ ($patient ?? $visit->patient)->umur_lengkap }}
                 ({{ \Carbon\Carbon::parse($patient->tanggal_lahir ?? $visit->patient->tanggal_lahir)->diffInMonths(now()) }} bulan)
             </p>
         </div>
@@ -33,7 +33,7 @@
             <!-- Data Anak -->
             <div class="card shadow-sm">
                 <div class="card-header">
-                    <h3 class="card-title">Data Tumbuh Kembang</h3>
+                    <h3 class="card-title">Data Pemeriksaan Anak</h3>
                 </div>
                 <div class="card-body">
                     <div class="row">

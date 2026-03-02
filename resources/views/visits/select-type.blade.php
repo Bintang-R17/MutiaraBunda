@@ -18,7 +18,7 @@
                 <p class="mb-0 text-muted">
                     ID #{{ $patient->id }} • 
                     {{ $patient->jenis_kelamin }} • 
-                    {{ \Carbon\Carbon::parse($patient->tanggal_lahir)->age }} tahun
+                    {{ $patient->umur_lengkap }}
                 </p>
             </div>
         </div>
@@ -45,6 +45,24 @@
         </a>
     </div>
 
+    <!-- KB -->
+    <div class="col-md-6 mb-3">
+        <a href="{{ route('administrasi.kunjungan.create', ['patientId' => $patient->id, 'jenis' => 'kb']) }}" 
+        class="text-decoration-none">
+            <div class="card shadow-sm h-100 hover-card">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <x-heroicon name="heart" class="text-warning" style="width: 64px; height: 64px;"/>
+                    </div>
+                    <h4 class="card-title">Keluarga Berencana (KB)</h4>
+                    <p class="text-muted mb-0">
+                        Pelayanan kontrasepsi dan pemantauan riwayat KB
+                    </p>
+                </div>
+            </div>
+        </a>
+    </div>
+
     <!-- Anak -->
     <div class="col-md-6 mb-3">
         <a href="{{ route('administrasi.kunjungan.create', ['patientId' => $patient->id, 'jenis' => 'anak']) }}" 
@@ -54,7 +72,7 @@
                     <div class="mb-3">
                         <x-heroicon name="user" class="text-primary" style="width: 64px; height: 64px;"/>
                     </div>
-                    <h4 class="card-title">Tumbuh Kembang Anak</h4>
+                    <h4 class="card-title">Pemeriksaan Anak</h4>
                     <p class="text-muted mb-0">
                         Pemantauan berat, tinggi badan, suhu, dan perkembangan anak
                     </p>

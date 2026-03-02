@@ -125,7 +125,7 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="clinic_experience">Pengalaman Klinik</label>
+                                <label for="clinic_experience">Pengalaman BPM</label>
                                 <input type="text" class="form-control @error('clinic_experience') is-invalid @enderror" 
                                        id="clinic_experience" name="clinic_experience" value="{{ old('clinic_experience') }}"
                                        placeholder="Contoh: 10+ tahun">
@@ -135,7 +135,7 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="doctors_count">Jumlah Dokter <span class="text-danger">*</span></label>
+                                <label for="doctors_count">Jumlah Bidan <span class="text-danger">*</span></label>
                                 <input type="number" class="form-control @error('doctors_count') is-invalid @enderror" 
                                        id="doctors_count" name="doctors_count" value="{{ old('doctors_count', 10) }}" 
                                        min="0" required>

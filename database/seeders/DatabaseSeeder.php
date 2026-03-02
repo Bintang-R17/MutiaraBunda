@@ -20,7 +20,10 @@ class DatabaseSeeder extends Seeder
             PasienSeeder::class,
             ObatSeeder::class,
             
-            // Transaksi (harus setelah master data)
+            // Visits (harus sebelum Pemeriksaan untuk foreign key)
+            VisitSeeder::class,
+            
+            // Transaksi (harus setelah master data dan visits)
             PemeriksaanSeeder::class,
             ObatPemeriksaanSeeder::class,
             
@@ -30,6 +33,7 @@ class DatabaseSeeder extends Seeder
             AboutSectionSeeder::class,
             ServiceSeeder::class,
             FacilitySeeder::class,
+            TeamSeeder::class,
             ContactSectionSeeder::class,
             TestimonialSeeder::class,
         ]);

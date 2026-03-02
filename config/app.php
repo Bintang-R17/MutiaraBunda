@@ -70,7 +70,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => 'Asia/Jakarta',
 
     /*
     |--------------------------------------------------------------------------
@@ -184,5 +184,47 @@ return [
     'aliases' => Facade::defaultAliases()->merge([
         // 'Example' => App\Facades\Example::class,
     ])->toArray(),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Social Media Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Configure your social media links here
+    |
+    */
+
+    'social' => [
+        'facebook' => env('SOCIAL_FACEBOOK', ''),
+        'twitter' => env('SOCIAL_TWITTER', ''),
+        'instagram' => env('SOCIAL_INSTAGRAM', ''),
+        'whatsapp' => env('SOCIAL_WHATSAPP', true),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Operating Hours Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Configure your clinic operating hours here
+    |
+    */
+
+    'hours' => [
+        'weekday' => env('HOURS_WEEKDAY', '08:00 - 20:00'),
+        'saturday' => env('HOURS_SATURDAY', '08:00 - 16:00'),
+        'sunday' => env('HOURS_SUNDAY', 'Tutup'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Clinic Contact Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Configure your clinic contact information here
+    |
+    */
+
+    'clinic_phone' => env('CLINIC_PHONE', ''),
 
 ];

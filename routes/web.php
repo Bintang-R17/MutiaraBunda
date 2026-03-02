@@ -7,15 +7,17 @@ use App\Http\Controllers\Administrasi\PasienController;
 use App\Http\Controllers\Administrasi\PemeriksaanController;
 use App\Http\Controllers\Administrasi\ImmunizationController;
 use App\Http\Controllers\Administrasi\BabyController;
+use App\Http\Controllers\Administrasi\LaporanController;
 use App\Http\Controllers\VisitController;
 use App\Http\Controllers\Management\DashboardController;
-use App\Http\Controllers\Management\AnalyticsController;
 use App\Http\Controllers\Admin\Marketing\AboutSectionController;
 use App\Http\Controllers\Admin\Marketing\FacilityController;
 use App\Http\Controllers\Admin\Marketing\ContactSectionController;
 use App\Http\Controllers\Admin\Marketing\HeroSectionController;
 use App\Http\Controllers\Admin\Marketing\ServiceController;
 use App\Http\Controllers\Admin\Marketing\SiteSettingController;
+use App\Http\Controllers\Admin\Marketing\TeamController;
+use App\Http\Controllers\Auth\LoginController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,10 +25,18 @@ use App\Http\Controllers\Admin\Marketing\SiteSettingController;
 |--------------------------------------------------------------------------
 | Route Structure:
 | - /                  → Landing Page (Public)
-| - /administrasi      → Receptionist Area (Staff)
-| - /management        → Admin/Management Area (Owner)
+| - /login             → Login Page (Guest)
+| - /administrasi      → Receptionist Area (Staff - Protected)
+| - /management        → Admin/Management Area (Admin - Protected)
 |--------------------------------------------------------------------------
 */
+
+// ============================================
+// AUTHENTICATION ROUTES
+// ============================================
+Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 // ============================================
 // PUBLIC ROUTES - LANDING PAGE
@@ -37,9 +47,9 @@ Route::get('/services', [LandingPageController::class, 'services'])->name('servi
 Route::get('/contact', [LandingPageController::class, 'contact'])->name('contact');
 
 // ============================================
-// RECEPTIONIST AREA - /administrasi
+// RECEPTIONIST AREA - /administrasi (PROTECTED)
 // ============================================
-Route::prefix('administrasi')->name('administrasi.')->group(function () {
+Route::prefix('administrasi')->name('administrasi.')->middleware('auth')->group(function () {
     
     // Dashboard Receptionist
     Route::get('/', function () {
@@ -47,9 +57,16 @@ Route::prefix('administrasi')->name('administrasi.')->group(function () {
     })->name('index');
 
     // Pasien Management
-    Route::resource('pasien', PasienController::class);
-    Route::post('pasien/{pasien}/print-history', [PasienController::class, 'printHistory'])
-        ->name('pasien.printHistory');
+    Route::resource('pasien', PasienController::class)->except(['show', 'edit', 'update']);
+    
+    // 2. MIDDLEWARE PROTEKSI & RATE LIMITING pada data sensitif
+    Route::middleware(['check.nik.access', 'throttle:nik.access'])->group(function () {
+        Route::get('pasien/{pasien}', [PasienController::class, 'show'])->name('pasien.show');
+        Route::get('pasien/{pasien}/edit', [PasienController::class, 'edit'])->name('pasien.edit');
+        Route::put('pasien/{pasien}', [PasienController::class, 'update'])->name('pasien.update');
+        Route::post('pasien/{pasien}/print-history', [PasienController::class, 'printHistory'])
+            ->name('pasien.printHistory');
+    });
 
     // Obat Management
     Route::resource('obat', ObatController::class);
@@ -61,6 +78,10 @@ Route::prefix('administrasi')->name('administrasi.')->group(function () {
     Route::resource('pemeriksaan', PemeriksaanController::class);
     Route::get('pemeriksaan/{pemeriksaan}/print', [PemeriksaanController::class, 'print'])
         ->name('pemeriksaan.print');
+    Route::get('pemeriksaan/{pemeriksaan}/complete', [PemeriksaanController::class, 'completeForm'])
+        ->name('pemeriksaan.complete');
+    Route::put('pemeriksaan/{pemeriksaan}/complete', [PemeriksaanController::class, 'updateComplete'])
+        ->name('pemeriksaan.updateComplete');
 
     // Imunisasi Management
     Route::resource('imunisasi', ImmunizationController::class);
@@ -68,6 +89,38 @@ Route::prefix('administrasi')->name('administrasi.')->group(function () {
         ->name('imunisasi.proses');
     Route::put('imunisasi/{imunisasi}/proses', [ImmunizationController::class, 'updateProses'])
         ->name('imunisasi.updateProses');
+
+    // Laporan/Reports Management
+    Route::prefix('laporan')->name('laporan.')->group(function () {
+        Route::get('/', [LaporanController::class, 'index'])
+            ->name('index');
+        Route::get('/pemeriksaan', [LaporanController::class, 'pemeriksaan'])
+            ->name('pemeriksaan');
+        Route::get('/pemeriksaan/export', [LaporanController::class, 'exportPemeriksaan'])
+            ->name('pemeriksaan.export');
+        Route::get('/keuangan', [LaporanController::class, 'keuangan'])
+            ->name('keuangan');
+        Route::get('/statistik', [LaporanController::class, 'statistik'])
+            ->name('statistik');
+        Route::get('/obat', [LaporanController::class, 'obat'])
+            ->name('obat');
+        Route::get('/pasien-aktif', [LaporanController::class, 'pasienAktif'])
+            ->name('pasien-aktif');
+        
+        // Laporan Advanced dengan Query Builder UI
+        Route::get('/advanced', [LaporanController::class, 'advanced'])
+            ->name('advanced');
+        Route::get('/advanced/export', [LaporanController::class, 'exportAdvanced'])
+            ->name('advanced.export');
+
+        // Laporan Terintegrasi (Comprehensive)
+        Route::get('/comprehensive', [LaporanController::class, 'comprehensive'])
+            ->name('comprehensive')
+            ->middleware(['check.nik.access', 'throttle:nik.access']);
+        Route::get('/comprehensive/export', [LaporanController::class, 'exportComprehensive'])
+            ->name('comprehensive.export')
+            ->middleware(['check.nik.access', 'throttle:nik.access']);
+    });
 
     // AJAX Routes
     Route::get('ajax/pasien-search', [PasienController::class, 'searchAjax'])
@@ -77,16 +130,18 @@ Route::prefix('administrasi')->name('administrasi.')->group(function () {
 });
 
 // ============================================
-// ADMIN/MANAGEMENT AREA - /management
+// ADMIN/MANAGEMENT AREA - /management (PROTECTED)
 // ============================================
-Route::prefix('management')->name('management.')->group(function () {
+Route::prefix('management')->name('management.')->middleware('auth')->group(function () {
     
     // Dashboard Management
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
 
-    // Analytics
-    Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics');
+    // Analytics - redirect to main dashboard (redundant feature removed)
+    Route::get('/analytics', function() {
+        return redirect()->route('management.dashboard');
+    })->name('analytics');
 
     // Marketing - About Section Management
     Route::prefix('marketing')->group(function () {
@@ -160,6 +215,17 @@ Route::prefix('management')->name('management.')->group(function () {
             Route::put('/{siteSetting}', [SiteSettingController::class, 'update'])->name('update');
             Route::delete('/{siteSetting}', [SiteSettingController::class, 'destroy'])->name('destroy');
             Route::patch('/{siteSetting}/toggle-active', [SiteSettingController::class, 'toggleActive'])->name('toggle-active');
+        });
+
+        // Team Management
+        Route::prefix('team')->name('marketing.team.')->group(function () {
+            Route::get('/', [TeamController::class, 'index'])->name('index');
+            Route::get('/create', [TeamController::class, 'create'])->name('create');
+            Route::post('/', [TeamController::class, 'store'])->name('store');
+            Route::get('/{team}', [TeamController::class, 'show'])->name('show');
+            Route::get('/{team}/edit', [TeamController::class, 'edit'])->name('edit');
+            Route::put('/{team}', [TeamController::class, 'update'])->name('update');
+            Route::delete('/{team}', [TeamController::class, 'destroy'])->name('destroy');
         });
     });
 

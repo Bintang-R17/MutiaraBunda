@@ -19,7 +19,7 @@
         <p class="text-muted mb-0 small">
             <x-heroicon name="identification-card" class="w-4 h-4 inline-block" /> ID #{{ $pasien->id }} 
             <span class="mx-2">•</span>
-            {{ $pasien->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}, {{ \Carbon\Carbon::parse($pasien->tanggal_lahir)->age }} tahun
+            {{ $pasien->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}, {{ $pasien->umur_lengkap }}
         </p>
     </div>
     <div>
@@ -75,10 +75,10 @@
                     <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Usia</span>
                     <x-heroicon name="calendar" class="w-5 h-5 text-gray-400" />
                 </div>
-                <h2 class="mb-1 font-weight-bold text-gray-900" style="font-size: 2rem;">
-                    {{ \Carbon\Carbon::parse($pasien->tanggal_lahir)->age }}
+                <h2 class="mb-1 font-weight-bold text-gray-900" style="font-size: 1.5rem;">
+                    {{ $pasien->umur_lengkap }}
                 </h2>
-                <p class="text-muted small mb-0">Tahun</p>
+                <p class="text-muted small mb-0">&nbsp;</p>
             </div>
         </div>
     </div>
@@ -127,15 +127,70 @@
                 <p class="mb-0 font-weight-semibold text-gray-900">{{ $pasien->nama }}</p>
             </div>
             <div class="col-md-6 mb-3">
+                <label class="text-muted small mb-1">Nama Kepala Keluarga</label>
+                <p class="mb-0 font-weight-semibold text-gray-900">{{ $pasien->nama_kk ?? '-' }}</p>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="text-muted small mb-1">NIK (Nomor Induk Kependudukan)</label>
+                <p class="mb-0 font-weight-semibold text-gray-900">
+                    @if($pasien->nik)
+                        <x-heroicon name="lock-closed" class="w-4 h-4 inline-block text-success" />
+                        {{ $pasien->nik_secure }}
+                    @else
+                        <span class="text-muted">-</span>
+                    @endif
+                </p>
+            </div>
+            <div class="col-md-6 mb-3">
                 <label class="text-muted small mb-1">No. Telepon</label>
                 <p class="mb-0 font-weight-semibold text-gray-900">
                     <x-heroicon name="phone" class="w-4 h-4 inline-block text-gray-400" /> {{ $pasien->no_telp }}
                 </p>
             </div>
+        </div>
+
+        <hr class="my-3">
+        <h6 class="font-weight-semibold text-secondary mb-3">
+            <x-heroicon name="map-pin" class="w-4 h-4 inline-block" /> Alamat Lengkap
+        </h6>
+
+        <div class="row">
             <div class="col-md-12 mb-3">
-                <label class="text-muted small mb-1">Alamat Lengkap</label>
+                <label class="text-muted small mb-1">Alamat</label>
                 <p class="mb-0 font-weight-semibold text-gray-900">{{ $pasien->alamat }}</p>
             </div>
+            <div class="col-md-6 mb-3">
+                <label class="text-muted small mb-1">Dukuh/Dusun</label>
+                <p class="mb-0 font-weight-semibold text-gray-900">{{ $pasien->dukuh ?? '-' }}</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <label class="text-muted small mb-1">RT</label>
+                <p class="mb-0 font-weight-semibold text-gray-900">{{ $pasien->rt ?? '-' }}</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <label class="text-muted small mb-1">RW</label>
+                <p class="mb-0 font-weight-semibold text-gray-900">{{ $pasien->rw ?? '-' }}</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="text-muted small mb-1">Desa/Kelurahan</label>
+                <p class="mb-0 font-weight-semibold text-gray-900">{{ $pasien->desa ?? '-' }}</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="text-muted small mb-1">Kecamatan</label>
+                <p class="mb-0 font-weight-semibold text-gray-900">{{ $pasien->kecamatan ?? '-' }}</p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="text-muted small mb-1">Kabupaten/Kota</label>
+                <p class="mb-0 font-weight-semibold text-gray-900">{{ $pasien->kabupaten ?? '-' }}</p>
+            </div>
+        </div>
+
+        <hr class="my-3">
+        <h6 class="font-weight-semibold text-secondary mb-3">
+            <x-heroicon name="information-circle" class="w-4 h-4 inline-block" /> Data Tambahan
+        </h6>
+
+        <div class="row">
             <div class="col-md-6 mb-3">
                 <label class="text-muted small mb-1">Tanggal Lahir</label>
                 <p class="mb-0 font-weight-semibold text-gray-900">
@@ -145,7 +200,7 @@
             <div class="col-md-6 mb-3">
                 <label class="text-muted small mb-1">Usia</label>
                 <p class="mb-0 font-weight-semibold text-gray-900">
-                    {{ \Carbon\Carbon::parse($pasien->tanggal_lahir)->age }} tahun
+                    {{ $pasien->umur_lengkap }}
                 </p>
             </div>
         </div>

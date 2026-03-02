@@ -3,13 +3,7 @@
     <div class="container py-5">
         <h2 class="text-center section-title">Apa Kata Pasien Kami</h2>
         
-        @php
-            $testimonials = \App\Models\Testimonial::active()->latest()->take(6)->get();
-            $totalTestimonials = \App\Models\Testimonial::active()->count();
-            $averageRating = \App\Models\Testimonial::active()->avg('rating');
-        @endphp
-
-        @if($testimonials->count() > 0)
+        @if(isset($testimonials) && $testimonials->count() > 0)
             <div class="row g-4">
                 @foreach($testimonials as $testimonial)
                 <div class="col-md-4">
@@ -35,9 +29,9 @@
                                     @endif
                                     <div class="text-warning">
                                         @for($i = 1; $i <= 5; $i++)
-                                            @if($i <= floor($testimonial->rating))
+                                            @if($i <= floor($testimonial->rating ?? 5))
                                                 <i class="bi bi-star-fill"></i>
-                                            @elseif($i <= $testimonial->rating)
+                                            @elseif($i <= ($testimonial->rating ?? 5))
                                                 <i class="bi bi-star-half"></i>
                                             @else
                                                 <i class="bi bi-star"></i>
@@ -62,12 +56,12 @@
                     <div class="bg-light p-4 rounded-4 text-center">
                         <div class="row">
                             <div class="col-md-3">
-                                <h2 class="text-primary mb-1">{{ number_format($averageRating, 1) }}</h2>
+                                <h2 class="text-primary mb-1">{{ number_format($averageRating ?? 5, 1) }}</h2>
                                 <div class="text-warning mb-2">
                                     @for($i = 1; $i <= 5; $i++)
-                                        @if($i <= floor($averageRating))
+                                        @if($i <= floor($averageRating ?? 5))
                                             <i class="bi bi-star-fill"></i>
-                                        @elseif($i <= $averageRating)
+                                        @elseif($i <= ($averageRating ?? 5))
                                             <i class="bi bi-star-half"></i>
                                         @else
                                             <i class="bi bi-star"></i>
@@ -77,11 +71,11 @@
                                 <small class="text-muted">Rating Rata-rata</small>
                             </div>
                             <div class="col-md-3">
-                                <h3 class="text-success mb-1">{{ round(($averageRating / 5) * 100) }}%</h3>
+                                <h3 class="text-success mb-1">{{ round((($averageRating ?? 5) / 5) * 100) }}%</h3>
                                 <small class="text-muted">Kepuasan Pasien</small>
                             </div>
                             <div class="col-md-3">
-                                <h3 class="text-info mb-1">{{ $totalTestimonials }}+</h3>
+                                <h3 class="text-info mb-1">{{ $totalTestimonials ?? 0 }}+</h3>
                                 <small class="text-muted">Ulasan Positif</small>
                             </div>
                             <div class="col-md-3">
@@ -102,7 +96,7 @@
 
         <!-- CTA for Reviews -->
         <div class="text-center mt-4">
-            <p class="mb-3">Pernah berkunjung ke klinik kami?</p>
+            <p class="mb-3">Pernah berkunjung ke BPM kami?</p>
             <a href="#kontak" class="btn btn-custom-outline-secondary">
                 <i class="bi bi-star me-2"></i>Berikan Ulasan Anda
             </a>

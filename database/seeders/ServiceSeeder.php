@@ -16,13 +16,13 @@ class ServiceSeeder extends Seeder
             [
                 'icon' => 'bi bi-heart-pulse-fill',
                 'title' => 'Pemeriksaan Umum',
-                'description' => 'Layanan pemeriksaan kesehatan umum untuk semua anggota keluarga dengan dokter berpengalaman.',
+                'description' => 'Layanan pemeriksaan kesehatan umum untuk semua anggota keluarga dengan bidan berpengalaman.',
                 'display_order' => 1,
             ],
             [
                 'icon' => 'bi bi-people-fill',
-                'title' => 'Spesialis Anak',
-                'description' => 'Pelayanan kesehatan khusus untuk anak dengan dokter spesialis anak yang ramah dan profesional.',
+                'title' => 'Kesehatan Anak',
+                'description' => 'Pelayanan kesehatan khusus untuk anak dengan tenaga medis yang ramah dan profesional.',
                 'display_order' => 2,
             ],
             [

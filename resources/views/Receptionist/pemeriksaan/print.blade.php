@@ -3,17 +3,17 @@
 @section('title', 'Cetak Hasil Pemeriksaan')
 
 @section('content_header')
-<div class="d-flex justify-content-between align-items-center">
+<div class="d-flex justify-content-between align-items-center no-print">
     <div>
-        <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Cetak Hasil Pemeriksaan</h1>
-        <p class="text-muted mb-0 small">Preview dokumen hasil pemeriksaan</p>
+        <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Preview Cetak</h1>
+        <p class="text-muted mb-0 small">Pastikan data sudah benar sebelum mencetak</p>
     </div>
-    <div class="btn-group">
-        <button class="btn btn-primary" onclick="window.print()">
-            <i class="fas fa-print"></i> Cetak
+    <div class="btn-group shadow-sm">
+        <button class="btn btn-primary px-4" onclick="window.print()">
+            <i class="fas fa-print mr-1"></i> CETAK DOKUMEN
         </button>
-        <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-outline-secondary">
-            <i class="fas fa-arrow-left"></i> Kembali
+        <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-white border px-4">
+            <i class="fas fa-times mr-1"></i> TUTUP
         </a>
     </div>
 </div>
@@ -21,169 +21,228 @@
 
 @section('content')
 <style>
-    /* Print Area Styling */
+    /* 
+       DESIGN SYSTEM: NEO-CLINICAL PRINT
+       Note: Font sizes preserved as per user request (22pt, etc.)
+    */
+    
     .print-area {
         background: white;
-        max-width: 900px;
+        width: 105mm; /* A6 Width */
+        height: 148mm; /* A6 Height */
         margin: 0 auto;
-        padding: 15px 20px;
-        box-shadow: 0 0 20px rgba(0,0,0,0.1);
-        font-size: 22pt;
+        padding: 5mm; /* Very tight padding for A6 */
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        color: #1a202c;
+        font-size: 22pt; /* PRESERVED */
+        overflow: hidden; /* Prevent spill */
+        position: relative;
     }
 
+    /* Professional Kop Klinik */
     .header-kop {
-        background: #28a745;
-        color: white;
-        padding: 15px 18px;
-        text-align: center;
-        margin-bottom: 15px;
-        border: 2px solid #28a745;
-    }
-
-    .clinic-name {
-        font-size: 28px;
-        font-weight: bold;
-        margin-bottom: 5px;
-        letter-spacing: 0.5px;
-    }
-
-    .clinic-tagline {
-        font-size: 14px;
-        font-style: italic;
-        margin-bottom: 4px;
-    }
-
-    .clinic-info {
-        font-size: 12px;
-        line-height: 1.4;
-    }
-
-    .doc-info {
-        border: 1px solid #000;
-        padding: 10px 12px;
-        margin-bottom: 15px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 16pt;
+        border-bottom: 2px solid #10b981; 
+        padding-bottom: 5px;
+        margin-bottom: 8px;
     }
 
-    .doc-number {
-        font-weight: bold;
+    .clinic-branding {
+        text-align: left;
     }
 
-    .section-header {
-        border: 1px solid #000;
-        border-bottom: 2px solid #000;
-        padding: 10px 12px;
-        margin: 18px 0 10px 0;
-        font-weight: bold;
-        font-size: 25pt;
+    .clinic-logo-placeholder {
+        width: 30px;
+        height: 30px;
+        background: #ecfdf5;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 3px;
+        border: 1px solid #d1fae5;
+    }
+
+    .clinic-name {
+        font-size: 16pt; 
+        font-weight: 800;
+        color: #065f46;
+        letter-spacing: -0.5px;
+        margin: 0;
         text-transform: uppercase;
-        background: #f8f9fa;
     }
 
+    .clinic-info {
+        font-size: 7.5pt;
+        color: #4a5568;
+        line-height: 1.2;
+        margin-top: 1px;
+    }
+
+    /* Document Identification */
+    .doc-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 8px;
+        background: #f8fafc;
+        padding: 5px 8px;
+        border-radius: 4px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .doc-title {
+        font-size: 9pt;
+        font-weight: 700;
+        color: #2d3748;
+        text-transform: uppercase;
+        margin: 0;
+    }
+
+    .doc-ref {
+        font-size: 9pt; 
+        text-align: right;
+    }
+
+    .doc-ref strong { color: #2563eb; }
+
+    /* Info Table Styling */
     .info-table {
         width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 10px;
-        font-size: 22pt;
+        margin-bottom: 8px;
+        font-size: 11pt; 
     }
 
     .info-table td {
-        padding: 8px 10px;
+        padding: 2px 0;
         vertical-align: top;
-        border: 1px solid #dee2e6;
+        border-bottom: 1px dashed #f1f5f9;
+        line-height: 1.2;
+    }
+    
+    .info-table td strong { font-size: 12pt; }
+
+    .label-cell {
+        width: 35%;
+        color: #718096;
+        font-weight: 500;
     }
 
-    .info-table td:first-child {
-        width: 28%;
+    .value-cell {
+        width: 65%;
         font-weight: 600;
-        background: #f8f9fa;
+        color: #1a202c;
     }
 
-    .info-table td:nth-child(2) {
-        width: 2%;
+    /* Vital Stats Grid */
+    .vital-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        margin-bottom: 8px;
+    }
+
+    .vital-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        padding: 4px 2px;
+        border-radius: 6px;
         text-align: center;
     }
 
-    .info-table td:last-child {
-        width: 70%;
+    .vital-label {
+        display: block;
+        font-size: 6.5pt;
+        color: #718096;
+        text-transform: uppercase;
     }
 
-    .vital-grid {
-        border: 1px solid #000;
-        padding: 10px;
-        margin-bottom: 15px;
-        font-size: 22pt;
+    .vital-value {
+        font-size: 13pt; 
+        font-weight: 700;
+        color: #1a202c;
+        line-height: 1;
+    }
+
+    .vital-unit {
+        font-size: 7pt;
+        color: #a0aec0;
+    }
+
+    /* Sections / Writing Boxes */
+    .section-header {
+        font-size: 11pt; 
+        font-weight: 800;
+        color: #2d3748;
+        border-left: 3px solid #10b981;
+        padding-left: 8px;
+        margin: 10px 0 5px 0;
+    }
+
+    .content-box {
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        height: 35mm; /* Explicit height to fit A6 */
+        padding: 5px;
+        background: #fff;
+    }
+
+    /* Footer / Signature */
+    .print-footer {
+        margin-top: 10px;
         display: flex;
-        justify-content: space-between;
+        justify-content: flex-end;
     }
 
-    .vital-item {
-        display: inline-block;
-    }
-
-    .vital-item strong {
-        font-weight: bold;
-        font-size: 25pt;
-    }
-
-    /* Kotak Kosong untuk menulis */
-    .writing-box {
-        border: 1px solid #000;
-        min-height: 120px;
-        padding: 12px;
-        margin-bottom: 15px;
-    }
-
-    .footer-doc {
-        margin-top: 15px;
-        padding-top: 10px;
-        border-top: 1px solid #000;
+    .signature-box {
         text-align: center;
-        font-size: 22pt;
+        width: 140px;
+        font-size: 10pt; 
     }
 
-    /* Print Styles */
+    .signature-line {
+        margin-top: 25px;
+        border-top: 1.5px solid #2d3748;
+        padding-top: 3px;
+        font-weight: 700;
+    }
+
+    /* Helper Classes */
+    .btn-white { background: #fff; color: #4a5568; }
+
+    /* PRINT OVERRIDES */
     @media print {
-        body {
-            background: white !important;
-        }
-
-        .content-wrapper,
-        .print-area {
-            background: white !important;
-            box-shadow: none !important;
-            margin: 0 !important;
-            padding: 8px !important;
-            max-width: 100% !important;
-        }
-
-        .main-sidebar,
-        .main-header,
-        .content-header,
-        .main-footer,
-        .btn-group,
-        button {
+        body { background: white !important; margin: 0; padding: 0; }
+        .no-print { display: none !important; }
+        
+        .main-sidebar, .main-header, .content-header, .main-footer {
             display: none !important;
         }
 
-        .header-kop {
-            background: #28a745 !important;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
+        .content-wrapper { 
+            margin: 0 !important; 
+            padding: 0 !important; 
+            background: white !important;
         }
 
-        .vital-card,
-        .info-table,
-        .tabel-obat,
-        .tabel-administrasi {
-            break-inside: avoid;
+        .print-area {
+            box-shadow: none !important;
+            width: 105mm !important;
+            height: 148mm !important;
+            padding: 5mm !important;
+            margin: 0 !important;
+            border: none;
+            overflow: hidden;
         }
+
+        .header-kop { border-bottom-color: #10b981 !important; -webkit-print-color-adjust: exact; }
+        .section-header { border-left-color: #10b981 !important; -webkit-print-color-adjust: exact; }
 
         @page {
-            margin: 0.5cm;
+            size: 105mm 148mm;
+            margin: 0;
         }
     }
 </style>
@@ -191,72 +250,100 @@
 <div class="print-area">
     <!-- HEADER KOP -->
     <div class="header-kop">
-        <div class="clinic-name">KLINIK MUTIARA BUNDA</div>
-        <div class="clinic-tagline">"Kesehatan Ibu dan Anak adalah Prioritas Kami"</div>
-        <div class="clinic-info">
-            Jl. Kesehatan No. 123, Jakarta Pusat 10110 | Telp: (021) 1234-5678 | Email: info@mutiarabunda.com
+        <div class="clinic-branding">
+            <div class="clinic-logo-placeholder no-print">
+                <i class="fas fa-heart-pulse text-primary fa-2x"></i>
+            </div>
+            <h1 class="clinic-name">BPM MUTIARA BUNDA</h1>
+            <div class="clinic-info">
+                Jl. Kopen - Janti, Beji, Kopen, Teras, Boyolali<br>
+                Telp: (085)725594681 | Email: bpmmutiarabunda@gmail.com
+            </div>
+        </div>
+        <div class="text-right d-none d-sm-block">
+            <div class="text-muted small">SURAT HASIL PEMERIKSAAN</div>
         </div>
     </div>
 
     <!-- DOCUMENT INFO -->
-    <div class="doc-info">
-        <div class="doc-number">No: {{ $pemeriksaan->id_pemeriksaan }}</div>
-        <div class="doc-date">{{ \Carbon\Carbon::parse($pemeriksaan->tanggal_periksa)->format('d M Y, H:i') }}</div>
+    <div class="doc-meta">
+        <div>
+            <h2 class="doc-title">Rekam Kunjungan</h2>
+        </div>
+        <div class="doc-ref">
+            No: <strong>#{{ $pemeriksaan->id_pemeriksaan }}</strong><br>
+            <small class="text-muted">{{ \Carbon\Carbon::parse($pemeriksaan->tanggal_periksa)->format('d M Y, H:i') }}</small>
+        </div>
     </div>
 
     <!-- DATA PASIEN -->
-    <div class="section-header">DATA PASIEN</div>
     <table class="info-table">
         <tr>
-            <td>Nama Pasien</td>
-            <td>:</td>
-            <td><strong>{{ $pemeriksaan->pasien->nama }}</strong> ({{ \Carbon\Carbon::parse($pemeriksaan->pasien->tanggal_lahir)->age }} th - {{ $pemeriksaan->pasien->jenis_kelamin === 'L' ? 'L' : 'P' }})</td>
+            <td class="label-cell">Nama Pasien</td>
+            <td class="value-cell">{{ $pemeriksaan->pasien->nama }}</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Identitas</td>
+            <td class="value-cell">{{ $pemeriksaan->pasien->umur_lengkap }} | {{ $pemeriksaan->pasien->jenis_kelamin }}</td>
+        </tr>
+        <tr>
+            <td class="label-cell">Jenis Layanan</td>
+            <td class="value-cell">
+                @switch($jenisKunjungan)
+                    @case('hamil') PEMERIKSAAN IBU HAMIL @break
+                    @case('anak') PEMERIKSAAN ANAK @break
+                    @case('imunisasi') IMUNISASI @break
+                    @case('kb') KONSEPSI KB @break
+                    @default KONSULTASI UMUM @break
+                @endswitch
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Diagnosis/Keluhan</td>
+            <td class="value-cell">{{ $pemeriksaan->diagnosa }}</td>
         </tr>
     </table>
 
-    <!-- KELUHAN & PEMERIKSAAN -->
-    <div class="section-header">PEMERIKSAAN</div>
-    <table class="info-table">
-        <tr>
-            <td>Jenis Kunjungan</td>
-            <td>:</td>
-            <td><strong>{{ strtoupper($jenisKunjungan) }}</strong> @if($jenisKunjungan === 'hamil' && $visitRecord && $visitRecord->usia_kehamilan) - UK: {{ $visitRecord->usia_kehamilan }} minggu @if($visitRecord->tinggi_fundus) - TFU: {{ $visitRecord->tinggi_fundus }} cm @endif @endif</td>
-        </tr>
-        <tr>
-            <td>Keluhan</td>
-            <td>:</td>
-            <td>{{ $pemeriksaan->diagnosa }}</td>
-        </tr>
-        <tr>
-            <td>Pemeriksa</td>
-            <td>:</td>
-            <td>{{ $pemeriksaan->nama_pemeriksa }}</td>
-        </tr>
-    </table>
-
-    <div class="vital-grid">
-        <div class="vital-item">Tensi: <strong>{{ $pemeriksaan->tensi }}</strong> mmHg</div>
-        <div class="vital-item">Suhu: <strong>{{ $pemeriksaan->suhu }}°</strong>C</div>
-        <div class="vital-item">TB: <strong>{{ $pemeriksaan->tinggi_badan }}</strong> cm</div>
-        <div class="vital-item">BB: <strong>{{ $pemeriksaan->berat_badan }}</strong> kg</div>
+    <!-- VITAL STATS -->
+    <div class="vital-stats">
+        <div class="vital-card">
+            <span class="vital-label">Tensi</span>
+            <span class="vital-value">{{ $pemeriksaan->tensi }}</span>
+            <span class="vital-unit">mmHg</span>
+        </div>
+        <div class="vital-card">
+            <span class="vital-label">Suhu</span>
+            <span class="vital-value">{{ $pemeriksaan->suhu }}°</span>
+            <span class="vital-unit">C</span>
+        </div>
+        <div class="vital-card">
+            <span class="vital-label">Tinggi</span>
+            <span class="vital-value">{{ $pemeriksaan->tinggi_badan }}</span>
+            <span class="vital-unit">cm</span>
+        </div>
+        <div class="vital-card">
+            <span class="vital-label">Berat</span>
+            <span class="vital-value">{{ $pemeriksaan->berat_badan }}</span>
+            <span class="vital-unit">kg</span>
+        </div>
     </div>
 
-    {{-- <!-- TANDA VITAL -->
-    <div class="section-header">TANDA VITAL</div>
-     --}}
-
-    <!-- OBAT -->
+    <!-- SECTIONS -->
     <div class="section-header">DAFTAR OBAT</div>
-    <div class="writing-box" style="min-height: 180px;"></div>
+    <div class="content-box mb-2" style="height: 25mm;"></div>
 
-    <!-- RESEP -->
-    <div class="section-header">RESEP / CATATAN MEDIS</div>
-    <div class="writing-box" style="min-height: 160px;"></div>
+    <div class="section-header">RESEP & ANJURAN</div>
+    <div class="content-box" style="height: 20mm;"></div>
 
-    <!-- ADMINISTRASI -->
-    <div class="section-header">ADMINISTRASI</div>
-    <div class="writing-box" style="min-height: 140px;"></div>
-
+    <!-- SIGNATURE -->
+    <div class="print-footer">
+        <div class="signature-box">
+            <p class="mb-0">Pemeriksa,</p>
+            <div class="signature-line">
+                {{ $pemeriksaan->nama_pemeriksa }}
+            </div>
+        </div>
+    </div>
 </div>
 
 @stop

@@ -29,6 +29,8 @@ class Facility extends Model
         return self::where('is_active', true)
             ->orderBy('display_order')
             ->orderBy('id')
-            ->get();
+            ->distinct()
+            ->get()
+            ->unique('title');
     }
 }

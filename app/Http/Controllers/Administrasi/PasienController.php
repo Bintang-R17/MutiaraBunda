@@ -123,7 +123,7 @@ class PasienController extends Controller
                         ->orWhere('alamat', 'LIKE', '%' . $term . '%')
                         ->orWhere('no_telp', 'LIKE', '%' . $term . '%')
                         ->limit(10)
-                        ->get(['id', 'nama', 'alamat', 'no_telp']);
+                        ->get(['id', 'nama', 'alamat', 'no_telp', 'tanggal_lahir']);
         
         return response()->json($pasien);
     }

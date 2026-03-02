@@ -22,7 +22,7 @@
                 <select name="jenis" id="jenis" class="form-control">
                     <option value="">Semua</option>
                     <option value="hamil" {{ request('jenis') === 'hamil' ? 'selected' : '' }}>Ibu Hamil</option>
-                    <option value="anak" {{ request('jenis') === 'anak' ? 'selected' : '' }}>Tumbuh Kembang</option>
+                    <option value="anak" {{ request('jenis') === 'anak' ? 'selected' : '' }}>Pemeriksaan Anak</option>
                     <option value="imunisasi" {{ request('jenis') === 'imunisasi' ? 'selected' : '' }}>Imunisasi</option>
                     <option value="umum" {{ request('jenis') === 'umum' ? 'selected' : '' }}>Konsultasi Umum</option>
                 </select>
@@ -87,14 +87,14 @@
                             <td>
                                 <strong>{{ $visit->patient->nama }}</strong><br>
                                 <small class="text-muted">
-                                    {{ $visit->patient->jenis_kelamin }} • {{ \Carbon\Carbon::parse($visit->patient->tanggal_lahir)->age }} tahun
+                                    {{ $visit->patient->jenis_kelamin }} • {{ $visit->patient->umur_lengkap }}
                                 </small>
                             </td>
                             <td>
                                 @php
                                     $badges = [
                                         'hamil' => ['text' => 'Ibu Hamil', 'color' => 'danger'],
-                                        'anak' => ['text' => 'Tumbuh Kembang', 'color' => 'primary'],
+                                        'anak' => ['text' => 'Pemeriksaan Anak', 'color' => 'primary'],
                                         'imunisasi' => ['text' => 'Imunisasi', 'color' => 'success'],
                                         'umum' => ['text' => 'Konsultasi Umum', 'color' => 'info'],
                                     ];

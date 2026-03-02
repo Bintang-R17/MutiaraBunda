@@ -18,9 +18,9 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
-        'email',
+        'username',
         'password',
+        'role',
     ];
 
     /**
@@ -42,4 +42,28 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    /**
+     * Get the user's display name for AdminLTE.
+     */
+    public function adminlte_image()
+    {
+        return 'https://ui-avatars.com/api/?name=' . urlencode($this->username) . '&color=7F9CF5&background=EBF4FF';
+    }
+
+    /**
+     * Get the user's display description for AdminLTE.
+     */
+    public function adminlte_desc()
+    {
+        return ucfirst($this->role);
+    }
+
+    /**
+     * Get the user's profile URL for AdminLTE.
+     */
+    public function adminlte_profile_url()
+    {
+        return false; // Disable profile URL for now
+    }
 }

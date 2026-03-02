@@ -25,7 +25,9 @@ class Pemeriksaan extends Model
     // field yang boleh diisi
     protected $fillable = [
         'id_pemeriksaan',
+        'visit_id',
         'id_pasien',
+        'jenis_kunjungan',
         'tanggal_periksa',
         'tensi',
         'suhu',
@@ -48,21 +50,19 @@ class Pemeriksaan extends Model
     }
 
     /**
+     * Relasi ke tabel visits (Master Kunjungan)
+     * Satu pemeriksaan medis belong to satu kunjungan
+     */
+    public function visit()
+    {
+        return $this->belongsTo(Visit::class, 'visit_id');
+    }
+
+    /**
      * Relasi ke tabel obat_pemeriksaan
      */
     public function obatPemeriksaan()
     {
-        return $this->hasMany(ObatPemeriksaan::class, 'id_pemeriksaan', 'id_pemeriksaan');
-    }
-
-    /**
-     * Relasi ke Visit (sistem bidan)
-     * Visit dibuat bersamaan dengan pemeriksaan, relasi berdasarkan patient_id & waktu
-     */
-    public function visit()
-    {
-        return $this->hasOne(Visit::class, 'patient_id', 'id_pasien')
-                    ->whereDate('waktu_datang', $this->tanggal_periksa)
-                    ->latest('waktu_datang');
+        return $this->hasMany(ObatPemeriksaan::class, 'tambah_data_id');
     }
 }

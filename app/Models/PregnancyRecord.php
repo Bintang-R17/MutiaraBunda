@@ -9,12 +9,18 @@ class PregnancyRecord extends Model
 {
     protected $fillable = [
         'visit_id',
+        'hpht',
         'usia_kehamilan',
         'tekanan_darah',
         'berat_badan',
+        'lila',
         'tinggi_fundus',
         'keluhan_utama',
         'tindakan_saran',
+    ];
+
+    protected $casts = [
+        'hpht' => 'date',
     ];
 
     /**
@@ -26,7 +32,7 @@ class PregnancyRecord extends Model
     }
 
     /**
-     * Get trimester kehamilan
+     * Get trimester kehamilan (computed)
      */
     public function getTrimesterAttribute(): int
     {
@@ -37,6 +43,39 @@ class PregnancyRecord extends Model
         } else {
             return 3;
         }
+    }
+
+    /**
+     * Get trimester dalam format teks
+     */
+    public function getTrimesterTextAttribute(): string
+    {
+        return 'Trimester ' . $this->trimester;
+    }
+
+    /**
+     * Cek status gizi berdasarkan LILA
+     * KEK (Kurang Energi Kronis) jika LILA < 23.5 cm
+     */
+    public function getStatusGiziAttribute(): string
+    {
+        if (!$this->lila) {
+            return 'Belum diukur';
+        }
+
+        if ($this->lila < 23.5) {
+            return 'KEK (Kurang Energi Kronis)';
+        } else {
+            return 'Normal';
+        }
+    }
+
+    /**
+     * Cek apakah ibu hamil mengalami KEK
+     */
+    public function isKEK(): bool
+    {
+        return $this->lila && $this->lila < 23.5;
     }
 
     /**

@@ -6,7 +6,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Data Pasien</h1>
-        <p class="text-muted mb-0 small">Manajemen data pasien klinik</p>
+        <p class="text-muted mb-0 small">Manajemen data pasien BPM</p>
     </div>
     <a href="{{ route('administrasi.pasien.create') }}" class="btn btn-primary btn-sm">
         <x-heroicon name="user-plus" class="w-4 h-4 inline-block" /> Tambah Pasien
@@ -99,7 +99,7 @@
                     </td>
 
                     <td>
-                        {{ \Carbon\Carbon::parse($p->tanggal_lahir)->age }} th
+                        {{ $p->umur_lengkap }}
                     </td>
 
                     <td>

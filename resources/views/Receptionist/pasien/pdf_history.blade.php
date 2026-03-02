@@ -10,13 +10,13 @@
 
 <center>
     <b>RIWAYAT PEMERIKSAAN</b><br>
-    Klinik Mutiara Bunda
+    BPM Mutiara Bunda
 </center>
 
 <hr>
 
 <b>{{ $pasien->nama }}</b><br>
-Umur: {{ $pasien->tanggal_lahir ? \Carbon\Carbon::parse($pasien->tanggal_lahir)->age : '-' }} th<br>
+Umur: {{ $pasien->tanggal_lahir ? $pasien->umur_lengkap : '-' }}<br>
 JK: {{ $pasien->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}<br>
 Telp: {{ $pasien->no_telp ?? '-' }}
 

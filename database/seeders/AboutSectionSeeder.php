@@ -15,12 +15,12 @@ class AboutSectionSeeder extends Seeder
         AboutSection::updateOrCreate(
             ['id' => 1],
             [
-                'title' => 'Tentang Klinik Mutiara Bunda',
-                'lead_text' => 'Klinik Mutiara Bunda adalah klinik kesehatan terpercaya yang telah melayani masyarakat Boyolali dan sekitarnya sejak tahun 2010.',
-                'description' => 'Dengan tim dokter dan tenaga medis profesional yang berpengalaman, kami menyediakan layanan kesehatan komprehensif mulai dari pemeriksaan umum, kesehatan ibu dan anak, hingga layanan gawat darurat 24 jam. Fasilitas modern dan lingkungan yang bersih serta nyaman menjadi prioritas kami untuk memberikan pelayanan kesehatan terbaik bagi Anda dan keluarga.',
-                'image_path' => 'assets/images/about/klinik-depan.jpg',
+                'title' => 'Tentang BPM Mutiara Bunda',
+                'lead_text' => 'BPM Mutiara Bunda adalah praktik mandiri bidan terpercaya yang telah melayani masyarakat Boyolali dan sekitarnya sejak tahun 2010.',
+                'description' => 'Dengan tim bidan dan tenaga medis profesional yang berpengalaman, kami menyediakan layanan kesehatan komprehensif mulai dari pemeriksaan ibu dan anak, pemeriksaan kehamilan, persalinan, KB, imunisasi, hingga layanan konsultasi kesehatan. Fasilitas modern dan lingkungan yang bersih serta nyaman menjadi prioritas kami untuk memberikan pelayanan kesehatan terbaik bagi Anda dan keluarga.',
+                'image_path' => null, // Upload via Admin Panel: Marketing > About Section
                 'patients_count' => 5000,
-                'doctors_count' => 12,
+                'doctors_count' => 8,
                 'experience_years' => 14,
                 'service_24h' => true,
                 'professional_team' => true,

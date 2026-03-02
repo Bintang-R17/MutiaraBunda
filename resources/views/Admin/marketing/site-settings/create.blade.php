@@ -45,7 +45,7 @@
                             <div class="form-group">
                                 <label for="site_name">Nama Situs <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control @error('site_name') is-invalid @enderror" 
-                                       id="site_name" name="site_name" value="{{ old('site_name', 'Klinik Mutiara Bunda') }}" required>
+                                       id="site_name" name="site_name" value="{{ old('site_name', 'BPM Mutiara Bunda') }}" required>
                                 @error('site_name')
                                 <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
@@ -133,7 +133,7 @@
                                     <div class="form-group">
                                         <label for="email">Email Utama</label>
                                         <input type="email" class="form-control @error('email') is-invalid @enderror" 
-                                               id="email" name="email" value="{{ old('email', 'info@klinik-mutiarabunda.com') }}" 
+                                               id="email" name="email" value="{{ old('email', 'info@bpm-mutiarabunda.com') }}" 
                                                placeholder="email@example.com">
                                         @error('email')
                                         <span class="invalid-feedback">{{ $message }}</span>
@@ -167,7 +167,7 @@
                                 <label for="address">Alamat Lengkap</label>
                                 <textarea class="form-control @error('address') is-invalid @enderror" 
                                           id="address" name="address" rows="3" 
-                                          placeholder="Alamat lengkap klinik...">{{ old('address', 'Jl. Raya Kopen, Kopen, Teras, Boyolali, Jawa Tengah 57372') }}</textarea>
+                                          placeholder="Alamat lengkap BPM...">{{ old('address', 'Jl. Raya Kopen, Kopen, Teras, Boyolali, Jawa Tengah 57372') }}</textarea>
                                 @error('address')
                                 <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
@@ -263,7 +263,7 @@
                                 <label for="meta_description">Meta Description</label>
                                 <textarea class="form-control @error('meta_description') is-invalid @enderror" 
                                           id="meta_description" name="meta_description" rows="3" 
-                                          placeholder="Deskripsi singkat untuk search engine...">{{ old('meta_description', 'Klinik Mutiara Bunda - Pelayanan Kesehatan Terpercaya') }}</textarea>
+                                          placeholder="Deskripsi singkat untuk search engine...">{{ old('meta_description', 'BPM Mutiara Bunda - Pelayanan Kesehatan Ibu dan Anak Terpercaya') }}</textarea>
                                 <small class="form-text text-muted">Max 160 karakter untuk hasil pencarian optimal</small>
                                 @error('meta_description')
                                 <span class="invalid-feedback">{{ $message }}</span>
@@ -274,7 +274,7 @@
                                 <label for="meta_keywords">Meta Keywords</label>
                                 <textarea class="form-control @error('meta_keywords') is-invalid @enderror" 
                                           id="meta_keywords" name="meta_keywords" rows="2" 
-                                          placeholder="keyword1, keyword2, keyword3...">{{ old('meta_keywords', 'klinik, bidan, boyolali, kesehatan') }}</textarea>
+                                          placeholder="keyword1, keyword2, keyword3...">{{ old('meta_keywords', 'BPM, bidan, boyolali, kesehatan ibu anak') }}</textarea>
                                 <small class="form-text text-muted">Pisahkan dengan koma</small>
                                 @error('meta_keywords')
                                 <span class="invalid-feedback">{{ $message }}</span>

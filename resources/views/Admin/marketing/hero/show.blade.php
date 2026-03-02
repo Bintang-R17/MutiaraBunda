@@ -68,11 +68,11 @@
                                 <td>{{ $hero->badge_2_text ?? '-' }}</td>
                             </tr>
                             <tr>
-                                <th>Pengalaman Klinik</th>
+                                <th>Pengalaman BPM</th>
                                 <td>{{ $hero->clinic_experience ?? '-' }}</td>
                             </tr>
                             <tr>
-                                <th>Jumlah Dokter</th>
+                                <th>Jumlah Bidan</th>
                                 <td>{{ $hero->doctors_count }}+</td>
                             </tr>
                             <tr>

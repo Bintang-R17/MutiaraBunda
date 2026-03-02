@@ -41,7 +41,7 @@
                         <label for="title">Judul <span class="text-danger">*</span></label>
                         <input type="text" class="form-control @error('title') is-invalid @enderror" 
                                id="title" name="title" value="{{ old('title', $about->title) }}" 
-                               placeholder="Contoh: Tentang Klinik Mutiara Bunda" required>
+                               placeholder="Contoh: Tentang BPM Mutiara Bunda" required>
                         @error('title')
                         <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
@@ -63,7 +63,7 @@
                         <label for="description">Deskripsi <span class="text-danger">*</span></label>
                         <textarea class="form-control @error('description') is-invalid @enderror" 
                                   id="description" name="description" rows="5" 
-                                  placeholder="Deskripsi lengkap tentang klinik..." required>{{ old('description', $about->description) }}</textarea>
+                                  placeholder="Deskripsi lengkap tentang BPM..." required>{{ old('description', $about->description) }}</textarea>
                         @error('description')
                         <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
@@ -115,7 +115,7 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="doctors_count">Jumlah Dokter <span class="text-danger">*</span></label>
+                                <label for="doctors_count">Jumlah Bidan <span class="text-danger">*</span></label>
                                 <input type="number" class="form-control @error('doctors_count') is-invalid @enderror" 
                                        id="doctors_count" name="doctors_count" 
                                        value="{{ old('doctors_count', $about->doctors_count) }}" min="0" required>

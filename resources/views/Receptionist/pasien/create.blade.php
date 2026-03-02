@@ -43,44 +43,181 @@
         @csrf
         <div class="card-body">
 
+            {{-- DATA PRIBADI --}}
+            <h5 class="mb-3 font-weight-semibold text-secondary">
+                <i class="fas fa-user"></i> Data Pribadi
+            </h5>
+
             <div class="row">
                 <div class="col-md-6">
                     <div class="form-group">
-                        <label>Nama Pasien</label>
-                        <input type="text" name="nama" class="form-control" placeholder="Masukkan nama pasien">
+                        <label for="nama">Nama Pasien <span class="text-danger">*</span></label>
+                        <input type="text" name="nama" id="nama" class="form-control @error('nama') is-invalid @enderror" 
+                               placeholder="Masukkan nama lengkap pasien" value="{{ old('nama') }}" required>
+                        @error('nama')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="form-group">
-                        <label>No. Telepon</label>
-                        <input type="text" name="no_telp" class="form-control" placeholder="08xxxxxxxxxx">
+                        <label for="nama_kk">Nama Kepala Keluarga</label>
+                        <input type="text" name="nama_kk" id="nama_kk" class="form-control @error('nama_kk') is-invalid @enderror" 
+                               placeholder="Nama KK (jika berbeda)" value="{{ old('nama_kk') }}">
+                        @error('nama_kk')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                        <small class="form-text text-muted">Kosongkan jika pasien adalah kepala keluarga</small>
                     </div>
                 </div>
             </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="nik">NIK (Nomor Induk Kependudukan)</label>
+                        <input type="text" name="nik" id="nik" class="form-control @error('nik') is-invalid @enderror" 
+                               placeholder="16 digit NIK" maxlength="16" value="{{ old('nik') }}">
+                        @error('nik')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                        <small class="form-text text-muted">
+                            <i class="fas fa-lock text-success"></i> Data NIK akan dienkripsi untuk keamanan
+                        </small>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="no_telp">No. Telepon <span class="text-danger">*</span></label>
+                        <input type="text" name="no_telp" id="no_telp" class="form-control @error('no_telp') is-invalid @enderror" 
+                               placeholder="08xxxxxxxxxx" value="{{ old('no_telp') }}" required>
+                        @error('no_telp')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            {{-- ALAMAT DETAIL --}}
+            <h5 class="mb-3 font-weight-semibold text-secondary">
+                <i class="fas fa-map-marker-alt"></i> Alamat Lengkap
+            </h5>
 
             <div class="form-group">
-                <label>Alamat</label>
-                <textarea name="alamat" class="form-control" rows="3"
-                    placeholder="Masukkan alamat lengkap"></textarea>
+                <label for="alamat">Alamat <span class="text-danger">*</span></label>
+                <input type="text" name="alamat" id="alamat" class="form-control @error('alamat') is-invalid @enderror" 
+                       placeholder="Jalan, Nomor Rumah, Kelurahan/Desa" value="{{ old('alamat') }}" required>
+                @error('alamat')
+                    <span class="invalid-feedback">{{ $message }}</span>
+                @enderror
             </div>
 
             <div class="row">
                 <div class="col-md-6">
                     <div class="form-group">
-                        <label>Tanggal Lahir</label>
-                        <input type="date" name="tanggal_lahir" class="form-control">
+                        <label for="dukuh">Dukuh/Dusun</label>
+                        <input type="text" name="dukuh" id="dukuh" class="form-control @error('dukuh') is-invalid @enderror" 
+                               placeholder="Nama Dukuh/Dusun" value="{{ old('dukuh') }}">
+                        @error('dukuh')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="rt">RT</label>
+                        <input type="text" name="rt" id="rt" class="form-control @error('rt') is-invalid @enderror" 
+                               placeholder="000" maxlength="3" value="{{ old('rt') }}">
+                        @error('rt')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="rw">RW</label>
+                        <input type="text" name="rw" id="rw" class="form-control @error('rw') is-invalid @enderror" 
+                               placeholder="000" maxlength="3" value="{{ old('rw') }}">
+                        @error('rw')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="desa">Desa/Kelurahan</label>
+                        <input type="text" name="desa" id="desa" class="form-control @error('desa') is-invalid @enderror" 
+                               placeholder="Nama Desa/Kelurahan" value="{{ old('desa') }}">
+                        @error('desa')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="kecamatan">Kecamatan</label>
+                        <input type="text" name="kecamatan" id="kecamatan" class="form-control @error('kecamatan') is-invalid @enderror" 
+                               placeholder="Nama Kecamatan" value="{{ old('kecamatan') }}">
+                        @error('kecamatan')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="kabupaten">Kabupaten/Kota</label>
+                        <input type="text" name="kabupaten" id="kabupaten" class="form-control @error('kabupaten') is-invalid @enderror" 
+                               placeholder="Nama Kabupaten/Kota" value="{{ old('kabupaten') }}">
+                        @error('kabupaten')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4">
+
+            {{-- DATA TAMBAHAN --}}
+            <h5 class="mb-3 font-weight-semibold text-secondary">
+                <i class="fas fa-info-circle"></i> Data Tambahan
+            </h5>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="tanggal_lahir">Tanggal Lahir <span class="text-danger">*</span></label>
+                        <input type="date" name="tanggal_lahir" id="tanggal_lahir" 
+                               class="form-control @error('tanggal_lahir') is-invalid @enderror" 
+                               value="{{ old('tanggal_lahir') }}" required>
+                        @error('tanggal_lahir')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="form-group">
-                        <label>Jenis Kelamin</label>
-                        <select name="jenis_kelamin" class="form-control">
-                            <option value="">-- Pilih --</option>
-                            <option value="L">Laki-laki</option>
-                            <option value="P">Perempuan</option>
+                        <label for="jenis_kelamin">Jenis Kelamin <span class="text-danger">*</span></label>
+                        <select name="jenis_kelamin" id="jenis_kelamin" 
+                                class="form-control @error('jenis_kelamin') is-invalid @enderror" required>
+                            <option value="">-- Pilih Jenis Kelamin --</option>
+                            <option value="L" {{ old('jenis_kelamin') == 'L' ? 'selected' : '' }}>Laki-laki</option>
+                            <option value="P" {{ old('jenis_kelamin') == 'P' ? 'selected' : '' }}>Perempuan</option>
                         </select>
+                        @error('jenis_kelamin')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
                     </div>
                 </div>
             </div>

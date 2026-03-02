@@ -8,6 +8,7 @@ use App\Models\PregnancyRecord;
 use App\Models\ChildRecord;
 use App\Models\ImmunizationRecord;
 use App\Models\GeneralRecord;
+use App\Models\Kbrecord;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -79,7 +80,7 @@ class VisitController extends Controller
         $jenis = $request->input('jenis');
 
         // Validasi jenis kunjungan
-        $validJenis = ['hamil', 'anak', 'umum', 'imunisasi'];
+        $validJenis = ['hamil', 'anak', 'umum', 'imunisasi','kb'];
         if (!in_array($jenis, $validJenis)) {
             return redirect()->route('visits.select-type', $patientId)
                            ->with('error', 'Jenis kunjungan tidak valid');
@@ -104,7 +105,7 @@ class VisitController extends Controller
 
         // Validasi base
         $request->validate([
-            'jenis_kunjungan' => 'required|in:hamil,anak,umum,imunisasi',
+            'jenis_kunjungan' => 'required|in:hamil,anak,umum,imunisasi,kb',
             'waktu_datang' => 'required|date',
         ]);
 
@@ -149,6 +150,7 @@ class VisitController extends Controller
             'anak' => $visit->childRecord,
             'imunisasi' => $visit->immunizationRecord,
             'umum' => $visit->generalRecord,
+            'kb' => $visit->kbRecord,
             default => null,
         };
 
@@ -168,6 +170,7 @@ class VisitController extends Controller
             'anak' => $visit->childRecord,
             'imunisasi' => $visit->immunizationRecord,
             'umum' => $visit->generalRecord,
+            'kb' => $visit->kbRecord,
             default => null,
         };
 
@@ -258,7 +261,6 @@ class VisitController extends Controller
                 $request->validate([
                     'berat_badan' => 'required|numeric|min:0',
                     'tinggi_badan' => 'required|numeric|min:0',
-                    'tindakan_edukasi' => 'required|string',
                 ]);
 
                 ChildRecord::create([
@@ -266,8 +268,6 @@ class VisitController extends Controller
                     'berat_badan' => $request->berat_badan,
                     'tinggi_badan' => $request->tinggi_badan,
                     'suhu_tubuh' => $request->suhu_tubuh,
-                    'keluhan' => $request->keluhan,
-                    'tindakan_edukasi' => $request->tindakan_edukasi,
                 ]);
                 break;
 
@@ -300,6 +300,22 @@ class VisitController extends Controller
                     'saran' => $request->saran,
                 ]);
                 break;
+            case 'kb':
+                $request->validate([
+                    'metode_kb' => 'required|string',
+                    'jumlah_anak_laki' => 'required|integer|min:0',
+                    'jumlah_anak_perempuan' => 'required|integer|min:0',
+                ]);
+
+                Kbrecord::create([
+                    'visit_id' => $visit->id,
+                    'metode_kb' => $request->metode_kb,
+                    'jenis_detail' => $request->jenis_detail,
+                    'jumlah_anak_laki' => $request->jumlah_anak_laki,
+                    'jumlah_anak_perempuan' => $request->jumlah_anak_perempuan,
+                    'catatan' => $request->catatan,
+                ]);
+            break;
         }
     }
 
@@ -331,7 +347,6 @@ class VisitController extends Controller
                 $request->validate([
                     'berat_badan' => 'required|numeric|min:0',
                     'tinggi_badan' => 'required|numeric|min:0',
-                    'tindakan_edukasi' => 'required|string',
                 ]);
 
                 $visit->childRecord->update([
@@ -339,7 +354,6 @@ class VisitController extends Controller
                     'tinggi_badan' => $request->tinggi_badan,
                     'suhu_tubuh' => $request->suhu_tubuh,
                     'keluhan' => $request->keluhan,
-                    'tindakan_edukasi' => $request->tindakan_edukasi,
                 ]);
                 break;
 
@@ -370,6 +384,21 @@ class VisitController extends Controller
                     'saran' => $request->saran,
                 ]);
                 break;
+            case 'kb':
+                $request->validate([
+                    'metode_kb' => 'required|string',
+                    'jumlah_anak_laki' => 'required|integer|min:0',
+                    'jumlah_anak_perempuan' => 'required|integer|min:0',
+                ]);
+
+                $visit->kbRecord->update([
+                    'metode_kb' => $request->metode_kb,
+                    'jenis_detail' => $request->jenis_detail,
+                    'jumlah_anak_laki' => $request->jumlah_anak_laki,
+                    'jumlah_anak_perempuan' => $request->jumlah_anak_perempuan,
+                    'catatan' => $request->catatan,
+                ]);
+            break;  
         }
     }
 }

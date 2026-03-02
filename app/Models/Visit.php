@@ -49,6 +49,7 @@ class Visit extends Model
             'anak' => $this->childRecord(),
             'imunisasi' => $this->immunizationRecord(),
             'umum' => $this->generalRecord(),
+            'kb' => $this->kbRecord(),
             default => null,
         };
     }
@@ -86,6 +87,20 @@ class Visit extends Model
     }
 
     /**
+     * Relasi ke Pemeriksaan Medis (tambah_data)
+     * Satu kunjungan bisa punya satu pemeriksaan medis dengan resep obat
+     */
+    public function pemeriksaan(): HasOne
+    {
+        return $this->hasOne(Pemeriksaan::class, 'visit_id');
+    }
+
+    public function kbRecord()
+    {
+        return $this->hasOne(KbRecord::class);
+    }
+    
+    /**
      * Scope untuk filter berdasarkan jenis kunjungan
      */
     public function scopeJenis($query, string $jenis)
@@ -112,4 +127,6 @@ class Visit extends Model
         
         return $this->waktu_datang->diffInMinutes($this->waktu_selesai);
     }
+
+    
 }

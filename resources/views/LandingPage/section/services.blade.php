@@ -1,11 +1,14 @@
 {{-- resources/views/sections/services.blade.php --}}
-<section id="layanan" class="py-5">
-    <div class="container py-5">
-        <div class="row">
-            <div class="col-lg-8 mx-auto text-center mb-5">
-                <h2 class="mb-3">Layanan Kami</h2>
-                <p class="text-muted">
-                    Kami menyediakan berbagai layanan kesehatan yang komprehensif untuk memenuhi kebutuhan Anda dan keluarga
+<section id="layanan" class="bg-premium-slate">
+    <div class="container">
+        <div class="row mb-5 justify-content-center text-center reveal">
+            <div class="col-lg-8">
+                <div class="badge-pill mb-3 d-inline-flex align-items-center py-2 px-3 rounded-pill bg-primary-soft">
+                    <span class="fw-bold text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.1em; color: var(--primary);">Layanan Kami</span>
+                </div>
+                <h2 class="section-title">Solusi Kesehatan <span class="text-gradient">Terpadu & Modern</span></h2>
+                <p class="text-slate-600 lead mx-auto" style="max-width: 700px;">
+                    Menghadirkan standar pelayanan medis tertinggi dengan dukungan teknologi mutakhir dan tenaga ahli berpengalaman.
                 </p>
             </div>
         </div>
@@ -13,44 +16,32 @@
         @if($services && $services->count() > 0)
         <div class="row g-4">
             @foreach($services as $service)
-            <div class="col-md-6 col-lg-4">
-                <div class="card h-100 border-0 shadow-sm hover-card">
-                    <div class="card-body text-center p-4">
-                        <div class="service-icon mb-3">
-                            <i class="{{ $service->icon }}" style="font-size: 3rem; color: #007bff;"></i>
-                        </div>
-                        <h5 class="card-title mb-3">{{ $service->title }}</h5>
-                        <p class="card-text text-muted">{{ $service->description }}</p>
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="card-premium">
+                    <div class="card-icon-box">
+                        <i class="{{ $service->icon }}"></i>
                     </div>
+                    <h4 class="fw-bold mb-3 text-slate-900">{{ $service->title }}</h4>
+                    <p class="text-slate-600 mb-4" style="font-size: 0.95rem;">{{ $service->description }}</p>
+                    <a href="#layanan-detail" class="text-decoration-none fw-bold text-primary d-inline-flex align-items-center premium-link">
+                        Lihat Detail <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
                 </div>
             </div>
             @endforeach
         </div>
         @else
-        <div class="text-center">
-            <p>Data layanan belum tersedia. Silakan tambahkan melalui panel admin.</p>
+        <div class="text-center py-5 bg-white rounded-4 shadow-sm reveal">
+            <div class="card-icon-box mx-auto mb-4">
+                <i class="bi bi-info-circle"></i>
+            </div>
+            <p class="text-slate-600 fw-medium">Layanan premium kami sedang dipersiapkan. Silakan hubungi kami untuk informasi lebih lanjut.</p>
         </div>
         @endif
     </div>
 </section>
 
 <style>
-.hover-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.hover-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
-}
-
-.service-icon {
-    width: 80px;
-    height: 80px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: #f8f9fa;
-    border-radius: 50%;
-}
+.premium-link { transition: all 0.3s ease; }
+.premium-link:hover { gap: 16px !important; color: var(--primary-light) !important; }
 </style>

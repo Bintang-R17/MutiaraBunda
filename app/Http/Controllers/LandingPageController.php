@@ -7,7 +7,9 @@ use App\Models\Facility;
 use App\Models\ContactSection;
 use App\Models\HeroSection;
 use App\Models\Service;
-use Illuminate\Http\Request;
+use App\Models\SiteSetting;
+use App\Models\Testimonial;
+use App\Models\Team;
 
 class LandingPageController extends Controller
 {
@@ -16,13 +18,18 @@ class LandingPageController extends Controller
      */
     public function index()
     {
+        $siteSetting = SiteSetting::first();
         $heroSection = HeroSection::getActive();
         $services = Service::getActive();
         $aboutSection = AboutSection::getActive();
         $facilities = Facility::getActive();
         $contactSection = ContactSection::getActive();
+        $testimonials = Testimonial::active()->latest()->take(6)->get();
+        $totalTestimonials = Testimonial::active()->count();
+        $averageRating = Testimonial::active()->avg('rating') ?? 5;
+        $teams = Team::getActive();
         
-        return view('LandingPage.welcome', compact('heroSection', 'services', 'aboutSection', 'facilities', 'contactSection'));
+        return view('LandingPage.welcome', compact('siteSetting', 'heroSection', 'services', 'aboutSection', 'facilities', 'contactSection', 'testimonials', 'totalTestimonials', 'averageRating', 'teams'));
     }
 
     /**

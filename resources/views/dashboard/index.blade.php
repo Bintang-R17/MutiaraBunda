@@ -1,15 +1,18 @@
 @extends('adminlte::page')
 
-@section('title', 'Dashboard Management')
+@section('title', 'Dashboard Management & Analytics')
 
 @section('content_header')
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Dashboard Management</h1>
-        <p class="text-muted mb-0 small">Real-time overview klinik Mutiara Bunda</p>
+        <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Dashboard Management & Analytics</h1>
+        <p class="text-muted mb-0 small">Real-time overview dan business insights BPM Mutiara Bunda</p>
     </div>
-    <div class="btn-group">
-        <button type="button" class="btn btn-outline-secondary btn-sm">
+    <div class="btn-group shadow-sm">
+        <a href="{{ route('administrasi.laporan.index') }}" class="btn btn-success btn-sm">
+            <i class="fas fa-file-export mr-1"></i> Buka Pusat Laporan
+        </a>
+        <button type="button" class="btn btn-white btn-sm border-left" onclick="window.location.reload()">
             <x-heroicon name="arrow-path" class="w-4 h-4 inline-block" /> Refresh
         </button>
     </div>
@@ -145,7 +148,34 @@
             </div>
         </div>
     </div>
-</div>
+                <!-- Quick Access Reports (NEW Integration) -->
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <div class="card border-0 shadow-sm bg-light">
+                            <div class="card-body py-3">
+                                <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                    <div class="d-flex align-items-center mb-2 mb-md-0">
+                                        <div class="bg-white p-2 rounded shadow-sm mr-3 text-success">
+                                            <i class="fas fa-file-invoice-dollar fa-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 font-weight-bold">Akses Cepat Laporan</h6>
+                                            <p class="text-muted small mb-0">Butuh rincian data lebih dalam? Klik tombol di samping.</p>
+                                        </div>
+                                    </div>
+                                    <div class="btn-group shadow-sm">
+                                        <a href="{{ route('administrasi.laporan.comprehensive') }}" class="btn btn-primary btn-sm px-3">
+                                            <i class="fas fa-layer-group mr-1"></i> Laporan Terintegrasi
+                                        </a>
+                                        <a href="{{ route('administrasi.laporan.keuangan') }}" class="btn btn-outline-primary btn-sm px-3 ml-2">
+                                            <i class="fas fa-wallet mr-1"></i> Keuangan
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             
             {{-- TAB 2: INSIGHTS --}}
@@ -326,6 +356,52 @@
         </div>
     </div>
 </div>
+
+<!-- Staff Productivity -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-bottom">
+                <h3 class="card-title font-weight-semibold mb-0">
+                    <x-heroicon name="user-group" class="w-5 h-5 inline-block text-gray-400" /> Staff Productivity
+                </h3>
+                <p class="text-muted small mb-0 mt-1">Performance metrics (30 hari terakhir)</p>
+            </div>
+            <div class="card-body table-responsive p-0">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Nama Pemeriksa</th>
+                            <th class="text-center">Total Visits</th>
+                            <th class="text-right">Total Revenue</th>
+                            <th class="text-right">Avg Revenue/Visit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($staffProductivity as $staff)
+                        <tr>
+                            <td class="font-weight-semibold">{{ $staff->nama_pemeriksa }}</td>
+                            <td class="text-center">
+                                <span class="badge badge-primary">{{ $staff->total_visits }}</span>
+                            </td>
+                            <td class="text-right font-weight-semibold text-success">
+                                Rp {{ number_format($staff->total_revenue, 0, ',', '.') }}
+                            </td>
+                            <td class="text-right text-muted">
+                                Rp {{ number_format($staff->avg_revenue, 0, ',', '.') }}
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-3">Belum ada data</td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
             </div>
             
             {{-- TAB 4: PATIENTS --}}
@@ -355,6 +431,55 @@
                             <td>{{ $item->pasien->nama ?? 'Unknown' }}</td>
                             <td><span class="badge" style="background-color: #eff6ff; color: #2563eb;">{{ $item->total_visits }}</span></td>
                             <td class="font-weight-semibold text-gray-900">Rp {{ number_format($item->total_spent, 0, ',', '.') }}</td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+@endif
+
+<!-- Churn Risk Alerts -->
+@if($churnRiskPatients->count() > 0)
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card border-0 shadow-sm border-left-warning">
+            <div class="card-header bg-white border-bottom">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h3 class="card-title font-weight-semibold mb-0">
+                        <x-heroicon name="exclamation-triangle" class="w-5 h-5 inline-block text-warning" /> Churn Risk Alert
+                    </h3>
+                    <span class="badge badge-warning">{{ $churnRiskCount }} pasien berisiko</span>
+                </div>
+                <p class="text-muted small mb-0 mt-1">Pasien bernilai tinggi yang tidak kunjung >60 hari</p>
+            </div>
+            <div class="card-body table-responsive p-0">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Nama Pasien</th>
+                            <th>No. Telp</th>
+                            <th>Last Visit</th>
+                            <th>Days Ago</th>
+                            <th>Lifetime Value</th>
+                            <th>Total Visits</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($churnRiskPatients as $patient)
+                        <tr>
+                            <td class="font-weight-semibold">{{ $patient->nama }}</td>
+                            <td>{{ $patient->no_telp }}</td>
+                            <td>{{ \Carbon\Carbon::parse($patient->last_visit)->format('d M Y') }}</td>
+                            <td>
+                                <span class="badge {{ $patient->days_ago > 90 ? 'badge-danger' : 'badge-warning' }}">
+                                    {{ $patient->days_ago }} hari
+                                </span>
+                            </td>
+                            <td class="font-weight-semibold text-success">Rp {{ number_format($patient->lifetime_value, 0, ',', '.') }}</td>
+                            <td><span class="badge badge-info">{{ $patient->total_visits }}x</span></td>
                         </tr>
                         @endforeach
                     </tbody>

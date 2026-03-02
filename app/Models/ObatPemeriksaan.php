@@ -15,7 +15,7 @@ class ObatPemeriksaan extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'id_pemeriksaan',
+        'tambah_data_id',
         'id_obat',
         'jumlah',
         'subtotal',
@@ -26,7 +26,7 @@ class ObatPemeriksaan extends Model
      */
     public function pemeriksaan()
     {
-        return $this->belongsTo(Pemeriksaan::class, 'id_pemeriksaan', 'id_pemeriksaan');
+        return $this->belongsTo(Pemeriksaan::class, 'tambah_data_id');
     }
 
     /**

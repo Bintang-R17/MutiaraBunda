@@ -30,7 +30,7 @@
         <div class="row mb-3">
             <div class="col-md-6">
                 <strong>Nama:</strong> {{ $pemeriksaan->pasien->nama ?? '-' }}<br>
-                <strong>Umur:</strong> {{ $pemeriksaan->umur }} tahun<br>
+                <strong>Umur:</strong> {{ $pemeriksaan->pasien->umur_lengkap ?? '-' }}<br>
                 <strong>Tanggal Periksa:</strong>
                 {{ \Carbon\Carbon::parse($pemeriksaan->tanggal_periksa)->format('d/m/Y H:i') }}
             </div>

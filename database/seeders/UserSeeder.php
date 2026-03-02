@@ -2,40 +2,37 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('users')->insert([
+        $users = [
             [
-                'id' => 1,
                 'username' => 'admin',
-                'password' => 'admin123',
+                'password' => Hash::make('admin123'),
+                'role' => 'admin',
             ],
             [
-                'id' => 2,
                 'username' => 'receptionist',
-                'password' => 'recep123',
+                'password' => Hash::make('recep123'),
+                'role' => 'receptionist',
             ],
             [
-                'id' => 3,
-                'username' => 'doctor',
-                'password' => 'doctor123',
-            ],
-            [
-                'id' => 4,
                 'username' => 'staff',
-                'password' => 'staff123',
+                'password' => Hash::make('staff123'),
+                'role' => 'staff',
             ],
-            [
-                'id' => 5,
-                'username' => 'manager',
-                'password' => 'manager123',
-            ],
-        ]);
+        ];
+
+        foreach ($users as $userData) {
+            User::updateOrCreate(
+                ['username' => $userData['username']],
+                $userData
+            );
+        }
     }
 }

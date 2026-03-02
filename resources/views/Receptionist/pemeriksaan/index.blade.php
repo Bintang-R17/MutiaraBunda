@@ -6,10 +6,10 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Data Pemeriksaan</h1>
-        <p class="text-muted mb-0 small">Riwayat pemeriksaan pasien klinik</p>
+        <p class="text-muted mb-0 small">Riwayat pemeriksaan pasien BPM</p>
     </div>
     <a href="{{ route('administrasi.pemeriksaan.create') }}" class="btn btn-primary btn-sm">
-        <x-heroicon name="clipboard-document-list" class="w-4 h-4 inline-block" /> Tambah Pemeriksaan
+        <i class="fas fa-plus-circle"></i> Tambah Pemeriksaan
     </a>
 </div>
 @stop
@@ -47,7 +47,7 @@
                         <h2 class="mb-0 font-weight-bold" style="font-size: 2rem; color: #111827;">{{ $data->total() }}</h2>
                     </div>
                     <div class="text-right">
-                        <x-heroicon name="clipboard-document-list" class="w-8 h-8 text-gray-400" />
+                        <i class="fas fa-clipboard-list fa-2x text-gray-400"></i>
                     </div>
                 </div>
             </div>
@@ -63,7 +63,7 @@
                         <h2 class="mb-0 font-weight-bold" style="font-size: 2rem; color: #111827;">{{ $data->where('status','completed')->count() }}</h2>
                     </div>
                     <div class="text-right">
-                        <x-heroicon name="check-circle" class="w-8 h-8" style="color: #10b981;" />
+                        <i class="fas fa-check-circle fa-2x" style="color: #10b981;"></i>
                     </div>
                 </div>
             </div>
@@ -79,7 +79,7 @@
                         <h2 class="mb-0 font-weight-bold" style="font-size: 2rem; color: #111827;">{{ $data->where('status','pending')->count() }}</h2>
                     </div>
                     <div class="text-right">
-                        <x-heroicon name="clock" class="w-8 h-8" style="color: #f59e0b;" />
+                        <i class="fas fa-clock fa-2x" style="color: #f59e0b;"></i>
                     </div>
                 </div>
             </div>
@@ -91,7 +91,7 @@
 <div class="card border-0 shadow-sm">
     <div class="card-header bg-white border-bottom">
         <h3 class="card-title font-weight-semibold mb-0">
-            <x-heroicon name="clipboard-document-list" class="w-5 h-5 inline-block text-gray-400" /> Tabel Pemeriksaan
+            <i class="fas fa-clipboard-list"></i> Tabel Pemeriksaan
         </h3>
     </div>
 
@@ -106,7 +106,7 @@
                     <th>Pemeriksa</th>
                     <th>Diagnosa</th>
                     <th>Status</th>
-                    <th width="120">Aksi</th>
+                    <th width="140">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -141,13 +141,33 @@
                                class="btn btn-outline-secondary"
                                data-toggle="tooltip"
                                title="Detail">
-                                <x-heroicon name="eye" class="w-4 h-4 inline-block" />
+                                <i class="fas fa-eye"></i>
                             </a>
-                            <a href="{{ route('administrasi.pemeriksaan.edit',$item->id_pemeriksaan) }}"
-                               class="btn btn-outline-secondary"
+                            
+                            @if($item->status === 'pending')
+                                {{-- Tombol Lengkapi Data untuk status pending --}}
+                                <a href="{{ route('administrasi.pemeriksaan.complete',$item->id_pemeriksaan) }}"
+                                   class="btn btn-outline-success"
+                                   data-toggle="tooltip"
+                                   title="Lengkapi Data">
+                                    <i class="fas fa-file-medical"></i>
+                                </a>
+                            @else
+                                {{-- Tombol Edit untuk status completed --}}
+                                <a href="{{ route('administrasi.pemeriksaan.edit',$item->id_pemeriksaan) }}"
+                                   class="btn btn-outline-secondary"
+                                   data-toggle="tooltip"
+                                   title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            @endif
+                            
+                            <a href="{{ route('administrasi.pemeriksaan.print',$item->id_pemeriksaan) }}"
+                               class="btn btn-outline-info"
                                data-toggle="tooltip"
-                               title="Edit">
-                                <x-heroicon name="pencil" class="w-4 h-4 inline-block" />
+                               title="Print"
+                               target="_blank">
+                                <i class="fas fa-print"></i>
                             </a>
                         </div>
                     </td>
@@ -155,7 +175,7 @@
                 @empty
                 <tr>
                     <td colspan="7" class="text-center py-5 text-muted">
-                        <x-heroicon name="clipboard-document-list" class="w-12 h-12 inline-block mb-2 text-gray-400" /><br>
+                        <i class="fas fa-clipboard-list fa-3x mb-2 text-gray-400"></i><br>
                         Belum ada data pemeriksaan
                     </td>
                 </tr>

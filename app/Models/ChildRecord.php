@@ -12,8 +12,6 @@ class ChildRecord extends Model
         'berat_badan',
         'tinggi_badan',
         'suhu_tubuh',
-        'keluhan',
-        'tindakan_edukasi',
     ];
 
     /**

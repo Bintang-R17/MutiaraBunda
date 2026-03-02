@@ -35,7 +35,7 @@ class PemeriksaanController extends Controller
         // Validasi input dengan pesan error custom
         $validated = $request->validate([
             'id_pasien'      => 'required|integer|exists:pasien,id',
-            'jenis_kunjungan' => 'required|in:umum,hamil,anak,imunisasi',
+            'jenis_kunjungan' => 'required|in:umum,hamil,anak,imunisasi,kb',
             'diagnosa'       => 'required|string|max:500|min:3',
             'tensi'          => 'nullable|string|max:20',
             'suhu'           => 'nullable|numeric|min:0|max:50',
@@ -48,12 +48,14 @@ class PemeriksaanController extends Controller
             'tinggi_fundus'       => 'nullable|numeric|min:0',
             
             'keluhan_anak'        => 'nullable|string',
-            'tindakan_edukasi'    => 'required_if:jenis_kunjungan,anak|nullable|string',
             
             'jenis_imunisasi'     => 'required_if:jenis_kunjungan,imunisasi|nullable|string',
             'dosis_ke'            => 'required_if:jenis_kunjungan,imunisasi|nullable|integer|min:1',
             'lokasi_suntik'       => 'nullable|string',
             'catatan_reaksi'      => 'nullable|string',
+            'metode_kb' => 'required_if:jenis_kunjungan,kb|string',
+            'jumlah_anak_laki' => 'required_if:jenis_kunjungan,kb|integer|min:0',
+            'jumlah_anak_perempuan' => 'required_if:jenis_kunjungan,kb|integer|min:0',
         ], [
             'id_pasien.required' => 'Pasien harus dipilih',
             'id_pasien.exists' => 'Pasien tidak ditemukan di database',
@@ -65,10 +67,6 @@ class PemeriksaanController extends Controller
             'tinggi_badan.max' => 'Tinggi badan maksimal 300 cm',
             'berat_badan.max' => 'Berat badan maksimal 500 kg',
             'nama_pemeriksa.min' => 'Nama pemeriksa minimal 3 karakter',
-            
-            'usia_kehamilan.required_if' => 'Usia kehamilan wajib diisi untuk kunjungan ibu hamil',
-            
-            'tindakan_edukasi.required_if' => 'Tindakan & edukasi wajib diisi untuk kunjungan anak',
             
             'jenis_imunisasi.required_if' => 'Jenis imunisasi wajib dipilih',
             'dosis_ke.required_if' => 'Dosis ke- wajib diisi',
@@ -135,6 +133,10 @@ class PemeriksaanController extends Controller
                     'status' => 'waiting',
                 ]);
 
+                // 2.1. LINK VISIT KE PEMERIKSAAN
+                $pemeriksaan->visit_id = $visit->id;
+                $pemeriksaan->save();
+
                 // 3. SIMPAN RECORD SPESIFIK SESUAI JENIS KUNJUNGAN
                 $this->saveVisitRecord($visit, $validated['jenis_kunjungan'], $validated);
 
@@ -168,10 +170,10 @@ class PemeriksaanController extends Controller
                     'visit_id' => $visit->id,
                     'usia_kehamilan' => $data['usia_kehamilan'],
                     'tekanan_darah' => $data['tensi'] ?? '-',
-                    'berat_badan' => $data['berat_badan'] ?? 0,
+                    'berat_badan' => $data['berat_adan'] ?? 0,
                     'tinggi_fundus' => $data['tinggi_fundus'] ?? null,
                     'keluhan_utama' => $data['diagnosa'], // Gunakan keluhan dari form utama
-                    'tindakan_saran' => null, // Akan diisi setelah pemeriksaan dokter
+                    'tindakan_saran' => null, // Akan diisi setelah pemeriksaan bidan
                 ]);
                 break;
 
@@ -181,8 +183,6 @@ class PemeriksaanController extends Controller
                     'berat_badan' => $data['berat_badan'] ?? 0,
                     'tinggi_badan' => $data['tinggi_badan'] ?? 0,
                     'suhu_tubuh' => $data['suhu'] ?? null,  // Gunakan suhu dari form utama
-                    'keluhan' => $data['keluhan_anak'] ?? null,
-                    'tindakan_edukasi' => $data['tindakan_edukasi'],
                 ]);
                 break;
 
@@ -205,6 +205,16 @@ class PemeriksaanController extends Controller
                     'saran' => null,
                 ]);
                 break;
+            case 'kb':
+                \App\Models\KbRecord::create([
+                    'visit_id' => $visit->id,
+                    'metode_kb' => $data['metode_kb'],
+                    'jenis_detail' => $data['jenis_detail'] ?? null,
+                    'jumlah_anak_laki' => $data['jumlah_anak_laki'],
+                    'jumlah_anak_perempuan' => $data['jumlah_anak_perempuan'],
+                    'catatan' => null,
+                ]);
+            break;
         }
     }
 
@@ -305,7 +315,7 @@ class PemeriksaanController extends Controller
         // Load visit data jika ada
         $visit = Visit::where('patient_id', $pemeriksaan->id_pasien)
                      ->whereDate('waktu_datang', $pemeriksaan->tanggal_periksa)
-                     ->with(['pregnancyRecord', 'childRecord', 'immunizationRecord', 'generalRecord'])
+                     ->with(['pregnancyRecord', 'childRecord', 'immunizationRecord', 'generalRecord', 'kbRecord'])
                      ->first();
         
         // Get specific record based on jenis kunjungan
@@ -316,6 +326,7 @@ class PemeriksaanController extends Controller
                 'anak' => $visit->childRecord,
                 'imunisasi' => $visit->immunizationRecord,
                 'umum' => $visit->generalRecord,
+                'kb' => $visit->kbRecord,
                 default => null,
             };
         }
@@ -349,7 +360,7 @@ class PemeriksaanController extends Controller
         ]);
 
         // Hapus obat lama jika ada
-        \App\Models\ObatPemeriksaan::where('id_pemeriksaan', $pemeriksaan->id_pemeriksaan)->delete();
+        \App\Models\ObatPemeriksaan::where('tambah_data_id', $pemeriksaan->id_pemeriksaan)->delete();
 
         // Simpan obat yang baru dipilih (jika ada)
         if ($request->obat) {
@@ -360,7 +371,7 @@ class PemeriksaanController extends Controller
                 }
                 
                 \App\Models\ObatPemeriksaan::create([
-                    'id_pemeriksaan' => $pemeriksaan->id_pemeriksaan,
+                    'tambah_data_id' => $pemeriksaan->id_pemeriksaan,
                     'id_obat'        => $obatData['id_obat'],
                     'jumlah'         => $obatData['jumlah'] ?? 1,
                     'subtotal'       => 0,
@@ -381,32 +392,140 @@ class PemeriksaanController extends Controller
     }
 
     // Print PDF pemeriksaan
-    public function print(Pemeriksaan $pemeriksaan)
+    public function print($id)
     {
-        // Load relasi pasien
-        $pemeriksaan->load('pasien');
+        $pemeriksaan = \App\Models\Pemeriksaan::with([
+            'visit.pregnancyRecord',
+            'visit.childRecord',
+            'visit.immunizationRecord',
+            'visit.generalRecord',
+            'visit.kbRecord',
+            'pasien'
+        ])->where('id_pemeriksaan', $id)->firstOrFail();
+
+        $visit = $pemeriksaan->visit;
+
+        if (!$visit) {
+            abort(404, 'Visit tidak ditemukan untuk pemeriksaan ini.');
+        }
+
+        $jenisKunjungan = $visit->jenis_kunjungan;
+
+        // Ambil record spesifik berdasarkan jenis
+        $visitRecord = match ($jenisKunjungan) {
+            'hamil'      => $visit->pregnancyRecord,
+            'anak'       => $visit->childRecord,
+            'imunisasi'  => $visit->immunizationRecord,
+            'umum'       => $visit->generalRecord,
+            'kb'         => $visit->kbRecord,
+            default      => null,
+        };
+
+        return view('Receptionist.pemeriksaan.print', [
+            'pemeriksaan'   => $pemeriksaan,
+            'visitRecord'   => $visitRecord,
+            'jenisKunjungan'=> $jenisKunjungan,
+        ]);
+    }
+
+    // Form untuk lengkapi data post-pemeriksaan fisik
+    public function completeForm(Pemeriksaan $pemeriksaan)
+    {
+        // Load relasi pasien dan visit
+        $pemeriksaan->load('pasien', 'visit.pregnancyRecord', 'visit.childRecord', 'visit.immunizationRecord', 'visit.generalRecord');
         
-        // Load visit data jika ada
-        $visit = Visit::where('patient_id', $pemeriksaan->id_pasien)
-                     ->whereDate('waktu_datang', $pemeriksaan->tanggal_periksa)
-                     ->with(['pregnancyRecord', 'childRecord', 'immunizationRecord', 'generalRecord'])
-                     ->first();
+        // Get visit dari relasi
+        $visit = $pemeriksaan->visit;
         
-        // Get specific record based on jenis kunjungan (default umum jika tidak ada)
-        $visitRecord = null;
-        $jenisKunjungan = 'umum';
-        
-        if ($visit) {
-            $jenisKunjungan = $visit->jenis_kunjungan;
-            $visitRecord = match($visit->jenis_kunjungan) {
-                'hamil' => $visit->pregnancyRecord,
-                'anak' => $visit->childRecord,
-                'imunisasi' => $visit->immunizationRecord,
-                'umum' => $visit->generalRecord,
-                default => null,
-            };
+        // Fallback: Jika tidak ada visit dari relasi, cari berdasarkan tanggal (untuk data lama)
+        if (!$visit) {
+            $visit = Visit::where('patient_id', $pemeriksaan->id_pasien)
+                         ->whereDate('waktu_datang', $pemeriksaan->tanggal_periksa)
+                         ->with(['pregnancyRecord', 'childRecord', 'immunizationRecord', 'generalRecord'])
+                         ->first();
         }
         
-        return view('Receptionist.pemeriksaan.print', compact('pemeriksaan', 'visit', 'visitRecord', 'jenisKunjungan'));
+        return view('Receptionist.pemeriksaan.complete', compact('pemeriksaan', 'visit'));
+    }
+
+    // Proses update data post-pemeriksaan fisik
+    public function updateComplete(Request $request, Pemeriksaan $pemeriksaan)
+    {
+        // Validasi input
+        $validated = $request->validate([
+            'diagnosa'       => 'required|string|max:500|min:3',
+            'tindakan'       => 'nullable|string',
+            'catatan_medis'  => 'nullable|string',
+            'total_harga'    => 'required|numeric|min:0',
+            'obat'           => 'nullable|array',
+            'obat.*.id_obat' => 'nullable|exists:obat,id',
+            'obat.*.jumlah'  => 'nullable|integer|min:1',
+            
+            // Untuk ibu hamil
+            'tinggi_fundus'     => 'nullable|numeric|min:0',
+            'tindakan_saran'    => 'nullable|string',
+        ], [
+            'diagnosa.required' => 'Diagnosa wajib diisi',
+            'diagnosa.min' => 'Diagnosa minimal 3 karakter',
+            'total_harga.required' => 'Total biaya pemeriksaan wajib diisi',
+            'total_harga.min' => 'Total biaya tidak boleh negatif',
+        ]);
+
+        try {
+            return DB::transaction(function () use ($request, $pemeriksaan, $validated) {
+                // Update data pemeriksaan utama
+                $pemeriksaan->update([
+                    'diagnosa'      => $request->diagnosa,
+                    'tindakan'      => $request->tindakan,
+                    'catatan_medis' => $request->catatan_medis,
+                    'total_harga'   => $request->total_harga,
+                    'status'        => 'completed',
+                ]);
+
+                // Update data spesifik berdasarkan jenis kunjungan
+                $visit = Visit::where('patient_id', $pemeriksaan->id_pasien)
+                             ->whereDate('waktu_datang', $pemeriksaan->tanggal_periksa)
+                             ->first();
+
+                if ($visit && $visit->jenis_kunjungan === 'hamil') {
+                    // Update pregnancy record dengan tinggi fundus
+                    $pregnancyRecord = PregnancyRecord::where('visit_id', $visit->id)->first();
+                    if ($pregnancyRecord) {
+                        $pregnancyRecord->update([
+                            'tinggi_fundus'  => $request->tinggi_fundus,
+                            'tindakan_saran' => $request->tindakan_saran,
+                        ]);
+                    }
+                }
+
+                // Hapus obat lama jika ada
+                \App\Models\ObatPemeriksaan::where('tambah_data_id', $pemeriksaan->id_pemeriksaan)->delete();
+
+                // Simpan obat yang baru dipilih (jika ada)
+                if ($request->obat) {
+                    foreach ($request->obat as $obatData) {
+                        // Skip jika obat tidak dipilih
+                        if (empty($obatData['id_obat'])) {
+                            continue;
+                        }
+                        
+                        \App\Models\ObatPemeriksaan::create([
+                            'tambah_data_id' => $pemeriksaan->id_pemeriksaan,
+                            'id_obat'        => $obatData['id_obat'],
+                            'jumlah'         => $obatData['jumlah'] ?? 1,
+                            'subtotal'       => 0,
+                        ]);
+                    }
+                }
+
+                return redirect()->route('administrasi.pemeriksaan.index')
+                                 ->with('success', 'Data pemeriksaan berhasil dilengkapi!');
+            });
+        } catch (\Exception $e) {
+            Log::error('Error completing pemeriksaan: ' . $e->getMessage());
+            return redirect()->back()
+                           ->withInput()
+                           ->withErrors(['error' => 'Terjadi kesalahan saat menyimpan data: ' . $e->getMessage()]);
+        }
     }
 }

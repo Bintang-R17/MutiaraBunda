@@ -15,6 +15,7 @@ class PemeriksaanSeeder extends Seeder
             [
                 'id_pemeriksaan' => 'PMR001',
                 'id_pasien' => 1,
+                'jenis_kunjungan' => 'Konsultasi Umum',
                 'tanggal_periksa' => Carbon::now()->subDays(30),
                 'tensi' => '120/80',
                 'suhu' => 37.8,
@@ -30,6 +31,7 @@ class PemeriksaanSeeder extends Seeder
             [
                 'id_pemeriksaan' => 'PMR002',
                 'id_pasien' => 1,
+                'jenis_kunjungan' => 'Kontrol Rutin',
                 'tanggal_periksa' => Carbon::now()->subDays(15),
                 'tensi' => '115/75',
                 'suhu' => 36.5,
@@ -45,6 +47,7 @@ class PemeriksaanSeeder extends Seeder
             [
                 'id_pemeriksaan' => 'PMR003',
                 'id_pasien' => 1,
+                'jenis_kunjungan' => 'Konsultasi Umum',
                 'tanggal_periksa' => Carbon::now()->subDays(2),
                 'tensi' => '118/78',
                 'suhu' => 36.7,
@@ -62,6 +65,7 @@ class PemeriksaanSeeder extends Seeder
             [
                 'id_pemeriksaan' => 'PMR004',
                 'id_pasien' => 2,
+                'jenis_kunjungan' => 'Konsultasi Umum',
                 'tanggal_periksa' => Carbon::now()->subDays(20),
                 'tensi' => '130/85',
                 'suhu' => 37.5,
@@ -77,6 +81,7 @@ class PemeriksaanSeeder extends Seeder
             [
                 'id_pemeriksaan' => 'PMR005',
                 'id_pasien' => 2,
+                'jenis_kunjungan' => 'Konsultasi Umum',
                 'tanggal_periksa' => Carbon::now()->subDays(5),
                 'tensi' => '125/80',
                 'suhu' => 37.2,
@@ -94,6 +99,7 @@ class PemeriksaanSeeder extends Seeder
             [
                 'id_pemeriksaan' => 'PMR006',
                 'id_pasien' => 3,
+                'jenis_kunjungan' => 'Pemeriksaan Khusus',
                 'tanggal_periksa' => Carbon::now()->subDays(45),
                 'tensi' => '110/70',
                 'suhu' => 36.4,
@@ -109,6 +115,7 @@ class PemeriksaanSeeder extends Seeder
             [
                 'id_pemeriksaan' => 'PMR007',
                 'id_pasien' => 3,
+                'jenis_kunjungan' => 'Kontrol Rutin',
                 'tanggal_periksa' => Carbon::now()->subDays(30),
                 'tensi' => '112/72',
                 'suhu' => 36.6,
@@ -124,6 +131,7 @@ class PemeriksaanSeeder extends Seeder
             [
                 'id_pemeriksaan' => 'PMR008',
                 'id_pasien' => 3,
+                'jenis_kunjungan' => 'Konsultasi Umum',
                 'tanggal_periksa' => Carbon::now()->subDays(10),
                 'tensi' => '115/75',
                 'suhu' => 36.8,
@@ -139,6 +147,7 @@ class PemeriksaanSeeder extends Seeder
             [
                 'id_pemeriksaan' => 'PMR009',
                 'id_pasien' => 3,
+                'jenis_kunjungan' => 'Kontrol Rutin',
                 'tanggal_periksa' => Carbon::now()->subDays(1),
                 'tensi' => '115/75',
                 'suhu' => 36.7,
@@ -156,6 +165,7 @@ class PemeriksaanSeeder extends Seeder
             [
                 'id_pemeriksaan' => 'PMR010',
                 'id_pasien' => 4,
+                'jenis_kunjungan' => 'Konsultasi Umum',
                 'tanggal_periksa' => Carbon::now()->subDays(7),
                 'tensi' => '120/80',
                 'suhu' => 36.5,
@@ -173,6 +183,7 @@ class PemeriksaanSeeder extends Seeder
             [
                 'id_pemeriksaan' => 'PMR011',
                 'id_pasien' => 5,
+                'jenis_kunjungan' => 'Gawat Darurat',
                 'tanggal_periksa' => Carbon::now(),
                 'tensi' => '125/82',
                 'suhu' => 38.5,
@@ -187,6 +198,11 @@ class PemeriksaanSeeder extends Seeder
             ],
         ];
 
-        DB::table('tambah_data')->insert($pemeriksaan);
+        foreach ($pemeriksaan as $data) {
+            DB::table('tambah_data')->updateOrInsert(
+                ['id_pemeriksaan' => $data['id_pemeriksaan']],
+                $data
+            );
+        }
     }
 }

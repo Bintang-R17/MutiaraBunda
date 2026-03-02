@@ -90,7 +90,7 @@
                         <div class="info-box bg-gradient-success">
                             <span class="info-box-icon"><i class="fas fa-user-md"></i></span>
                             <div class="info-box-content">
-                                <span class="info-box-text">Dokter Ahli</span>
+                                <span class="info-box-text">Bidan Profesional</span>
                                 <span class="info-box-number">{{ $about->doctors_count }}+</span>
                             </div>
                         </div>

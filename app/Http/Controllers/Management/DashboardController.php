@@ -183,6 +183,43 @@ class DashboardController extends Controller
                 return $item;
             });
 
+        // ===== CHURN RISK ANALYSIS (from Analytics) =====
+        // Patients tidak kunjung >60 hari dengan lifetime value tinggi
+        $churnRiskPatients = DB::table('tambah_data as td')
+            ->join('pasien as p', 'td.id_pasien', '=', 'p.id')
+            ->select('p.id', 'p.nama', 'p.no_telp')
+            ->selectRaw('MAX(td.tanggal_periksa) as last_visit')
+            ->selectRaw('SUM(td.total_harga) as lifetime_value')
+            ->selectRaw('COUNT(*) as total_visits')
+            ->selectRaw('DATEDIFF(NOW(), MAX(td.tanggal_periksa)) as days_ago')
+            ->groupBy('p.id', 'p.nama', 'p.no_telp')
+            ->havingRaw('DATEDIFF(NOW(), MAX(td.tanggal_periksa)) > 60')
+            ->havingRaw('SUM(td.total_harga) > 500000')
+            ->orderBy('lifetime_value', 'desc')
+            ->limit(10)
+            ->get();
+
+        $churnRiskCount = DB::table('tambah_data')
+            ->select('id_pasien')
+            ->selectRaw('MAX(tanggal_periksa) as last_visit')
+            ->selectRaw('SUM(total_harga) as lifetime_value')
+            ->groupBy('id_pasien')
+            ->havingRaw('DATEDIFF(NOW(), MAX(tanggal_periksa)) > 60')
+            ->havingRaw('SUM(total_harga) > 500000')
+            ->count();
+
+        // ===== STAFF PRODUCTIVITY WITH REVENUE (from Analytics) =====
+        $staffProductivity = DB::table('tambah_data')
+            ->select('nama_pemeriksa')
+            ->selectRaw('COUNT(*) as total_visits')
+            ->selectRaw('SUM(total_harga) as total_revenue')
+            ->selectRaw('AVG(total_harga) as avg_revenue')
+            ->where('tanggal_periksa', '>=', now()->subDays(30))
+            ->whereNotNull('nama_pemeriksa')
+            ->groupBy('nama_pemeriksa')
+            ->orderBy('total_revenue', 'desc')
+            ->get();
+
         return view('dashboard.index', compact(
             'pemeriksaanHariIni',
             'pasienHariIni',
@@ -204,7 +241,10 @@ class DashboardController extends Controller
             'avgRevenuePerPatient',
             'growthRate',
             'retentionRate',
-            'topPatients'
+            'topPatients',
+            'churnRiskPatients',
+            'churnRiskCount',
+            'staffProductivity'
         ));
     }
 }
