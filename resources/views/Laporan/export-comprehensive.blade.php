@@ -63,10 +63,25 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($data as $index => $item)
-                <tr>
-                    <td class="border text-center">{{ $index + 1 }}</td>
-                    <td class="border">{{ $item->pasien->nama ?? '-' }}</td>
+            @php
+                $groupedExport = [];
+                $curGroup = null;
+                foreach ($data as $item) {
+                    if ($curGroup === null || $curGroup['id_pasien'] !== $item->id_pasien) {
+                        if ($curGroup !== null) { $groupedExport[] = $curGroup; }
+                        $curGroup = ['id_pasien' => $item->id_pasien, 'items' => collect(), 'subtotal' => 0];
+                    }
+                    $curGroup['items']->push($item);
+                    $curGroup['subtotal'] += $item->total_harga;
+                }
+                if ($curGroup !== null) { $groupedExport[] = $curGroup; }
+                $rowNum = 1;
+            @endphp
+            @foreach($groupedExport as $gIdx => $group)
+            @foreach($group['items'] as $kIdx => $item)
+                <tr style="{{ $gIdx % 2 !== 0 ? 'background-color: #f1f5f9;' : '' }}">
+                    <td class="border text-center">{{ $rowNum++ }}</td>
+                    <td class="border">{{ $item->pasien->nama ?? '-' }}{{ $group['items']->count() > 1 ? ' (Ke-'.($kIdx+1).')' : '' }}</td>
                     <td class="border">{{ $item->pasien->nama_kk ?? '-' }}</td>
                     <td class="border" style="mso-number-format:'\@';">{{ $item->pasien->nik_secure ?? '-' }}</td>
                     <td class="border">{{ $item->pasien->tanggal_lahir ? \Carbon\Carbon::parse($item->pasien->tanggal_lahir)->format('d/m/Y') : '-' }}</td>
@@ -91,16 +106,25 @@
                         @if($item->visit)
                             @php $v = $item->visit; @endphp
                             @if($v->jenis_kunjungan == 'hamil' && $v->pregnancyRecord)
-                                LILA: {{ $v->pregnancyRecord->lila }}cm; TFU: {{ $v->pregnancyRecord->tinggi_fundus }}cm;
+                                LILA: {{ $v->pregnancyRecord->lila ?? '-' }}cm; TFU: {{ $v->pregnancyRecord->tinggi_fundus ?? '-' }}cm;
                             @elseif($v->jenis_kunjungan == 'imunisasi' && $v->immunizationRecord)
                                 Vaksin: {{ $v->immunizationRecord->jenis_imunisasi }}; Dosis: {{ $v->immunizationRecord->dosis_ke }};
                             @elseif($v->jenis_kunjungan == 'kb' && $v->kbRecord)
                                 Metode: {{ $v->kbRecord->metode_kb }}; Detail: {{ $v->kbRecord->jenis_detail }};
+                            @else
+                                -
                             @endif
+                        @else
+                            -
                         @endif
                     </td>
                     <td class="border">
-                        {{ ($item->visit && $item->visit->jenis_kunjungan == 'hamil' && $item->visit->pregnancyRecord) ? $item->visit->pregnancyRecord->hpht->format('d/m/Y') : '-' }}
+                        @php
+                            $hpht = ($item->visit && $item->visit->jenis_kunjungan == 'hamil' && $item->visit->pregnancyRecord)
+                                ? $item->visit->pregnancyRecord->hpht
+                                : null;
+                        @endphp
+                        {{ $hpht ? \Carbon\Carbon::parse($hpht)->format('d/m/Y') : '-' }}
                     </td>
                     <td class="border">
                         {{ ($item->visit && $item->visit->jenis_kunjungan == 'hamil' && $item->visit->pregnancyRecord) ? $item->visit->pregnancyRecord->usia_kehamilan : '-' }}
@@ -111,7 +135,7 @@
                     <td class="border">
                         @if($item->obatPemeriksaan->count() > 0)
                             @foreach($item->obatPemeriksaan as $op)
-                                {{ $op->obat->nama_obat ?? 'N/A' }} ({{ $op->jumlah }});
+                                {{ $op->obat->nama_obat ?? $op->obat->nama ?? 'N/A' }} ({{ $op->jumlah }});
                             @endforeach
                         @else
                             -
@@ -119,6 +143,13 @@
                     </td>
                     <td class="border text-right">{{ $item->total_harga }}</td>
                 </tr>
+            @endforeach
+            @if($group['items']->count() > 1)
+                <tr style="background-color: #fffbeb; font-weight: bold;">
+                    <td colspan="18" class="border text-right" style="border-top: 2px solid #f59e0b;">Subtotal {{ $group['items']->first()->pasien->nama ?? '' }} ({{ $group['items']->count() }} kunjungan)</td>
+                    <td class="border text-right" style="border-top: 2px solid #f59e0b;">{{ $group['subtotal'] }}</td>
+                </tr>
+            @endif
             @endforeach
         </tbody>
     </table>

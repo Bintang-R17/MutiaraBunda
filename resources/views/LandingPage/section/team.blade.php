@@ -67,7 +67,8 @@
                         <img src="{{ asset('assets/images/' . $doctor['photo']) }}" 
                              class="card-img-top doctor-img" 
                              alt="{{ $doctor['name'] }}"
-                             loading="lazy">
+                             loading="lazy"
+                             onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name={{ urlencode($doctor['name']) }}&size=300&background=0F766E&color=fff&font-size=0.35';">
                         <div class="doctor-overlay">
                             <div class="doctor-info">
                                 <p><i class="bi bi-calendar-week"></i> {{ $doctor['schedule'] }}</p>
@@ -76,24 +77,23 @@
                         </div>
                     </div>
                     <div class="card-body">
+                        <div class="doctor-schedule-badge mb-2">
+                            <small style="color: var(--primary-light, #14B8A6);"><i class="bi bi-calendar-week me-1"></i>{{ $doctor['schedule'] }}</small>
+                        </div>
+                        <div class="doctor-edu-badge mb-3">
+                            <small style="color: var(--slate-400, #94A3B8);"><i class="bi bi-mortarboard me-1"></i>{{ $doctor['education'] }}</small>
+                        </div>
                         <h5 class="card-title">{{ $doctor['name'] }}</h5>
                         <p class="text-primary fw-bold">{{ $doctor['speciality'] }}</p>
-                        <div class="experience-badge mb-2">
-                            <span class="badge bg-custom-tosca">{{ $doctor['experience'] }} Tahun Pengalaman</span>
-                        </div>
                         <p class="card-text">{{ $doctor['description'] }}</p>
                         
                         <!-- Doctor Actions -->
                         <div class="doctor-actions mt-3">
-                            <button class="btn btn-custom-outline-secondary btn-sm me-2" 
+                            <button class="btn btn-custom-outline-secondary btn-sm" 
                                     data-bs-toggle="modal" 
                                     data-bs-target="#doctorModal{{ $loop->index }}">
                                 <i class="bi bi-info-circle me-1"></i>Detail
                             </button>
-                            {{-- <a href="{{ route('appointment.create', ['doctor_id' => $loop->index + 1]) }}" 
-                               class="btn btn-custom-secondary btn-sm">
-                                <i class="bi bi-calendar-plus me-1"></i>Buat Janji
-                            </a> --}}
                         </div>
                     </div>
                 </div>
@@ -157,14 +157,20 @@
         
         <!-- Call to Action -->
         <div class="text-center mt-5">
-            <div class="bg-light p-4 rounded-4">
-                <h4 class="mb-3">Butuh Konsultasi Kebidanan?</h4>
-                <p class="mb-4">Tim bidan profesional kami siap memberikan pelayanan terbaik untuk kesehatan Anda dan keluarga.</p>
-                <div class="d-flex flex-wrap gap-2 justify-content-center">
-                    {{-- <a href="{{ route('appointment.create') }}" class="btn btn-custom-secondary btn-lg px-4">
-                        <i class="bi bi-calendar-plus me-2"></i>Buat Janji Temu
-                    </a> --}}
-                    <a href="tel:{{ config('app.clinic_phone') }}" class="btn btn-custom-outline-secondary btn-lg px-4">
+            <div class="cta-konsultasi">
+                <div class="cta-icon-pulse mb-3">
+                    <i class="bi bi-heart-pulse" style="font-size: 2.5rem; color: var(--primary, #0F766E);"></i>
+                </div>
+                <h4 class="mb-3" style="font-weight: 700; color: var(--slate-900, #0F172A);">Butuh Konsultasi Kebidanan?</h4>
+                <p class="mb-4 mx-auto" style="max-width: 500px; color: var(--slate-600, #475569);">Tim bidan profesional kami siap memberikan pelayanan terbaik untuk kesehatan Anda dan keluarga.</p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center">
+                    <a href="https://wa.me/{{ str_replace(['+', '-', ' '], '', config('app.clinic_phone')) }}" 
+                       target="_blank"
+                       class="btn-cta-primary">
+                        <i class="bi bi-whatsapp me-2"></i>Chat via WhatsApp
+                    </a>
+                    <a href="tel:{{ config('app.clinic_phone') }}" 
+                       class="btn-cta-outline">
                         <i class="bi bi-telephone me-2"></i>Hubungi Sekarang
                     </a>
                 </div>

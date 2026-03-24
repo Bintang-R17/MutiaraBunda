@@ -136,7 +136,7 @@
                                     <ul class="list-unstyled mb-0" style="font-size: 0.85em;">
                                         @foreach($item->obatPemeriksaan as $obat)
                                             <li>
-                                                • {{ $obat->obat->nama_obat }} 
+                                                • {{ $obat->obat->nama_obat ?? $obat->obat->nama ?? 'N/A' }} 
                                                 <span class="text-muted">({{ $obat->jumlah }}x)</span>
                                             </li>
                                         @endforeach

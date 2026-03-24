@@ -10,6 +10,11 @@ use App\Models\ObatPemeriksaan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use PhpOffice\PhpSpreadsheet\Cell\DataType;
+use PhpOffice\PhpSpreadsheet\Style\Alignment;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
 
 class LaporanController extends Controller
 {
@@ -598,7 +603,7 @@ class LaporanController extends Controller
         }
 
         $perPage = $request->get('per_page', 25);
-        $data = $query->orderBy('tanggal_periksa', 'desc')->paginate($perPage)->appends($request->all());
+        $data = $query->orderBy('id_pasien')->orderBy('tanggal_periksa', 'asc')->paginate($perPage)->appends($request->all());
         
         return view('Laporan.comprehensive', compact('data', 'request'));
     }
@@ -632,12 +637,134 @@ class LaporanController extends Controller
             });
         }
 
-        $data = $query->orderBy('tanggal_periksa', 'desc')->get();
-        
-        $filename = "Laporan_Terintegrasi_" . date('Y-m-d_His') . ".xls";
-        
-        return response()->view('Laporan.export-comprehensive', compact('data'))
-            ->header('Content-Type', 'application/vnd.ms-excel')
-            ->header('Content-Disposition', "attachment; filename=\"{$filename}\"");
+        $data = $query->orderBy('id_pasien')->orderBy('tanggal_periksa', 'asc')->get();
+
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+        $sheet->setTitle('Laporan Terintegrasi');
+
+        $sheet->setCellValue('A1', 'LAPORAN TERINTEGRASI MUTIARA BUNDA');
+        $sheet->setCellValue('A2', 'Periode: ' . ($request->tanggal_mulai ?: 'Semua') . ' s/d ' . ($request->tanggal_selesai ?: 'Semua') . ' | Jenis: ' . ($request->jenis_kunjungan ?: 'Semua'));
+        $sheet->setCellValue('A3', 'Tanggal Export: ' . now()->format('d/m/Y H:i'));
+        $sheet->mergeCells('A1:S1');
+        $sheet->mergeCells('A2:S2');
+        $sheet->mergeCells('A3:S3');
+
+        $headerRow = 5;
+        $sheet->fromArray([
+            'No',
+            'Nama Pasien',
+            'Kepala Keluarga',
+            'NIK',
+            'Tgl Lahir',
+            'No. Telp',
+            'TB (cm)',
+            'BB (kg)',
+            'Tensi (mmHg)',
+            'Suhu (C)',
+            'Waktu Periksa',
+            'Jenis',
+            'Diagnosa / Keluhan Utama',
+            'Detail Khusus',
+            'HPHT (Hamil)',
+            'Usia Hamil (mg)',
+            'Pemeriksa',
+            'Obat & Alkes',
+            'Total Harga',
+        ], null, 'A' . $headerRow);
+
+        $sheet->getStyle('A1:A3')->getFont()->setBold(true);
+        $sheet->getStyle('A1:A3')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_LEFT);
+        $sheet->getStyle('A' . $headerRow . ':S' . $headerRow)->getFont()->setBold(true);
+        $sheet->getStyle('A' . $headerRow . ':S' . $headerRow)->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setARGB('FFE2E8F0');
+
+        $row = $headerRow + 1;
+        $no = 1;
+        foreach ($data as $item) {
+            $visit = $item->visit;
+            $jenis = $visit->jenis_kunjungan ?? 'N/A';
+
+            $detailKhusus = '-';
+            $hpht = '-';
+            $usiaHamil = '-';
+
+            if ($visit && $jenis === 'hamil' && $visit->pregnancyRecord) {
+                $rec = $visit->pregnancyRecord;
+                $detailKhusus = 'LILA: ' . ($rec->lila ?? '-') . 'cm; TFU: ' . ($rec->tinggi_fundus ?? '-') . 'cm';
+                $hpht = $rec->hpht ? Carbon::parse($rec->hpht)->format('d/m/Y') : '-';
+                $usiaHamil = $rec->usia_kehamilan ?? '-';
+            } elseif ($visit && $jenis === 'imunisasi' && $visit->immunizationRecord) {
+                $detailKhusus = 'Vaksin: ' . ($visit->immunizationRecord->jenis_imunisasi ?? '-')
+                    . '; Dosis: ' . ($visit->immunizationRecord->dosis_ke ?? '-');
+            } elseif ($visit && $jenis === 'kb' && $visit->kbRecord) {
+                $detailKhusus = 'Metode: ' . ($visit->kbRecord->metode_kb ?? '-')
+                    . '; Detail: ' . ($visit->kbRecord->jenis_detail ?? '-');
+            }
+
+            $diagnosa = $item->diagnosa;
+            if ($visit && $jenis === 'umum' && $visit->generalRecord) {
+                $diagnosa = '[Keluhan: ' . ($visit->generalRecord->keluhan ?? '-') . '] ' . $diagnosa;
+            }
+
+            $obatText = '-';
+            if ($item->obatPemeriksaan->count() > 0) {
+                $obatText = $item->obatPemeriksaan
+                    ->map(function ($op) {
+                        $nama = $op->obat->nama_obat ?? $op->obat->nama ?? 'N/A';
+                        return $nama . ' (' . ($op->jumlah ?? 0) . ')';
+                    })
+                    ->implode('; ');
+            }
+
+            $sheet->fromArray([
+                $no++,
+                $item->pasien->nama ?? '-',
+                $item->pasien->nama_kk ?? '-',
+                (string) ($item->pasien->nik_secure ?? '-'),
+                $item->pasien->tanggal_lahir ? Carbon::parse($item->pasien->tanggal_lahir)->format('d/m/Y') : '-',
+                (string) ($item->pasien->no_telp ?? '-'),
+                $item->tinggi_badan ?? '-',
+                $item->berat_badan ?? '-',
+                $item->tensi ?? '-',
+                $item->suhu ?? '-',
+                Carbon::parse($item->tanggal_periksa)->format('d/m/Y H:i'),
+                ucfirst($jenis),
+                $diagnosa,
+                $detailKhusus,
+                $hpht,
+                $usiaHamil,
+                $item->nama_pemeriksa ?? '-',
+                $obatText,
+                (float) ($item->total_harga ?? 0),
+            ], null, 'A' . $row);
+
+            // Jaga agar NIK dan No. Telp tidak berubah format (leading zero tetap aman)
+            $sheet->setCellValueExplicit('D' . $row, (string) ($item->pasien->nik_secure ?? '-'), DataType::TYPE_STRING);
+            $sheet->setCellValueExplicit('F' . $row, (string) ($item->pasien->no_telp ?? '-'), DataType::TYPE_STRING);
+
+            $row++;
+        }
+
+        $lastRow = max($row - 1, $headerRow);
+        $sheet->getStyle('A' . $headerRow . ':S' . $lastRow)->getAlignment()->setVertical(Alignment::VERTICAL_TOP);
+        $sheet->getStyle('A' . $headerRow . ':S' . $lastRow)->getAlignment()->setWrapText(true);
+
+        foreach (range('A', 'S') as $column) {
+            $sheet->getColumnDimension($column)->setAutoSize(true);
+        }
+
+        $sheet->freezePane('A6');
+
+        $filename = 'Laporan_Terintegrasi_' . date('Y-m-d_His') . '.xlsx';
+
+        return response()->streamDownload(function () use ($spreadsheet) {
+            $writer = new Xlsx($spreadsheet);
+            $writer->save('php://output');
+            $spreadsheet->disconnectWorksheets();
+        }, $filename, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Cache-Control' => 'max-age=0, no-cache, no-store, must-revalidate',
+            'Pragma' => 'public',
+        ]);
     }
 }

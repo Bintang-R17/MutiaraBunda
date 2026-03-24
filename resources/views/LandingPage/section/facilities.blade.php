@@ -42,37 +42,37 @@
                         </div>
                         <div class="col-lg-7 p-5">
                             <div class="px-md-3">
-                                <h3 class="fw-bold text-white mb-4">Lingkungan Steril & Aman <span class="text-primary-light">Adalah Janji Kami</span></h3>
-                                <p class="text-slate-400 mb-5" style="line-height: 1.8;">
+                                <h3 class="fw-bold mb-4" style="color: #ffffff;">Lingkungan Steril & Aman <span style="color: #14B8A6;">Adalah Janji Kami</span></h3>
+                                <p class="mb-5" style="line-height: 1.8; color: #94A3B8;">
                                     Setiap sudut fasilitas BPM Mutiara Bunda dipantau secara ketat dengan protokol sterilisasi berstandar internasional untuk menjamin keamanan Anda dan keluarga.
                                 </p>
                                 
                                 <div class="row g-4">
                                     <div class="col-sm-4">
                                         <div class="d-flex flex-column align-items-center text-center">
-                                            <div class="bg-slate-800 text-primary-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px; font-size: 1.5rem; background: rgba(255,255,255,0.05);">
+                                            <div class="rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px; font-size: 1.5rem; background: rgba(255,255,255,0.08); color: #14B8A6;">
                                                 <i class="fas fa-virus-slash"></i>
                                             </div>
-                                            <h6 class="text-white fw-bold mb-1">99.9% Steril</h6>
-                                            <small class="text-slate-500">Udara & Permukaan</small>
+                                            <h6 class="fw-bold mb-1" style="color: #ffffff;">99.9% Steril</h6>
+                                            <small style="color: #64748B;">Udara & Permukaan</small>
                                         </div>
                                     </div>
                                     <div class="col-sm-4">
                                         <div class="d-flex flex-column align-items-center text-center">
-                                            <div class="bg-slate-800 text-primary-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px; font-size: 1.5rem; background: rgba(255,255,255,0.05);">
+                                            <div class="rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px; font-size: 1.5rem; background: rgba(255,255,255,0.08); color: #14B8A6;">
                                                 <i class="fas fa-notes-medical"></i>
                                             </div>
-                                            <h6 class="text-white fw-bold mb-1">WHO Protocol</h6>
-                                            <small class="text-slate-500">Standar Medis</small>
+                                            <h6 class="fw-bold mb-1" style="color: #ffffff;">WHO Protocol</h6>
+                                            <small style="color: #64748B;">Standar Medis</small>
                                         </div>
                                     </div>
                                     <div class="col-sm-4">
                                         <div class="d-flex flex-column align-items-center text-center">
-                                            <div class="bg-slate-800 text-primary-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px; font-size: 1.5rem; background: rgba(255,255,255,0.05);">
+                                            <div class="rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px; font-size: 1.5rem; background: rgba(255,255,255,0.08); color: #14B8A6;">
                                                 <i class="fas fa-clock"></i>
                                             </div>
-                                            <h6 class="text-white fw-bold mb-1">Siaga 24/7</h6>
-                                            <small class="text-slate-500">Unit Gawat Darurat</small>
+                                            <h6 class="fw-bold mb-1" style="color: #ffffff;">Siaga 24/7</h6>
+                                            <small style="color: #64748B;">Unit Gawat Darurat</small>
                                         </div>
                                     </div>
                                 </div>

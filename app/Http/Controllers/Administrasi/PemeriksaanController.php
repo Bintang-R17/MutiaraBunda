@@ -44,7 +44,9 @@ class PemeriksaanController extends Controller
             'nama_pemeriksa' => 'required|string|max:100|min:3',
             
             // Validasi kondisional untuk jenis kunjungan
+            'hpht'                => 'nullable|date',
             'usia_kehamilan'      => 'required_if:jenis_kunjungan,hamil|nullable|integer|min:1|max:42',
+            'lila'                => 'required_if:jenis_kunjungan,hamil|nullable|numeric|min:10|max:50',
             'tinggi_fundus'       => 'nullable|numeric|min:0',
             
             'keluhan_anak'        => 'nullable|string',
@@ -53,9 +55,9 @@ class PemeriksaanController extends Controller
             'dosis_ke'            => 'required_if:jenis_kunjungan,imunisasi|nullable|integer|min:1',
             'lokasi_suntik'       => 'nullable|string',
             'catatan_reaksi'      => 'nullable|string',
-            'metode_kb' => 'required_if:jenis_kunjungan,kb|string',
-            'jumlah_anak_laki' => 'required_if:jenis_kunjungan,kb|integer|min:0',
-            'jumlah_anak_perempuan' => 'required_if:jenis_kunjungan,kb|integer|min:0',
+            'metode_kb' => 'required_if:jenis_kunjungan,kb|nullable|string',
+            'jumlah_anak_laki' => 'required_if:jenis_kunjungan,kb|nullable|integer|min:0',
+            'jumlah_anak_perempuan' => 'required_if:jenis_kunjungan,kb|nullable|integer|min:0',
         ], [
             'id_pasien.required' => 'Pasien harus dipilih',
             'id_pasien.exists' => 'Pasien tidak ditemukan di database',
@@ -166,11 +168,20 @@ class PemeriksaanController extends Controller
     {
         switch ($jenis) {
             case 'hamil':
+                // HPHT cukup diinput sekali di awal kehamilan.
+                // Jika kosong pada kunjungan berikutnya, pakai HPHT terakhir dari kehamilan aktif pasien.
+                $hpht = $data['hpht'] ?? null;
+                if (empty($hpht)) {
+                    $hpht = $this->getLatestActivePregnancyHpht((int) $visit->patient_id);
+                }
+
                 PregnancyRecord::create([
                     'visit_id' => $visit->id,
+                    'hpht' => $hpht,
                     'usia_kehamilan' => $data['usia_kehamilan'],
                     'tekanan_darah' => $data['tensi'] ?? '-',
-                    'berat_badan' => $data['berat_adan'] ?? 0,
+                    'berat_badan' => $data['berat_badan'] ?? 0,
+                    'lila' => $data['lila'] ?? null,
                     'tinggi_fundus' => $data['tinggi_fundus'] ?? null,
                     'keluhan_utama' => $data['diagnosa'], // Gunakan keluhan dari form utama
                     'tindakan_saran' => null, // Akan diisi setelah pemeriksaan bidan
@@ -216,6 +227,22 @@ class PemeriksaanController extends Controller
                 ]);
             break;
         }
+    }
+
+    /**
+     * Ambil HPHT terbaru untuk kehamilan aktif pasien.
+     * Batas 320 hari untuk mencegah membawa HPHT dari kehamilan lama.
+     */
+    private function getLatestActivePregnancyHpht(int $patientId): ?string
+    {
+        return PregnancyRecord::query()
+            ->join('visits', 'visits.id', '=', 'pregnancy_records.visit_id')
+            ->where('visits.patient_id', $patientId)
+            ->where('visits.jenis_kunjungan', 'hamil')
+            ->where('visits.waktu_datang', '>=', now()->subDays(320))
+            ->whereNotNull('pregnancy_records.hpht')
+            ->orderByDesc('visits.waktu_datang')
+            ->value('pregnancy_records.hpht');
     }
 
     /**
@@ -466,7 +493,7 @@ class PemeriksaanController extends Controller
             'tindakan_saran'    => 'nullable|string',
         ], [
             'diagnosa.required' => 'Diagnosa wajib diisi',
-            'diagnosa.min' => 'Diagnosa minimal 3 karakter',
+            'diagnosa.min' => 'Keluhan minimal 3 karakter',
             'total_harga.required' => 'Total biaya pemeriksaan wajib diisi',
             'total_harga.min' => 'Total biaya tidak boleh negatif',
         ]);
@@ -482,16 +509,33 @@ class PemeriksaanController extends Controller
                     'status'        => 'completed',
                 ]);
 
-                // Update data spesifik berdasarkan jenis kunjungan
-                $visit = Visit::where('patient_id', $pemeriksaan->id_pasien)
-                             ->whereDate('waktu_datang', $pemeriksaan->tanggal_periksa)
-                             ->first();
+                // Update data spesifik berdasarkan jenis kunjungan.
+                // Prioritaskan visit_id agar tidak salah update jika pasien punya >1 kunjungan di tanggal yang sama.
+                $visit = null;
+                if (!empty($pemeriksaan->visit_id)) {
+                    $visit = Visit::with('pregnancyRecord')->find($pemeriksaan->visit_id);
+                }
+
+                // Fallback untuk data lama yang belum punya visit_id
+                if (!$visit) {
+                    $visit = Visit::with('pregnancyRecord')
+                        ->where('patient_id', $pemeriksaan->id_pasien)
+                        ->whereDate('waktu_datang', $pemeriksaan->tanggal_periksa)
+                        ->orderByDesc('waktu_datang')
+                        ->first();
+                }
 
                 if ($visit && $visit->jenis_kunjungan === 'hamil') {
                     // Update pregnancy record dengan tinggi fundus
-                    $pregnancyRecord = PregnancyRecord::where('visit_id', $visit->id)->first();
+                    $pregnancyRecord = $visit->pregnancyRecord;
                     if ($pregnancyRecord) {
                         $pregnancyRecord->update([
+                            'tinggi_fundus'  => $request->tinggi_fundus,
+                            'tindakan_saran' => $request->tindakan_saran,
+                        ]);
+                    } else {
+                        PregnancyRecord::create([
+                            'visit_id' => $visit->id,
                             'tinggi_fundus'  => $request->tinggi_fundus,
                             'tindakan_saran' => $request->tindakan_saran,
                         ]);

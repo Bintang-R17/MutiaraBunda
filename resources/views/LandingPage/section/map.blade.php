@@ -116,39 +116,6 @@
             </div>
         </div>
 
-        <!-- Transportation Info -->
-        <div class="row mt-5">
-            <div class="col-12">
-                <div class="bg-light p-4 rounded-4">
-                    <h4 class="text-center mb-4">Cara Menuju BPM</h4>
-                    <div class="row g-4">
-                        <div class="col-md-4 text-center">
-                            <i class="bi bi-bus-front text-primary mb-3" style="font-size: 3rem;"></i>
-                            <h6>Transportasi Umum</h6>
-                            <p class="text-muted small">
-                                Tersedia angkutan umum menuju lokasi. 
-                                Turun di halte terdekat dan jalan kaki 5 menit.
-                            </p>
-                        </div>
-                        <div class="col-md-4 text-center">
-                            <i class="bi bi-car-front text-primary mb-3" style="font-size: 3rem;"></i>
-                            <h6>Kendaraan Pribadi</h6>
-                            <p class="text-muted small">
-                                Akses mudah dari jalan utama dengan area parkir 
-                                yang luas dan aman.
-                            </p>
-                        </div>
-                        <div class="col-md-4 text-center">
-                            <i class="bi bi-bicycle text-primary mb-3" style="font-size: 3rem;"></i>
-                            <h6>Ojek Online</h6>
-                            <p class="text-muted small">
-                                Dapat diakses melalui berbagai aplikasi ojek online 
-                                dengan mudah.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+
     </div>
 </section>

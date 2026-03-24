@@ -136,38 +136,40 @@
         color: #1a202c;
     }
 
-    /* Vital Stats Grid */
+    /* Vital Stats Grid - Compact Inline */
     .vital-stats {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 5px;
-        margin-bottom: 8px;
+        display: flex;
+        gap: 4px;
+        margin-bottom: 6px;
     }
 
     .vital-card {
-        background: #ffffff;
+        flex: 1;
+        background: #f8fafc;
         border: 1px solid #e2e8f0;
-        padding: 4px 2px;
-        border-radius: 6px;
+        padding: 2px 3px;
+        border-radius: 4px;
         text-align: center;
+        line-height: 1.1;
     }
 
     .vital-label {
         display: block;
-        font-size: 6.5pt;
+        font-size: 5.5pt;
         color: #718096;
         text-transform: uppercase;
+        margin-bottom: 2px;
     }
 
     .vital-value {
-        font-size: 13pt; 
+        font-size: 10pt; 
         font-weight: 700;
         color: #1a202c;
         line-height: 1;
     }
 
     .vital-unit {
-        font-size: 7pt;
+        font-size: 5.5pt;
         color: #a0aec0;
     }
 
@@ -299,7 +301,7 @@
             </td>
         </tr>
         <tr>
-            <td class="label-cell">Diagnosis/Keluhan</td>
+            <td class="label-cell">Keluhan</td>
             <td class="value-cell">{{ $pemeriksaan->diagnosa }}</td>
         </tr>
     </table>
@@ -329,11 +331,11 @@
     </div>
 
     <!-- SECTIONS -->
-    <div class="section-header">DAFTAR OBAT</div>
+    <div class="section-header">KELUHAN</div>
     <div class="content-box mb-2" style="height: 25mm;"></div>
 
     <div class="section-header">RESEP & ANJURAN</div>
-    <div class="content-box" style="height: 20mm;"></div>
+    <div class="content-box" style="height: 30mm;"></div>
 
     <!-- SIGNATURE -->
     <div class="print-footer">

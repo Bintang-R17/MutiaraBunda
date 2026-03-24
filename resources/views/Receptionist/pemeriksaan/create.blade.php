@@ -189,7 +189,7 @@
                             <label for="hpht">HPHT - Hari Pertama Haid Terakhir</label>
                             <input type="date" name="hpht" id="hpht" 
                                    class="form-control">
-                            <small class="form-text text-muted">Untuk perhitungan usia kehamilan dan HPL</small>
+                            <small class="form-text text-muted">Cukup isi saat awal kehamilan. Kunjungan berikutnya boleh dikosongkan (otomatis pakai HPHT terakhir).</small>
                         </div>
                     </div>
 

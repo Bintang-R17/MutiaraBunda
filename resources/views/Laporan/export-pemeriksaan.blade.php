@@ -99,7 +99,7 @@
                     <td>
                         @if($item->obatPemeriksaan->count() > 0)
                             @foreach($item->obatPemeriksaan as $obat)
-                                • {{ $obat->obat->nama_obat }} ({{ $obat->jumlah }}x)
+                                • {{ $obat->obat->nama_obat ?? $obat->obat->nama ?? 'N/A' }} ({{ $obat->jumlah }}x)
                                 @if(!$loop->last), @endif
                             @endforeach
                         @else

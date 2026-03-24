@@ -18,7 +18,7 @@ class Team extends Model
         'schedule',
         'education',
         'is_active',
-        'order'
+        'display_order'
     ];
 
     protected $casts = [
@@ -38,7 +38,7 @@ class Team extends Model
      */
     public static function getActive()
     {
-        return self::active()->orderBy('order')->orderBy('name')->get();
+        return self::active()->orderBy('display_order')->orderBy('name')->get();
     }
 }
 

@@ -117,11 +117,39 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse($data as $index => $item)
-                        <tr>
-                            <td class="text-center text-muted">{{ $data->firstItem() + $index }}</td>
-                            <td style="position: sticky; left: 0; z-index: 5;" class="bg-white font-weight-bold text-gray-900 border-right">
+                    @php
+                        $items = $data->getCollection();
+                        $groupedItems = [];
+                        $currentGroup = null;
+                        foreach ($items as $item) {
+                            if ($currentGroup === null || $currentGroup['id_pasien'] !== $item->id_pasien) {
+                                if ($currentGroup !== null) {
+                                    $groupedItems[] = $currentGroup;
+                                }
+                                $currentGroup = [
+                                    'id_pasien' => $item->id_pasien,
+                                    'items' => collect(),
+                                    'subtotal' => 0,
+                                ];
+                            }
+                            $currentGroup['items']->push($item);
+                            $currentGroup['subtotal'] += $item->total_harga;
+                        }
+                        if ($currentGroup !== null) {
+                            $groupedItems[] = $currentGroup;
+                        }
+                        $rowNumber = $data->firstItem();
+                    @endphp
+
+                    @forelse($groupedItems as $gIdx => $group)
+                        @foreach($group['items'] as $kIdx => $item)
+                        <tr class="{{ $gIdx % 2 !== 0 ? 'group-shaded' : '' }}">
+                            <td class="text-center text-muted">{{ $rowNumber++ }}</td>
+                            <td style="position: sticky; left: 0; z-index: 5;" class="{{ $gIdx % 2 !== 0 ? 'group-shaded' : 'bg-white' }} font-weight-bold text-gray-900 border-right">
                                 {{ $item->pasien->nama ?? '-' }}
+                                @if($group['items']->count() > 1)
+                                    <span class="badge badge-info ml-1" style="font-size: 0.6rem;">Ke-{{ $kIdx + 1 }}</span>
+                                @endif
                             </td>
                             <td class="text-gray-600">{{ $item->pasien->nama_kk ?? '-' }}</td>
                             <td><code class="text-dark bg-light px-1">{{ $item->pasien->nik_secure ?? '-' }}</code></td>
@@ -169,7 +197,7 @@
 
                             <td class="border-left">
                                 @forelse($item->obatPemeriksaan as $op)
-                                    <div class="xsmall mb-1"><i class="fas fa-caret-right text-gray-400"></i> {{ $op->obat->nama_obat ?? 'N/A' }} <span class="text-muted">x{{ $op->jumlah }}</span></div>
+                                    <div class="xsmall mb-1"><i class="fas fa-caret-right text-gray-400"></i> {{ $op->obat->nama_obat ?? $op->obat->nama ?? 'N/A' }} <span class="text-muted">x{{ $op->jumlah }}</span></div>
                                 @empty
                                     <span class="text-muted xsmall">-</span>
                                 @endforelse
@@ -181,9 +209,23 @@
                                 </span>
                             </td>
                         </tr>
+                        @endforeach
+
+                        @if($group['items']->count() > 1)
+                        <tr class="subtotal-row">
+                            <td colspan="15" class="text-right font-weight-bold small py-1 pr-2">
+                                <i class="fas fa-calculator text-muted mr-1"></i>
+                                Subtotal <b>{{ $group['items']->first()->pasien->nama ?? '' }}</b>
+                                ({{ $group['items']->count() }} kunjungan)
+                            </td>
+                            <td class="text-right font-weight-bold py-1 border-left subtotal-amount">
+                                Rp {{ number_format($group['subtotal'], 0, ',', '.') }}
+                            </td>
+                        </tr>
+                        @endif
                     @empty
                         <tr>
-                            <td colspan="15" class="text-center py-5">
+                            <td colspan="16" class="text-center py-5">
                                 <i class="fas fa-folder-open fa-3x text-gray-200 mb-3 ml-12 d-block"></i>
                                 <p class="text-muted">Oops! Tidak ada data ditemukan untuk filter ini.</p>
                             </td>
@@ -195,9 +237,11 @@
     </div>
     @if($data->hasPages())
         <div class="card-footer bg-white py-3">
-            <div class="d-flex justify-content-between align-items-center">
-                <p class="text-muted small mb-0">Showing {{ $data->firstItem() }} to {{ $data->lastItem() }} of {{ $data->total() }} records</p>
-                <div>{{ $data->links() }}</div>
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+                <p class="text-muted small mb-2 mb-md-0">Showing {{ $data->firstItem() }} to {{ $data->lastItem() }} of {{ $data->total() }} records</p>
+                <div class="comprehensive-pagination">
+                    {{ $data->appends(request()->query())->links('pagination::bootstrap-4') }}
+                </div>
             </div>
         </div>
     @endif
@@ -242,9 +286,31 @@
     
     .uppercase { text-transform: uppercase; letter-spacing: 0.5px; }
 
+    /* Group shading for patients with multiple visits */
+    .group-shaded { background-color: #f1f5f9 !important; }
+    .group-shaded td { background-color: inherit !important; }
+    
+    /* Subtotal row */
+    .subtotal-row { background-color: #fffbeb !important; }
+    .subtotal-row td { background-color: #fffbeb !important; border-top: 2px solid #f59e0b !important; border-bottom: 2px solid #f59e0b !important; }
+    .subtotal-amount { color: #d97706 !important; font-size: 0.85rem; }
+
     /* Scrollbar */
     .table-container::-webkit-scrollbar { width: 6px; height: 6px; }
     .table-container::-webkit-scrollbar-track { background: #f8fafc; }
     .table-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+    /* Pagination in AdminLTE/Bootstrap style */
+    .comprehensive-pagination .pagination {
+        margin-bottom: 0;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    @media (max-width: 767.98px) {
+        .comprehensive-pagination .pagination {
+            justify-content: flex-start;
+        }
+    }
 </style>
 @endpush
