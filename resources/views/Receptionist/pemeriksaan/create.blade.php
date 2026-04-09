@@ -1,12 +1,12 @@
 @extends('adminlte::page')
 
-@section('title', 'Tambah Pemeriksaan')
+@section('title', 'Registrasi Pemeriksaan')
 
 @section('content_header')
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Tambah Pemeriksaan</h1>
-        <p class="text-muted mb-0 small">Form input data pemeriksaan pasien</p>
+        <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Registrasi Pemeriksaan</h1>
+        <p class="text-muted mb-0 small">Input data umum pasien sebelum dilengkapi pada tahap medis</p>
     </div>
     <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-outline-secondary btn-sm">
         <x-heroicon name="arrow-left" class="w-4 h-4 inline-block" /> Kembali
@@ -121,12 +121,11 @@
                 <div class="col-md-4">
                     <div class="form-group">
                         <label for="suhu">Suhu (°C)</label>
-                        <input type="number"
+                        <input type="text"
                                name="suhu"
                                id="suhu"
                                class="form-control"
-                               step="0.1"
-                               placeholder="Contoh: 36.5">
+                               placeholder="Contoh: 36.5 atau -">
                     </div>
                 </div>
 
@@ -148,12 +147,11 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label for="tinggi_badan">Tinggi Badan (cm)</label>
-                        <input type="number"
+                        <input type="text"
                                name="tinggi_badan"
                                id="tinggi_badan"
                                class="form-control"
-                               step="0.1"
-                               placeholder="Contoh: 165">
+                               placeholder="Contoh: 165 atau -">
                     </div>
                 </div>
 
@@ -161,12 +159,11 @@
                 <div class="col-md-6">
                     <div class="form-group">
                         <label for="berat_badan">Berat Badan (kg)</label>
-                        <input type="number"
+                        <input type="text"
                                name="berat_badan"
                                id="berat_badan"
                                class="form-control"
-                               step="0.1"
-                               placeholder="Contoh: 60">
+                               placeholder="Contoh: 60 atau -">
                     </div>
                 </div>
             </div>
@@ -175,70 +172,15 @@
             <div id="section-hamil" class="dynamic-section" style="display: none;">
                 <hr class="my-4">
                 <h5 class="mb-3 text-danger">
-                    <x-heroicon name="" class="w-5 h-5 inline-block" /> Data Kehamilan
+                    <x-heroicon name="heart" class="w-5 h-5 inline-block" /> Data Kehamilan
                 </h5>
                 
                 <div class="alert alert-info">
-                    <strong>Info:</strong> Keluhan, Tensi & Berat Badan sudah terisi di atas. Tambahkan data khusus kehamilan di bawah.
-                </div>
-                
-                <div class="row">
-                    {{-- HPHT --}}
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label for="hpht">HPHT - Hari Pertama Haid Terakhir</label>
-                            <input type="date" name="hpht" id="hpht" 
-                                   class="form-control">
-                            <small class="form-text text-muted">Cukup isi saat awal kehamilan. Kunjungan berikutnya boleh dikosongkan (otomatis pakai HPHT terakhir).</small>
-                        </div>
-                    </div>
-
-                    {{-- USIA KEHAMILAN --}}
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label for="usia_kehamilan">Usia Kehamilan (minggu) <span class="text-danger">*</span></label>
-                            <input type="number" name="usia_kehamilan" id="usia_kehamilan" 
-                                   class="form-control" min="1" max="42" placeholder="1-42">
-                            <small class="form-text text-muted">Masukkan minggu kehamilan</small>
-                        </div>
-                    </div>
+                    <strong>Info:</strong> Form awal ini untuk profilisasi dan data umum. Detail ANC (HPHT, usia kehamilan, LILA, TFU, DJJ) diisi pada halaman <strong>Lengkapi Data Pemeriksaan</strong>.
                 </div>
 
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label>Trimester</label>
-                            <input type="text" id="trimester_display" class="form-control" readonly 
-                                   style="background-color: #f0f0f0;" placeholder="Auto">
-                            <small class="form-text text-muted">Otomatis terisi</small>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label>Estimasi HPL</label>
-                            <input type="text" id="estimasi_lahir_display" class="form-control" readonly 
-                                   style="background-color: #f0f0f0;" placeholder="Auto">
-                            <small class="form-text text-muted">Hari Perkiraan Lahir</small>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    {{-- LILA --}}
-                    <div class="col-md-12">
-                        <div class="form-group">
-                            <label for="lila">LILA - Lingkar Lengan Atas (cm) <span class="text-danger">*</span></label>
-                            <input type="number" name="lila" id="lila" 
-                                   class="form-control" step="0.1" min="10" max="50" placeholder="Contoh: 24.5">
-                            <small class="form-text text-muted">Standar normal: ≥ 23.5 cm</small>
-                        </div>
-                        {{-- Warning KEK --}}
-                        <div id="warning-kek" class="alert alert-warning" style="display: none;">
-                            <strong>⚠️ Perhatian:</strong> LILA &lt; 23.5 cm menunjukkan <strong>KEK (Kurang Energi Kronis)</strong>. 
-                            Pasien membutuhkan asupan nutrisi tambahan dan pemantauan khusus.
-                        </div>
-                    </div>
+                <div class="alert alert-light border mb-0" style="border-color: #d1d5db !important;">
+                    Setelah data umum disimpan, lanjutkan ke menu <strong>Lengkapi</strong> untuk mengisi detail ANC.
                 </div>
             </div>
 
@@ -246,7 +188,7 @@
             <div id="section-kb" class="dynamic-section" style="display: none;">
                 <hr class="my-4">
                 <h5 class="mb-3 text-warning">
-                    <x-heroicon name="" class="w-5 h-5 inline-block" /> Data Keluarga Berencana (KB)
+                    <x-heroicon name="beaker" class="w-5 h-5 inline-block" /> Data Keluarga Berencana (KB)
                 </h5>
 
                 <div class="row">
@@ -301,7 +243,7 @@
         <div class="card-footer" style="background-color: #f9fafb;">
             <div class="d-flex justify-content-end">
                 <button type="submit" class="btn btn-primary">
-                    <x-heroicon name="check" class="w-4 h-4 inline-block" /> Simpan Pemeriksaan
+                    <x-heroicon name="check" class="w-4 h-4 inline-block" /> Simpan Registrasi
                 </button>
             </div>
         </div>
@@ -363,8 +305,6 @@ $(document).ready(function() {
     $('#jenis_kunjungan').on('change', function() {
         const jenis = $(this).val();
         
-        console.log('Jenis kunjungan dipilih:', jenis); // Debug
-        
         // Hide all dynamic sections
         $('.dynamic-section').hide();
         
@@ -374,8 +314,6 @@ $(document).ready(function() {
         // Show specific section and set required fields
         if (jenis === 'hamil') {
             $('#section-hamil').show();
-            $('#usia_kehamilan').prop('required', true);
-            $('#lila').prop('required', true);
         }
         if (jenis === 'kb') {
             $('#section-kb').show();
@@ -384,72 +322,6 @@ $(document).ready(function() {
             $('#jumlah_anak_perempuan').prop('required', true);
         }
         // For 'umum' and 'anak': no additional sections needed
-    });
-
-    // ============================================
-    // PREGNANCY CALCULATIONS
-    // ============================================
-    
-    // Calculate Usia Kehamilan from HPHT
-    $('#hpht').on('change', function() {
-        const hpht = new Date($(this).val());
-        
-        if (!isNaN(hpht.getTime())) {
-            const today = new Date();
-            const diffTime = Math.abs(today - hpht);
-            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-            const usiaKehamilan = Math.floor(diffDays / 7);
-            
-            if (usiaKehamilan >= 0 && usiaKehamilan <= 42) {
-                $('#usia_kehamilan').val(usiaKehamilan).trigger('input');
-            }
-        }
-    });
-    
-    // Calculate Trimester from usia kehamilan
-    $('#usia_kehamilan').on('input', function() {
-        const minggu = parseInt($(this).val()) || 0;
-        let trimester = '';
-        
-        if (minggu >= 1 && minggu <= 13) {
-            trimester = 'Trimester 1 (Minggu ke-' + minggu + ')';
-        } else if (minggu >= 14 && minggu <= 27) {
-            trimester = 'Trimester 2 (Minggu ke-' + minggu + ')';
-        } else if (minggu >= 28 && minggu <= 42) {
-            trimester = 'Trimester 3 (Minggu ke-' + minggu + ')';
-        } else if (minggu > 42) {
-            trimester = '⚠️ Lewat waktu (Minggu ke-' + minggu + ')';
-        } else {
-            trimester = '';
-        }
-        
-        $('#trimester_display').val(trimester);
-        
-        // Calculate HPL (Hari Perkiraan Lahir) - 40 minggu dari sekarang dikurangi usia kehamilan
-        if (minggu > 0 && minggu <= 42) {
-            const today = new Date();
-            const sisaMinggu = 40 - minggu;
-            const estimasiLahir = new Date(today.getTime() + (sisaMinggu * 7 * 24 * 60 * 60 * 1000));
-            
-            const options = { year: 'numeric', month: 'long', day: 'numeric' };
-            const hplFormatted = estimasiLahir.toLocaleDateString('id-ID', options);
-            
-            $('#estimasi_lahir_display').val(hplFormatted);
-        } else {
-            $('#estimasi_lahir_display').val('');
-        }
-    });
-    
-    // Check KEK status based on LILA
-    $('#lila').on('input', function() {
-        const lila = parseFloat($(this).val()) || 0;
-        const warningKek = $('#warning-kek');
-        
-        if (lila > 0 && lila < 23.5) {
-            warningKek.fadeIn();
-        } else {
-            warningKek.fadeOut();
-        }
     });
 
     // Dynamic detail KB
@@ -541,18 +413,10 @@ $(document).ready(function() {
                 umurTahun--;
             }
             
-            console.log('Umur pasien:', umurTahun, 'tahun');
-            
             // Auto-select jenis pemeriksaan berdasarkan umur
             if (umurTahun < 5) {
                 // Pasien anak dibawah 5 tahun
                 $('#jenis_kunjungan').val('anak').trigger('change');
-                
-                // Tampilkan notifikasi di console
-                console.log('✓ Auto-select: Pemeriksaan Anak (umur ' + umurTahun + ' tahun)');
-            } else {
-                // Pasien diatas 5 tahun - biarkan user pilih
-                console.log('Pasien diatas 5 tahun, silakan pilih jenis pemeriksaan');
             }
         }
     });

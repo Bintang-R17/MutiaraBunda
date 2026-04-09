@@ -1,14 +1,14 @@
 @extends('adminlte::page')
 
-@section('title', 'Laporan Terintegrasi')
+@section('title', 'Laporan Pemeriksaan')
 
 @section('content_header')
 <div class="d-flex justify-content-between align-items-center mb-0 px-2">
     <div>
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">
-            <i class="fas fa-file-contract text-primary mr-2"></i> Laporan Terintegrasi
+            <i class="fas fa-file-contract text-primary mr-2"></i> Laporan Pemeriksaan
         </h1>
-        <p class="text-muted mb-0 small ml-5">Comprehensive Medical & Identity Audit Log</p>
+        <p class="text-muted mb-0 small ml-5">Pemeriksaan pasien terintegrasi untuk audit medis dan pendataan</p>
     </div>
     <div>
         <a href="{{ route('administrasi.laporan.index') }}" class="btn btn-outline-secondary btn-sm shadow-sm">
@@ -90,7 +90,7 @@
                 <thead>
                     <tr class="bg-gray-900 text-white">
                         <th rowspan="2" class="text-center align-middle bg-dark border-0">No</th>
-                        <th colspan="5" class="text-center bg-indigo border-0">I. IDENTITAS & KELUARGA</th>
+                        <th colspan="7" class="text-center bg-indigo border-0">I. IDENTITAS & KELUARGA</th>
                         <th colspan="4" class="text-center bg-rose border-0">II. VITAL STATS</th>
                         <th colspan="4" class="text-center bg-cyan border-0">III. DATA KLINIS</th>
                         <th colspan="2" class="text-center bg-emerald border-0">IV. FINANCE</th>
@@ -101,6 +101,8 @@
                         <th style="min-width: 150px;">NIK</th>
                         <th style="min-width: 90px;">Tgl Lahir</th>
                         <th style="min-width: 110px;">No. Telp</th>
+                        <th style="min-width: 120px;">JK / Usia</th>
+                        <th style="min-width: 260px;">Alamat Lengkap</th>
                         
                         <th style="min-width: 65px;" class="text-center">TB</th>
                         <th style="min-width: 65px;" class="text-center">BB</th>
@@ -155,6 +157,29 @@
                             <td><code class="text-dark bg-light px-1">{{ $item->pasien->nik_secure ?? '-' }}</code></td>
                             <td>{{ $item->pasien->tanggal_lahir ? $item->pasien->tanggal_lahir->format('d/m/y') : '-' }}</td>
                             <td>{{ $item->pasien->no_telp ?? '-' }}</td>
+                            <td>
+                                @php
+                                    $jk = strtoupper((string) ($item->pasien->jenis_kelamin ?? '-'));
+                                    if ($jk === 'L') { $jk = 'Laki-laki'; }
+                                    if ($jk === 'P') { $jk = 'Perempuan'; }
+                                    $usia = $item->pasien && $item->pasien->tanggal_lahir ? $item->pasien->umur_lengkap : '-';
+                                @endphp
+                                <span class="d-block">{{ $jk }}</span>
+                                <small class="text-muted">{{ $usia }}</small>
+                            </td>
+                            <td class="xsmall text-gray-700">
+                                @php
+                                    $alamatLengkap = collect([
+                                        $item->pasien->alamat ?? null,
+                                        (!empty($item->pasien?->dukuh) ? 'Dukuh ' . $item->pasien->dukuh : null),
+                                        (!empty($item->pasien?->rt) || !empty($item->pasien?->rw)) ? 'RT ' . ($item->pasien->rt ?? '-') . '/RW ' . ($item->pasien->rw ?? '-') : null,
+                                        $item->pasien->desa ?? null,
+                                        $item->pasien->kecamatan ?? null,
+                                        $item->pasien->kabupaten ?? null,
+                                    ])->filter()->implode(', ');
+                                @endphp
+                                {{ $alamatLengkap ?: '-' }}
+                            </td>
 
                             <td class="text-center border-left font-weight-medium">{{ $item->tinggi_badan ?? '-' }} <small class="text-muted">cm</small></td>
                             <td class="text-center font-weight-medium">{{ $item->berat_badan ?? '-' }} <small class="text-muted">kg</small></td>
@@ -213,7 +238,7 @@
 
                         @if($group['items']->count() > 1)
                         <tr class="subtotal-row">
-                            <td colspan="15" class="text-right font-weight-bold small py-1 pr-2">
+                            <td colspan="17" class="text-right font-weight-bold small py-1 pr-2">
                                 <i class="fas fa-calculator text-muted mr-1"></i>
                                 Subtotal <b>{{ $group['items']->first()->pasien->nama ?? '' }}</b>
                                 ({{ $group['items']->count() }} kunjungan)
@@ -225,7 +250,7 @@
                         @endif
                     @empty
                         <tr>
-                            <td colspan="16" class="text-center py-5">
+                            <td colspan="18" class="text-center py-5">
                                 <i class="fas fa-folder-open fa-3x text-gray-200 mb-3 ml-12 d-block"></i>
                                 <p class="text-muted">Oops! Tidak ada data ditemukan untuk filter ini.</p>
                             </td>
@@ -251,28 +276,51 @@
 
 @push('css')
 <style>
-    /* Styling System - Clinical Premium */
-    .bg-indigo { background-color: #4f46e5 !important; }
-    .bg-rose { background-color: #e11d48 !important; }
-    .bg-cyan { background-color: #0891b2 !important; }
-    .bg-emerald { background-color: #059669 !important; }
+    /* Styling System - Soft Modern Table */
+    .bg-indigo { background-color: #f1f5f9 !important; color: #475569 !important; }
+    .bg-rose { background-color: #f1f5f9 !important; color: #475569 !important; }
+    .bg-cyan { background-color: #f1f5f9 !important; color: #475569 !important; }
+    .bg-emerald { background-color: #f1f5f9 !important; color: #475569 !important; }
     
     .table-container {
         max-height: 75vh;
         overflow-x: auto;
         overflow-y: auto;
+        background: #ffffff;
+        border-top: 1px solid #e2e8f0;
     }
     
     .table th {
-        font-weight: 700;
+        font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 1px;
-        font-size: 0.75rem;
+        letter-spacing: 0.4px;
+        font-size: 0.72rem;
         white-space: nowrap;
+    }
+
+    .table thead tr:first-child th {
+        background: #f8fafc !important;
+        color: #64748b !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+
+    .table thead tr:last-child th {
+        background: #ffffff !important;
+        color: #475569 !important;
+        border-bottom: 1px solid #e2e8f0 !important;
     }
     
     .table-bordered th, .table-bordered td {
-        border-color: #f1f5f9 !important;
+        border-color: #e5e7eb !important;
+    }
+
+    .table td {
+        color: #334155;
+        vertical-align: top;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8fafc !important;
     }
     
     .text-gray-900 { color: #0f172a !important; }
@@ -287,13 +335,20 @@
     .uppercase { text-transform: uppercase; letter-spacing: 0.5px; }
 
     /* Group shading for patients with multiple visits */
-    .group-shaded { background-color: #f1f5f9 !important; }
+    .group-shaded { background-color: #f8fafc !important; }
     .group-shaded td { background-color: inherit !important; }
     
     /* Subtotal row */
-    .subtotal-row { background-color: #fffbeb !important; }
-    .subtotal-row td { background-color: #fffbeb !important; border-top: 2px solid #f59e0b !important; border-bottom: 2px solid #f59e0b !important; }
-    .subtotal-amount { color: #d97706 !important; font-size: 0.85rem; }
+    .subtotal-row { background-color: #fefce8 !important; }
+    .subtotal-row td { background-color: #fefce8 !important; border-top: 1px solid #fde68a !important; border-bottom: 1px solid #fde68a !important; }
+    .subtotal-amount { color: #a16207 !important; font-size: 0.85rem; }
+
+    code.text-dark.bg-light {
+        color: #0f172a !important;
+        background-color: #f8fafc !important;
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+    }
 
     /* Scrollbar */
     .table-container::-webkit-scrollbar { width: 6px; height: 6px; }

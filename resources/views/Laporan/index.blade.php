@@ -19,7 +19,7 @@
 @section('content')
 
 <div class="row">
-    {{-- LAPORAN TERINTEGRASI (UTAMA) --}}
+    {{-- LAPORAN PEMERIKSAAN (UTAMA) --}}
     <div class="col-md-6 mb-4">
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body p-4">
@@ -28,23 +28,23 @@
                         <i class="fas fa-layer-group text-primary fa-2x"></i>
                     </div>
                     <div>
-                        <h4 class="font-weight-bold text-gray-900 mb-1">Laporan Terintegrasi</h4>
-                        <span class="badge badge-success px-2 py-1" style="font-size: 0.7rem;">KOMPREHENSIF</span>
+                        <h4 class="font-weight-bold text-gray-900 mb-1">Laporan Pemeriksaan</h4>
+                        <span class="badge badge-success px-2 py-1" style="font-size: 0.7rem;">UTAMA</span>
                     </div>
                 </div>
                 
                 <p class="text-muted mb-4">
-                    Gabungan data identitas pasien, rekam medis klinis, dan rincian transaksi dalam satu tabel yang dapat ditarik ke Excel.
+                    Rekap lengkap pemeriksaan pasien: identitas, data klinis, obat, pemeriksa, dan ringkasan transaksi dalam satu tabel.
                 </p>
 
                 <div class="features mb-4">
-                    <div class="small text-muted mb-2"><i class="fas fa-check text-success mr-2"></i> Data Pasien & NIK Terenkripsi</div>
-                    <div class="small text-muted mb-2"><i class="fas fa-check text-success mr-2"></i> Diagnosa & Rincian Obat</div>
-                    <div class="small text-muted"><i class="fas fa-check text-success mr-2"></i> Export Excel Langsung</div>
+                    <div class="small text-muted mb-2"><i class="fas fa-check text-success mr-2"></i> Riwayat Pemeriksaan Terintegrasi</div>
+                    <div class="small text-muted mb-2"><i class="fas fa-check text-success mr-2"></i> Data Pasien Full + Alamat</div>
+                    <div class="small text-muted"><i class="fas fa-check text-success mr-2"></i> Export Excel Siap Pendataan</div>
                 </div>
 
                 <a href="{{ route('administrasi.laporan.comprehensive') }}" class="btn btn-primary btn-block py-2 font-weight-bold">
-                    <i class="fas fa-table mr-2"></i> BUKA LAPORAN
+                    <i class="fas fa-table mr-2"></i> BUKA LAPORAN PEMERIKSAAN
                 </a>
             </div>
         </div>
@@ -60,18 +60,18 @@
                     </div>
                     <div>
                         <h4 class="font-weight-bold text-gray-900 mb-1">Laporan Keuangan</h4>
-                        <span class="badge badge-info px-2 py-1" style="font-size: 0.7rem;">FINANCE</span>
+                        <span class="badge badge-info px-2 py-1" style="font-size: 0.7rem;">BUSINESS INTEL</span>
                     </div>
                 </div>
                 
                 <p class="text-muted mb-4">
-                    Laporan rincian pendapatan dan arus kas (cashflow) berdasarkan kunjungan pasien untuk keperluan pembukuan.
+                    Laporan keputusan bisnis: pendapatan, pasien, pemeriksa, obat, diagnosa, keluhan terbanyak, dan segmentasi umur.
                 </p>
 
                 <div class="features mb-4">
-                    <div class="small text-muted mb-2"><i class="fas fa-check text-info mr-2"></i> Pendapatan Per Periode</div>
-                    <div class="small text-muted mb-2"><i class="fas fa-check text-info mr-2"></i> Rincian Biaya Tindakan/Obat</div>
-                    <div class="small text-muted"><i class="fas fa-check text-info mr-2"></i> Audit Cashflow Harian</div>
+                    <div class="small text-muted mb-2"><i class="fas fa-check text-info mr-2"></i> Pendapatan & Breakdown Layanan</div>
+                    <div class="small text-muted mb-2"><i class="fas fa-check text-info mr-2"></i> Top Diagnosa, Keluhan, Obat, Pemeriksa</div>
+                    <div class="small text-muted"><i class="fas fa-check text-info mr-2"></i> Segmentasi Umur & Perilaku Pasien</div>
                 </div>
 
                 <a href="{{ route('administrasi.laporan.keuangan') }}" class="btn btn-success btn-block py-2 font-weight-bold">

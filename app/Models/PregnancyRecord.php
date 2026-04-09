@@ -9,18 +9,22 @@ class PregnancyRecord extends Model
 {
     protected $fillable = [
         'visit_id',
+        'kunjungan_ke',
         'hpht',
+        'hpl',
         'usia_kehamilan',
         'tekanan_darah',
         'berat_badan',
         'lila',
         'tinggi_fundus',
+        'djj',
         'keluhan_utama',
         'tindakan_saran',
     ];
 
     protected $casts = [
         'hpht' => 'date',
+        'hpl' => 'date',
     ];
 
     /**
@@ -83,7 +87,19 @@ class PregnancyRecord extends Model
      */
     public function getEstimasiLahirAttribute(): ?\Carbon\Carbon
     {
-        $sisaMinggu = 40 - $this->usia_kehamilan;
-        return now()->addWeeks($sisaMinggu);
+        if ($this->hpl) {
+            return $this->hpl;
+        }
+
+        if ($this->hpht) {
+            return $this->hpht->copy()->addDays(280);
+        }
+
+        if ($this->usia_kehamilan) {
+            $sisaMinggu = 40 - $this->usia_kehamilan;
+            return now()->addWeeks($sisaMinggu);
+        }
+
+        return null;
     }
 }

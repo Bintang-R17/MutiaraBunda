@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\ImmunizationRegistration;
 use App\Models\ImmunizationVaccine;
-use App\Models\Pasien;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
@@ -19,21 +18,23 @@ class ImmunizationController extends Controller
     public function index(Request $request)
     {
         $query = ImmunizationRegistration::with(['baby', 'petugasRegistrasi', 'vaccines']);
+        $status = $request->input('status');
+        $tanggal = $request->input('tanggal');
 
         // Filter by status
-        if ($request->has('status') && $request->status !== '') {
-            $query->where('status', $request->status);
+        if ($status !== null && $status !== '') {
+            $query->where('status', $status);
         }
 
         // Filter by date
-        if ($request->has('tanggal') && $request->tanggal !== '') {
-            $query->whereDate('tanggal_registrasi', $request->tanggal);
+        if ($tanggal !== null && $tanggal !== '') {
+            $query->whereDate('tanggal_registrasi', $tanggal);
         }
 
         // Order by terbaru
         $registrations = $query->orderBy('created_at', 'desc')->paginate(15);
 
-        return view('administrasi.imunisasi.index', compact('registrations'));
+        return view('Receptionist.imunisasi.index', compact('registrations'));
     }
 
     /**
@@ -42,7 +43,7 @@ class ImmunizationController extends Controller
     public function create()
     {
         $jenisVaksin = ImmunizationVaccine::jenisVaksinList();
-        return view('administrasi.imunisasi.create', compact('jenisVaksin'));
+        return view('Receptionist.imunisasi.create', compact('jenisVaksin'));
     }
 
     /**
@@ -116,7 +117,7 @@ class ImmunizationController extends Controller
             'vaccines'
         ])->findOrFail($id);
 
-        return view('administrasi.imunisasi.show', compact('registration'));
+        return view('Receptionist.imunisasi.show', compact('registration'));
     }
 
     /**
@@ -128,7 +129,7 @@ class ImmunizationController extends Controller
             ->where('status', 'pending')
             ->findOrFail($id);
 
-        return view('administrasi.imunisasi.proses', compact('registration'));
+        return view('Receptionist.imunisasi.proses', compact('registration'));
     }
 
     /**

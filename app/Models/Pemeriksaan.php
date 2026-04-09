@@ -5,6 +5,23 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @property string $id_pemeriksaan
+ * @property int|null $visit_id
+ * @property int $id_pasien
+ * @property string|null $jenis_kunjungan
+ * @property \Illuminate\Support\Carbon|string|null $tanggal_periksa
+ * @property string|null $tensi
+ * @property float|int|string|null $suhu
+ * @property int|null $umur
+ * @property float|int|string|null $tinggi_badan
+ * @property float|int|string|null $berat_badan
+ * @property string|null $nama_pemeriksa
+ * @property string|null $diagnosa
+ * @property string|null $tindakan
+ * @property float|int|string|null $total_harga
+ * @property string|null $status
+ */
 class Pemeriksaan extends Model
 {
     use HasFactory;

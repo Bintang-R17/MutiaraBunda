@@ -1,196 +1,237 @@
 @extends('adminlte::page')
 
-@section('title', 'Lengkapi Pemeriksaan')
+@section('title', 'Edit Pemeriksaan')
 
 @section('content_header')
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-start flex-wrap mb-3">
     <div>
-        <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Lengkapi Pemeriksaan</h1>
-        <p class="text-muted mb-0 small">Tambahkan tindakan dan resep obat</p>
+        <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Edit Pemeriksaan</h1>
+        <p class="text-muted mb-2 small">Perbarui tindakan medis, resep, dan total biaya pada data pemeriksaan yang sudah selesai</p>
+
+        <div class="d-flex align-items-center flex-wrap gap-2">
+            <span class="status-pill {{ ($pemeriksaan->status ?? 'pending') === 'completed' ? 'status-completed' : 'status-pending' }}">
+                Status: {{ strtoupper($pemeriksaan->status ?? 'pending') }}
+            </span>
+            <span class="status-pill status-id">ID: {{ $pemeriksaan->id_pemeriksaan }}</span>
+        </div>
     </div>
-    <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-outline-secondary btn-sm">
+
+    <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-outline-secondary btn-sm mt-2 mt-md-0">
         <x-heroicon name="arrow-left" class="w-4 h-4 inline-block" /> Kembali
     </a>
+</div>
+
+<div class="workflow-steps mb-4">
+    <div class="step-item is-done">1. Registrasi</div>
+    <div class="step-item is-done">2. Lengkapi Medis</div>
+    <div class="step-item is-active">3. Selesai (Edit)</div>
 </div>
 @stop
 
 @section('content')
+@php
+    $existingObat = old('obat');
 
-{{-- ===================== INFORMASI PASIEN ===================== --}}
-<div class="card border-0 shadow-sm mb-4">
-    <div class="card-header bg-white border-bottom">
-        <h3 class="card-title font-weight-semibold mb-0">
-            <x-heroicon name="user" class="w-5 h-5 inline-block text-gray-400" /> Informasi Pasien
-        </h3>
-    </div>
+    if ($existingObat === null) {
+        $existingObat = $pemeriksaan->obatPemeriksaan->map(function ($item) {
+            return [
+                'id_obat' => $item->id_obat,
+                'jumlah' => $item->jumlah,
+            ];
+        })->toArray();
+    }
 
-    <div class="card-body">
+    if (empty($existingObat)) {
+        $existingObat = [['id_obat' => '', 'jumlah' => 1]];
+    }
+@endphp
 
-        {{-- IDENTITAS --}}
-        <div class="row mb-3">
-            <div class="col-md-6">
-                <strong>Nama:</strong> {{ $pemeriksaan->pasien->nama ?? '-' }}<br>
-                <strong>Umur:</strong> {{ $pemeriksaan->pasien->umur_lengkap ?? '-' }}<br>
-                <strong>Tanggal Periksa:</strong>
-                {{ \Carbon\Carbon::parse($pemeriksaan->tanggal_periksa)->format('d/m/Y H:i') }}
-            </div>
-            <div class="col-md-6 text-right">
-                @php
-                    $statusSuhu = $pemeriksaan->suhu >= 38 ? 'danger' : 'success';
-                @endphp
-                <span class="badge px-3 py-2" style="background-color: {{ $pemeriksaan->suhu >= 38 ? '#fef2f2' : '#d1fae5' }}; color: {{ $pemeriksaan->suhu >= 38 ? '#991b1b' : '#065f46' }}; font-weight: 500;">
-                    {{ $pemeriksaan->suhu >= 38 ? 'Demam' : 'Suhu Normal' }}
-                </span>
-            </div>
-        </div>
-
-        {{-- DATA VITAL --}}
-        <div class="row">
-            <div class="col-md-3 mb-3">
-                <div class="card border-0" style="background-color: #eff6ff;">
-                    <div class="card-body">
-                        <p class="text-muted mb-1 small" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Suhu</p>
-                        <h4 class="mb-0 font-weight-bold" style="color: #111827;">
-                            @if($pemeriksaan->suhu > 0)
-                                {{ $pemeriksaan->suhu }} °C
-                            @else
-                                - °C
-                            @endif
-                        </h4>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-3 mb-3">
-                <div class="card border-0" style="background-color: #fef3c7;">
-                    <div class="card-body">
-                        <p class="text-muted mb-1 small" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Tensi</p>
-                        <h4 class="mb-0 font-weight-bold" style="color: #111827;">{{ $pemeriksaan->tensi ?: '-' }}</h4>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-3 mb-3">
-                <div class="card border-0" style="background-color: #d1fae5;">
-                    <div class="card-body">
-                        <p class="text-muted mb-1 small" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Tinggi Badan</p>
-                        <h4 class="mb-0 font-weight-bold" style="color: #111827;">
-                            @if($pemeriksaan->tinggi_badan > 0)
-                                {{ $pemeriksaan->tinggi_badan }} cm
-                            @else
-                                - cm
-                            @endif
-                        </h4>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-3 mb-3">
-                <div class="card border-0" style="background-color: #fef2f2;">
-                    <div class="card-body">
-                        <p class="text-muted mb-1 small" style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;">Berat Badan</p>
-                        <h4 class="mb-0 font-weight-bold" style="color: #111827;">
-                            @if($pemeriksaan->berat_badan > 0)
-                                {{ $pemeriksaan->berat_badan }} kg
-                            @else
-                                - kg
-                            @endif
-                        </h4>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- DIAGNOSA --}}
-        <div class="alert" style="background-color: #fffbeb; border-color: #fef3c7; color: #92400e;">
-            <h6 class="font-weight-semibold mb-2">
-                <x-heroicon name="clipboard-document-list" class="w-5 h-5 inline-block" /> Keluhan / Diagnosa
-            </h6>
-            <p class="mb-0">{{ $pemeriksaan->diagnosa }}</p>
-        </div>
-
-    </div>
+@if($errors->any())
+<div class="alert alert-warning alert-dismissible fade show" role="alert">
+    <strong>Perlu diperbaiki:</strong>
+    <ul class="mb-0 mt-2">
+        @foreach($errors->all() as $error)
+            <li>{{ $error }}</li>
+        @endforeach
+    </ul>
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
 </div>
+@endif
 
-{{-- ===================== FORM TINDAKAN ===================== --}}
-<form action="{{ route('administrasi.pemeriksaan.update', $pemeriksaan->id_pemeriksaan) }}" method="POST">
+<form action="{{ route('administrasi.pemeriksaan.update', $pemeriksaan->id_pemeriksaan) }}" method="POST" id="edit-pemeriksaan-form">
 @csrf
 @method('PUT')
 
-<div class="card border-0 shadow-sm">
-    <div class="card-header bg-white border-bottom">
-        <h3 class="card-title font-weight-semibold mb-0">
-            <x-heroicon name="clipboard-document-list" class="w-5 h-5 inline-block text-gray-400" /> Tindakan & Resep Obat
-        </h3>
-    </div>
+<div class="row">
+    <div class="col-lg-4 mb-4">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white border-bottom">
+                <h3 class="card-title font-weight-semibold mb-0">
+                    <x-heroicon name="user" class="w-5 h-5 inline-block text-gray-400" /> Ringkasan Pasien
+                </h3>
+            </div>
 
-    <div class="card-body">
+            <div class="card-body">
+                <div class="summary-grid mb-3">
+                    <div>
+                        <label>Nama Pasien</label>
+                        <p>{{ $pemeriksaan->pasien->nama ?? '-' }}</p>
+                    </div>
+                    <div>
+                        <label>Umur</label>
+                        <p>{{ $pemeriksaan->pasien->umur_lengkap ?? '-' }}</p>
+                    </div>
+                    <div>
+                        <label>Tanggal Periksa</label>
+                        <p>{{ \Carbon\Carbon::parse($pemeriksaan->tanggal_periksa)->format('d/m/Y H:i') }}</p>
+                    </div>
+                    <div>
+                        <label>Pemeriksa</label>
+                        <p>{{ $pemeriksaan->nama_pemeriksa ?? '-' }}</p>
+                    </div>
+                </div>
 
-        <div class="alert" style="background-color: #eff6ff; border-color: #bfdbfe; color: #1e40af;">
-            <p class="mb-0"><x-heroicon name="information-circle" class="w-5 h-5 inline-block" /> Isi tindakan medis dan obat yang diberikan kepada pasien.</p>
-        </div>
-
-        {{-- TINDAKAN --}}
-        <div class="form-group">
-            <label>Tindakan <span class="text-danger">*</span></label>
-            <textarea name="tindakan" class="form-control" rows="3" required
-            placeholder="Contoh: Istirahat cukup, obat oral, kontrol 1 minggu">{{ old('tindakan', $pemeriksaan->tindakan !== '-' ? $pemeriksaan->tindakan : '') }}</textarea>
-        </div>
-
-        {{-- OBAT --}}
-        <div class="form-group">
-            <label>Obat yang Diberikan</label>
-
-            <div id="obat-container">
-                <div class="obat-item mb-2">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <select name="obat[0][id_obat]" class="form-control">
-                                <option value="">-- Pilih Obat (Opsional) --</option>
-                                @foreach(\App\Models\Obat::all() as $obat)
-                                    <option value="{{ $obat->id }}">
-                                        {{ $obat->nama }} - {{ $obat->jenis_obat }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-md-2">
-                            <input type="number" name="obat[0][jumlah]" class="form-control" value="1" min="1">
-                        </div>
-                        <div class="col-md-2">
-                            <button type="button" class="btn btn-outline-danger btn-block remove-obat">
-                                <x-heroicon name="trash" class="w-4 h-4 inline-block" />
-                            </button>
-                        </div>
+                <div class="vital-grid">
+                    <div class="vital-item">
+                        <small>Tensi</small>
+                        <strong>{{ $pemeriksaan->tensi ?: '-' }}</strong>
+                    </div>
+                    <div class="vital-item">
+                        <small>Suhu</small>
+                        <strong>{{ $pemeriksaan->suhu > 0 ? $pemeriksaan->suhu . ' °C' : '-' }}</strong>
+                    </div>
+                    <div class="vital-item">
+                        <small>Tinggi</small>
+                        <strong>{{ $pemeriksaan->tinggi_badan > 0 ? $pemeriksaan->tinggi_badan . ' cm' : '-' }}</strong>
+                    </div>
+                    <div class="vital-item">
+                        <small>Berat</small>
+                        <strong>{{ $pemeriksaan->berat_badan > 0 ? $pemeriksaan->berat_badan . ' kg' : '-' }}</strong>
                     </div>
                 </div>
             </div>
-
-            <button type="button" id="add-obat" class="btn btn-outline-secondary btn-sm mt-2">
-                <x-heroicon name="plus" class="w-4 h-4 inline-block" /> Tambah Obat
-            </button>
         </div>
 
-        {{-- TOTAL HARGA --}}
-        <div class="form-group">
-            <label>Total Biaya <span class="text-danger">*</span></label>
-            <div class="input-group">
-                <div class="input-group-prepend">
-                    <span class="input-group-text">Rp</span>
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-bottom">
+                <h3 class="card-title font-weight-semibold mb-0">
+                    <x-heroicon name="currency-dollar" class="w-5 h-5 inline-block text-gray-400" /> Total Biaya
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="form-group mb-0">
+                    <label>Total Biaya <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text">Rp</span>
+                        </div>
+                        <input
+                            type="number"
+                            name="total_harga"
+                            class="form-control @error('total_harga') is-invalid @enderror"
+                            required
+                            min="0"
+                            value="{{ old('total_harga', $pemeriksaan->total_harga) }}">
+                        @error('total_harga')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <small class="form-text text-muted">Total biaya termasuk konsultasi, tindakan, dan obat.</small>
                 </div>
-                <input type="number" name="total_harga" class="form-control" required min="0"
-                       value="{{ old('total_harga', $pemeriksaan->total_harga) }}">
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8 mb-4">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white border-bottom">
+                <h3 class="card-title font-weight-semibold mb-0">
+                    <x-heroicon name="clipboard-document-check" class="w-5 h-5 inline-block text-gray-400" /> Hasil Pemeriksaan Medis
+                </h3>
+            </div>
+
+            <div class="card-body">
+                <div class="form-group">
+                    <label class="font-weight-bold">Keluhan Awal (readonly)</label>
+                    <div class="readonly-box">{{ $pemeriksaan->diagnosa }}</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tindakan">Tindakan Medis <span class="text-danger">*</span></label>
+                    <textarea
+                        name="tindakan"
+                        id="tindakan"
+                        class="form-control @error('tindakan') is-invalid @enderror"
+                        rows="4"
+                        required
+                        placeholder="Contoh: Edukasi, terapi simptomatik, kontrol 7 hari">{{ old('tindakan', $pemeriksaan->tindakan !== '-' ? $pemeriksaan->tindakan : '') }}</textarea>
+                    @error('tindakan')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                    @enderror
+                </div>
             </div>
         </div>
 
-    </div>
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white border-bottom">
+                <h3 class="card-title font-weight-semibold mb-0">
+                    <x-heroicon name="beaker" class="w-5 h-5 inline-block text-gray-400" /> Resep Obat
+                </h3>
+            </div>
 
-    <div class="card-footer" style="background-color: #f9fafb;">
-        <div class="d-flex justify-content-end">
-            <button type="submit" class="btn btn-primary">
-                <x-heroicon name="check" class="w-4 h-4 inline-block" /> Selesaikan Pemeriksaan
-            </button>
+            <div class="card-body">
+                <div id="obat-container">
+                    @foreach($existingObat as $i => $obat)
+                        <div class="obat-item mb-2">
+                            <div class="row align-items-center">
+                                <div class="col-md-8 mb-2 mb-md-0">
+                                    <select name="obat[{{ $i }}][id_obat]" class="form-control">
+                                        <option value="">-- Pilih Obat (Opsional) --</option>
+                                        @foreach(\App\Models\Obat::all() as $opsiObat)
+                                            <option value="{{ $opsiObat->id }}" {{ (string)($obat['id_obat'] ?? '') === (string)$opsiObat->id ? 'selected' : '' }}>
+                                                {{ $opsiObat->nama }} - {{ $opsiObat->jenis_obat }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+
+                                <div class="col-md-2 mb-2 mb-md-0">
+                                    <input
+                                        type="number"
+                                        name="obat[{{ $i }}][jumlah]"
+                                        class="form-control"
+                                        min="1"
+                                        value="{{ $obat['jumlah'] ?? 1 }}">
+                                </div>
+
+                                <div class="col-md-2">
+                                    <button type="button" class="btn btn-outline-danger btn-block remove-obat">
+                                        <x-heroicon name="trash" class="w-4 h-4 inline-block" />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+                <button type="button" id="add-obat" class="btn btn-outline-secondary btn-sm mt-2">
+                    <x-heroicon name="plus" class="w-4 h-4 inline-block" /> Tambah Obat
+                </button>
+            </div>
         </div>
+    </div>
+</div>
+
+<div class="sticky-action-bar">
+    <div class="d-flex justify-content-end gap-2 flex-wrap">
+        <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-outline-secondary">
+            <x-heroicon name="x-mark" class="w-4 h-4 inline-block" /> Batal
+        </a>
+        <button type="submit" class="btn btn-primary" id="submit-btn">
+            <x-heroicon name="check" class="w-4 h-4 inline-block" /> Simpan Perubahan
+        </button>
     </div>
 </div>
 
@@ -199,45 +240,170 @@
 
 @push('css')
 <style>
-    /* Icon Utilities */
     .inline-block { display: inline-block; vertical-align: middle; }
     .w-4 { width: 1rem; }
     .h-4 { height: 1rem; }
     .w-5 { width: 1.25rem; }
     .h-5 { height: 1.25rem; }
-    
-    /* Color System */
+
     .text-gray-900 { color: #111827 !important; }
     .text-gray-400 { color: #9ca3af !important; }
-    
-    /* Card Enhancements */
+
     .card.border-0 { border: none !important; }
-    .card.shadow-sm { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important; }
+    .card.shadow-sm { box-shadow: 0 1px 3px rgba(0, 0, 0, .08), 0 1px 2px rgba(0, 0, 0, .04) !important; }
     .card-header.border-bottom { border-bottom: 1px solid #e5e7eb !important; }
-    
-    /* Typography */
+
     .font-weight-semibold { font-weight: 600; }
-    
-    /* Obat Item */
+
+    .gap-2 { gap: .5rem; }
+
+    .status-pill {
+        display: inline-block;
+        padding: .25rem .6rem;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid transparent;
+    }
+
+    .status-pending {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-color: #bfdbfe;
+    }
+
+    .status-completed {
+        background: #ecfdf3;
+        color: #166534;
+        border-color: #bbf7d0;
+    }
+
+    .status-id {
+        background: #f9fafb;
+        color: #374151;
+        border-color: #e5e7eb;
+    }
+
+    .workflow-steps {
+        display: flex;
+        gap: .5rem;
+        flex-wrap: wrap;
+    }
+
+    .step-item {
+        padding: .4rem .75rem;
+        border-radius: .5rem;
+        font-size: 12px;
+        font-weight: 600;
+        background: #f3f4f6;
+        color: #6b7280;
+    }
+
+    .step-item.is-done {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .step-item.is-active {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .75rem;
+    }
+
+    .summary-grid label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        margin: 0;
+        color: #6b7280;
+        font-weight: 700;
+    }
+
+    .summary-grid p {
+        margin: .2rem 0 0;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .vital-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .6rem;
+    }
+
+    .vital-item {
+        background: #f8fafc;
+        border: 1px solid #e5e7eb;
+        border-radius: .5rem;
+        padding: .6rem .7rem;
+    }
+
+    .vital-item small {
+        display: block;
+        text-transform: uppercase;
+        font-size: 10px;
+        letter-spacing: .5px;
+        color: #6b7280;
+        font-weight: 700;
+    }
+
+    .vital-item strong {
+        font-size: 1rem;
+        color: #111827;
+    }
+
+    .readonly-box {
+        background: #f3f4f6;
+        border: 1px solid #e5e7eb;
+        border-radius: .35rem;
+        padding: .7rem .8rem;
+        color: #1f2937;
+        min-height: 46px;
+    }
+
     .obat-item {
-        background: #f8f9fa;
-        padding: 10px;
-        border-radius: 4px;
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
         border-left: 4px solid #2563eb;
+        border-radius: .4rem;
+        padding: .65rem;
+    }
+
+    .sticky-action-bar {
+        position: sticky;
+        bottom: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, .96);
+        border: 1px solid #e5e7eb;
+        border-radius: .6rem;
+        padding: .65rem;
+        margin-top: .5rem;
+        backdrop-filter: blur(4px);
+    }
+
+    @media (max-width: 991px) {
+        .summary-grid, .vital-grid {
+            grid-template-columns: 1fr;
+        }
     }
 </style>
 @endpush
 
 @push('js')
 <script>
-$(function(){
-    let index = 1;
+$(function () {
+    let index = {{ count($existingObat) }};
 
-    $('#add-obat').click(function(){
+    $('#add-obat').on('click', function () {
         $('#obat-container').append(`
             <div class="obat-item mb-2">
-                <div class="row">
-                    <div class="col-md-8">
+                <div class="row align-items-center">
+                    <div class="col-md-8 mb-2 mb-md-0">
                         <select name="obat[${index}][id_obat]" class="form-control">
                             <option value="">-- Pilih Obat (Opsional) --</option>
                             @foreach(\App\Models\Obat::all() as $obat)
@@ -245,7 +411,7 @@ $(function(){
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-2 mb-2 mb-md-0">
                         <input type="number" name="obat[${index}][jumlah]" class="form-control" value="1" min="1">
                     </div>
                     <div class="col-md-2">
@@ -256,11 +422,24 @@ $(function(){
                 </div>
             </div>
         `);
+
         index++;
     });
 
-    $(document).on('click', '.remove-obat', function(){
+    $(document).on('click', '.remove-obat', function () {
+        const totalRows = $('#obat-container .obat-item').length;
+
+        if (totalRows <= 1) {
+            $(this).closest('.obat-item').find('select').val('');
+            $(this).closest('.obat-item').find('input[type="number"]').val(1);
+            return;
+        }
+
         $(this).closest('.obat-item').remove();
+    });
+
+    $('#edit-pemeriksaan-form').on('submit', function () {
+        $('#submit-btn').prop('disabled', true).text('Menyimpan...');
     });
 });
 </script>

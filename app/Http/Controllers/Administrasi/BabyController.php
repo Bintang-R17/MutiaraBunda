@@ -14,15 +14,16 @@ class BabyController extends Controller
     public function index(Request $request)
     {
         $query = Baby::query();
+        $search = $request->input('search');
 
         // Search
-        if ($request->has('search') && $request->search !== '') {
-            $query->search($request->search);
+        if ($search !== null && $search !== '') {
+            $query->search($search);
         }
 
         $babies = $query->orderBy('created_at', 'desc')->paginate(15);
 
-        return view('administrasi.bayi.index', compact('babies'));
+        return view('Receptionist.bayi.index', compact('babies'));
     }
 
     /**
@@ -30,7 +31,7 @@ class BabyController extends Controller
      */
     public function create()
     {
-        return view('administrasi.bayi.create');
+        return view('Receptionist.bayi.create');
     }
 
     /**
@@ -84,7 +85,7 @@ class BabyController extends Controller
     {
         $baby = Baby::with('immunizationRegistrations.vaccines')->findOrFail($id);
 
-        return view('administrasi.bayi.show', compact('baby'));
+        return view('Receptionist.bayi.show', compact('baby'));
     }
 
     /**
@@ -94,7 +95,7 @@ class BabyController extends Controller
     {
         $baby = Baby::findOrFail($id);
 
-        return view('administrasi.bayi.edit', compact('baby'));
+        return view('Receptionist.bayi.edit', compact('baby'));
     }
 
     /**

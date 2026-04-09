@@ -165,7 +165,7 @@
             {{ $pasien->firstItem() }}–{{ $pasien->lastItem() }} / {{ $pasien->total() }}
         </small>
 
-        {{ $pasien->appends(request()->query())->links('pagination::bootstrap-4') }}
+        {{ $pasien->appends(request()->query())->links('vendor.pagination.compact-four') }}
     </div>
 </div>
 @endif

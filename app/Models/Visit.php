@@ -6,6 +6,16 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
+/**
+ * @property int $id
+ * @property int $patient_id
+ * @property int|null $bidan_id
+ * @property string $jenis_kunjungan
+ * @property \Illuminate\Support\Carbon|string|null $waktu_datang
+ * @property \Illuminate\Support\Carbon|string|null $waktu_selesai
+ * @property string|null $catatan_singkat
+ * @property string|null $status
+ */
 class Visit extends Model
 {
     protected $fillable = [

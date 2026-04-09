@@ -26,32 +26,32 @@
     <div class="card-header bg-white border-bottom">
         <ul class="nav nav-pills nav-pills-modern">
             <li class="nav-item">
-                <a class="nav-link active" href="#overview" data-toggle="tab">
+                <a class="nav-link active js-dashboard-tab" href="#" data-target="overview-panel">
                     <x-heroicon name="chart-pie" class="w-4 h-4 inline-block" /> Overview
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#insights" data-toggle="tab">
+                <a class="nav-link js-dashboard-tab" href="#" data-target="insights-panel">
                     <x-heroicon name="light-bulb" class="w-4 h-4 inline-block" /> Insights
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#business" data-toggle="tab">
+                <a class="nav-link js-dashboard-tab" href="#" data-target="business-panel">
                     <x-heroicon name="currency-dollar" class="w-4 h-4 inline-block" /> Business
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#patients" data-toggle="tab">
+                <a class="nav-link js-dashboard-tab" href="#" data-target="patients-panel">
                     <x-heroicon name="users" class="w-4 h-4 inline-block" /> Patients
                 </a>
             </li>
         </ul>
     </div>
     <div class="card-body p-4">
-        <div class="tab-content">
+        <div class="dashboard-panels">
             
             {{-- TAB 1: OVERVIEW --}}
-            <div class="tab-pane active" id="overview">
+            <div class="dashboard-panel is-active" id="overview-panel">
                 <!-- Today's Metrics -->
                 <div class="row mb-4">
     <div class="col-lg-3 col-6 mb-3">
@@ -100,7 +100,7 @@
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-start mb-3">
-                    <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Pending</span>
+                    <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Pending Hari Ini</span>
                     <x-heroicon name="clock" class="w-5 h-5 text-gray-400" />
                 </div>
                 <h2 class="mb-1 font-weight-bold" style="font-size: 2rem; color: {{ $pemeriksaanPending > 0 ? '#ef4444' : '#10b981' }};">
@@ -110,6 +110,7 @@
                     <span class="{{ $pemeriksaanPending > 0 ? 'text-danger' : 'text-success' }}">
                         {{ $pemeriksaanPending > 0 ? '⚠ Action required' : '✓ All clear' }}
                     </span>
+                    <span class="text-muted"> • Total pending: {{ $totalPemeriksaanPending ?? 0 }}</span>
                 </p>
             </div>
         </div>
@@ -148,6 +149,7 @@
             </div>
         </div>
     </div>
+</div>
                 <!-- Quick Access Reports (NEW Integration) -->
                 <div class="row mt-4">
                     <div class="col-md-12">
@@ -179,7 +181,17 @@
             </div>
             
             {{-- TAB 2: INSIGHTS --}}
-            <div class="tab-pane" id="insights">
+            <div class="dashboard-panel" id="insights-panel">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body py-3">
+                                <h5 class="mb-1 font-weight-bold text-gray-900">Insights Ringkas</h5>
+                                <p class="mb-0 text-muted small">Ringkasan tren cepat untuk membantu melihat kondisi layanan hari ini.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <!-- Top Insights -->
 <div class="row mb-4">
     <div class="col-md-4">
@@ -261,7 +273,20 @@
             </div>
             
             {{-- TAB 3: BUSINESS --}}
-            <div class="tab-pane" id="business">
+            <div class="dashboard-panel" id="business-panel">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body py-3 d-flex justify-content-between align-items-center flex-wrap">
+                                <div>
+                                    <h5 class="mb-1 font-weight-bold text-gray-900">Business Snapshot</h5>
+                                    <p class="mb-0 text-muted small">Gambaran cepat performa bisnis 30-60 hari terakhir.</p>
+                                </div>
+                                <span class="badge" style="background-color: #eff6ff; color: #2563eb;">Auto Update</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <!-- Business Metrics -->
 <div class="row mb-4">
     <div class="col-md-4">
@@ -405,7 +430,17 @@
             </div>
             
             {{-- TAB 4: PATIENTS --}}
-            <div class="tab-pane" id="patients">
+            <div class="dashboard-panel" id="patients-panel">
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body py-3">
+                                <h5 class="mb-1 font-weight-bold text-gray-900">Patient Intelligence</h5>
+                                <p class="mb-0 text-muted small">Monitoring pasien bernilai tinggi, kunjungan ulang, dan potensi churn.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <!-- Top Patients -->
 @if($topPatients->count() > 0)
 <div class="row">
@@ -489,6 +524,20 @@
     </div>
 </div>
 @endif
+
+@if($topPatients->count() === 0 && $churnRiskPatients->count() === 0)
+<div class="row">
+    <div class="col-md-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5 text-muted">
+                <i class="fas fa-users fa-2x mb-3 text-gray-400"></i>
+                <h6 class="font-weight-semibold mb-1">Belum ada data pasien untuk ditampilkan</h6>
+                <p class="mb-0 small">Tab ini akan terisi otomatis setelah ada riwayat kunjungan dan transaksi pasien.</p>
+            </div>
+        </div>
+    </div>
+</div>
+@endif
             </div>
             
         </div>
@@ -549,6 +598,14 @@
     .nav-pills-modern .nav-link.active:hover {
         background-color: #1d4ed8;
     }
+
+    /* Custom tab panel visibility controller */
+    .dashboard-panel {
+        display: none;
+    }
+    .dashboard-panel.is-active {
+        display: block;
+    }
     
     /* Card Enhancements */
     .card.border-0 {
@@ -586,86 +643,138 @@
 @push('js')
 <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
 <script>
-// Chart Pemeriksaan
-const ctxPemeriksaan = document.getElementById('chartPemeriksaan').getContext('2d');
-new Chart(ctxPemeriksaan, {
-    type: 'line',
-    data: {
-        labels: {!! json_encode($chartPemeriksaan->pluck('label')->toArray()) !!},
-        datasets: [{
-            label: 'Pemeriksaan',
-            data: {!! json_encode($chartPemeriksaan->pluck('value')->toArray()) !!},
-            borderColor: '#2563eb',
-            backgroundColor: 'rgba(37, 99, 235, 0.1)',
-            tension: 0.4,
-            fill: true
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-            legend: {
-                display: false
-            }
-        },
-        scales: {
-            y: {
-                beginAtZero: true,
-                grid: {
-                    color: '#f3f4f6'
-                }
-            },
-            x: {
-                grid: {
-                    display: false
-                }
-            }
+document.addEventListener('DOMContentLoaded', function () {
+    const tabLinks = document.querySelectorAll('.js-dashboard-tab');
+    const tabPanes = document.querySelectorAll('.dashboard-panel');
+
+    if (!tabLinks.length || !tabPanes.length) {
+        return;
+    }
+
+    function activateTab(targetId, pushHistory = false) {
+        const targetPane = document.getElementById(targetId);
+
+        if (!targetPane || !targetPane.classList.contains('dashboard-panel')) {
+            return;
+        }
+
+        tabLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('data-target') === targetId);
+        });
+
+        tabPanes.forEach(function (pane) {
+            const isTarget = pane.id === targetId;
+            pane.classList.toggle('is-active', isTarget);
+        });
+
+        if (pushHistory) {
+            history.replaceState(null, '', '#' + targetId);
         }
     }
-});
 
-// Chart Pendapatan
-const ctxPendapatan = document.getElementById('chartPendapatan').getContext('2d');
-new Chart(ctxPendapatan, {
-    type: 'bar',
-    data: {
-        labels: {!! json_encode($chartPendapatan->pluck('label')->toArray()) !!},
-        datasets: [{
-            label: 'Pendapatan (Rp)',
-            data: {!! json_encode($chartPendapatan->pluck('value')->toArray()) !!},
-            backgroundColor: 'rgba(37, 99, 235, 0.8)',
-            borderColor: '#2563eb',
-            borderWidth: 0,
-            borderRadius: 4
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-            legend: {
-                display: false
-            }
-        },
-        scales: {
-            y: {
-                beginAtZero: true,
-                grid: {
-                    color: '#f3f4f6'
+    tabLinks.forEach(function (link) {
+        link.addEventListener('click', function (event) {
+            event.preventDefault();
+            activateTab(this.getAttribute('data-target'), true);
+        });
+    });
+
+    // Honor URL hash on first load if user opens a specific tab directly.
+    const initialHash = window.location.hash.replace('#', '');
+    if (initialHash && document.getElementById(initialHash)) {
+        activateTab(initialHash, false);
+    }
+
+    // Guard charts so a CDN/load issue won't break tab interactions.
+    if (typeof Chart === 'undefined') {
+        return;
+    }
+
+    const pemeriksaanCanvas = document.getElementById('chartPemeriksaan');
+    if (pemeriksaanCanvas) {
+        const ctxPemeriksaan = pemeriksaanCanvas.getContext('2d');
+        new Chart(ctxPemeriksaan, {
+            type: 'line',
+            data: {
+                labels: {!! json_encode($chartPemeriksaan->pluck('label')->toArray()) !!},
+                datasets: [{
+                    label: 'Pemeriksaan',
+                    data: {!! json_encode($chartPemeriksaan->pluck('value')->toArray()) !!},
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
                 },
-                ticks: {
-                    callback: function(value) {
-                        return 'Rp ' + value.toLocaleString('id-ID');
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#f3f4f6'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
                     }
                 }
+            }
+        });
+    }
+
+    const pendapatanCanvas = document.getElementById('chartPendapatan');
+    if (pendapatanCanvas) {
+        const ctxPendapatan = pendapatanCanvas.getContext('2d');
+        new Chart(ctxPendapatan, {
+            type: 'bar',
+            data: {
+                labels: {!! json_encode($chartPendapatan->pluck('label')->toArray()) !!},
+                datasets: [{
+                    label: 'Pendapatan (Rp)',
+                    data: {!! json_encode($chartPendapatan->pluck('value')->toArray()) !!},
+                    backgroundColor: 'rgba(37, 99, 235, 0.8)',
+                    borderColor: '#2563eb',
+                    borderWidth: 0,
+                    borderRadius: 4
+                }]
             },
-            x: {
-                grid: {
-                    display: false
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#f3f4f6'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return 'Rp ' + value.toLocaleString('id-ID');
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
                 }
             }
-        }
+        });
     }
 });
 </script>

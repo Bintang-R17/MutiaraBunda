@@ -6,7 +6,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Data Pemeriksaan</h1>
-        <p class="text-muted mb-0 small">Riwayat pemeriksaan pasien BPM</p>
+        <p class="text-muted mb-0 small">Monitoring alur pemeriksaan dari registrasi sampai selesai</p>
     </div>
     <a href="{{ route('administrasi.pemeriksaan.create') }}" class="btn btn-primary btn-sm">
         <i class="fas fa-plus-circle"></i> Tambah Pemeriksaan
@@ -95,6 +95,52 @@
         </h3>
     </div>
 
+    <div class="card-body border-bottom" style="background-color: #fcfcfd;">
+        <form method="GET" action="{{ route('administrasi.pemeriksaan.index') }}">
+            <div class="form-row align-items-end">
+                <div class="col-md-4 mb-2">
+                    <label for="search" class="small text-muted mb-1">Cari Nama Pasien / ID / Pemeriksa</label>
+                    <input
+                        type="text"
+                        id="search"
+                        name="search"
+                        class="form-control"
+                        value="{{ request('search') }}"
+                        placeholder="Contoh: Siti, MB-30032026-001"
+                    >
+                </div>
+
+                <div class="col-md-2 mb-2">
+                    <label for="status" class="small text-muted mb-1">Status</label>
+                    <select id="status" name="status" class="form-control">
+                        <option value="">Semua Status</option>
+                        <option value="completed" {{ request('status') === 'completed' || request('status') === 'complete' ? 'selected' : '' }}>Selesai</option>
+                        <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Pending</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2 mb-2">
+                    <label for="date_from" class="small text-muted mb-1">Tanggal Dari</label>
+                    <input type="date" id="date_from" name="date_from" class="form-control" value="{{ request('date_from') }}">
+                </div>
+
+                <div class="col-md-2 mb-2">
+                    <label for="date_to" class="small text-muted mb-1">Tanggal Sampai</label>
+                    <input type="date" id="date_to" name="date_to" class="form-control" value="{{ request('date_to') }}">
+                </div>
+
+                <div class="col-md-2 mb-2 d-flex filter-actions">
+                    <button type="submit" class="btn btn-primary w-100 mr-2 filter-action-btn">
+                        <i class="fas fa-search mr-1"></i> Filter
+                    </button>
+                    <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-light w-100 border filter-action-btn" style="background-color: #f3f4f6; color: #374151; border-color: #d1d5db !important;">
+                        Reset
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+
     <div class="card-body p-0">
         <div class="table-responsive">
             <table class="table table-hover mb-0">
@@ -127,7 +173,7 @@
                     <td>
                         @if($item->status === 'completed')
                             <span class="badge" style="background-color: #d1fae5; color: #065f46; font-weight: 500;">
-                                Completed
+                                Selesai
                             </span>
                         @else
                             <span class="badge" style="background-color: #f3f4f6; color: #374151; font-weight: 500;">
@@ -145,11 +191,11 @@
                             </a>
                             
                             @if($item->status === 'pending')
-                                {{-- Tombol Lengkapi Data untuk status pending --}}
+                                          {{-- Tombol lengkapi untuk status pending --}}
                                 <a href="{{ route('administrasi.pemeriksaan.complete',$item->id_pemeriksaan) }}"
                                    class="btn btn-outline-success"
                                    data-toggle="tooltip"
-                                   title="Lengkapi Data">
+                                              title="Lengkapi Pemeriksaan">
                                     <i class="fas fa-file-medical"></i>
                                 </a>
                             @else
@@ -192,7 +238,7 @@
             <small class="text-muted">
                 {{ $data->firstItem() ?? 0 }} – {{ $data->lastItem() ?? 0 }} / {{ $data->total() }}
             </small>
-            {{ $data->links('pagination::bootstrap-4') }}
+            {{ $data->links('vendor.pagination.compact-four') }}
         </div>
     </div>
     @endif
@@ -233,6 +279,25 @@
     /* Button Refinements */
     .btn-outline-secondary { color: #6b7280; border-color: #d1d5db; }
     .btn-outline-secondary:hover { background-color: #f9fafb; color: #374151; border-color: #9ca3af; }
+
+    /* Match filter button height with Bootstrap form-control */
+    .filter-action-btn {
+        height: calc(2.25rem + 2px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    .filter-actions {
+        gap: 0.5rem;
+    }
+
+    .filter-actions .mr-2 {
+        margin-right: 0 !important;
+    }
 </style>
 @endpush
 

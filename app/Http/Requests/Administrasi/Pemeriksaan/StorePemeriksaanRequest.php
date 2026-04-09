@@ -1,0 +1,64 @@
+<?php
+
+namespace App\Http\Requests\Administrasi\Pemeriksaan;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StorePemeriksaanRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'id_pasien' => 'required|integer|exists:pasien,id',
+            'jenis_kunjungan' => 'required|in:umum,hamil,anak,imunisasi,kb',
+            'diagnosa' => 'required|string|max:500|min:3',
+            'tensi' => 'nullable|string|max:20',
+            'suhu' => ['nullable', 'regex:/^(\-|\d+(\.\d+)?)$/'],
+            'tinggi_badan' => ['nullable', 'regex:/^(\-|\d+(\.\d+)?)$/'],
+            'berat_badan' => ['nullable', 'regex:/^(\-|\d+(\.\d+)?)$/'],
+            'nama_pemeriksa' => 'required|string|max:100|min:3',
+
+            'hpht' => ['nullable', 'date'],
+            'usia_kehamilan' => ['nullable', 'regex:/^(\-|\d+)$/'],
+            'lila' => ['nullable', 'regex:/^(\-|\d+(\.\d+)?)$/'],
+            'tinggi_fundus' => ['nullable', 'regex:/^(\-|\d+(\.\d+)?)$/'],
+            'djj' => 'nullable|string|max:30',
+
+            'keluhan_anak' => 'nullable|string',
+
+            'jenis_imunisasi' => 'required_if:jenis_kunjungan,imunisasi|nullable|string',
+            'dosis_ke' => 'required_if:jenis_kunjungan,imunisasi|nullable|integer|min:1',
+            'lokasi_suntik' => 'nullable|string',
+            'catatan_reaksi' => 'nullable|string',
+
+            'metode_kb' => 'required_if:jenis_kunjungan,kb|nullable|string',
+            'jumlah_anak_laki' => 'required_if:jenis_kunjungan,kb|nullable|integer|min:0',
+            'jumlah_anak_perempuan' => 'required_if:jenis_kunjungan,kb|nullable|integer|min:0',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'id_pasien.required' => 'Pasien harus dipilih',
+            'id_pasien.exists' => 'Pasien tidak ditemukan di database',
+            'jenis_kunjungan.required' => 'Jenis kunjungan harus dipilih',
+            'diagnosa.required' => 'Diagnosa wajib diisi',
+            'diagnosa.min' => 'Diagnosa minimal 3 karakter',
+            'suhu.regex' => 'Suhu hanya boleh angka atau tanda -',
+            'tinggi_badan.regex' => 'Tinggi badan hanya boleh angka atau tanda -',
+            'berat_badan.regex' => 'Berat badan hanya boleh angka atau tanda -',
+            'nama_pemeriksa.min' => 'Nama pemeriksa minimal 3 karakter',
+            'usia_kehamilan.regex' => 'Usia kehamilan hanya boleh angka atau tanda -',
+            'lila.regex' => 'LILA hanya boleh angka atau tanda -',
+            'tinggi_fundus.regex' => 'TFU hanya boleh angka atau tanda -',
+            'jenis_imunisasi.required_if' => 'Jenis imunisasi wajib dipilih',
+            'dosis_ke.required_if' => 'Dosis ke- wajib diisi',
+        ];
+    }
+}

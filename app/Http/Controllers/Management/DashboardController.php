@@ -4,9 +4,7 @@ namespace App\Http\Controllers\Management;
 
 use App\Http\Controllers\Controller;
 
-use Illuminate\Http\Request;
 use Carbon\Carbon;
-use App\Models\Pemeriksaan;
 use App\Models\Pasien;
 use Illuminate\Support\Facades\DB;
 
@@ -20,22 +18,42 @@ class DashboardController extends Controller
         $pemeriksaanHariIni = DB::table('tambah_data')->whereDate('tanggal_periksa', $today)->count();
         $pasienHariIni = DB::table('tambah_data')->whereDate('tanggal_periksa', $today)->distinct('id_pasien')->count();
         $pendapatanHariIni = DB::table('tambah_data')->whereDate('tanggal_periksa', $today)->sum('total_harga');
-        $pemeriksaanPending = DB::table('tambah_data')->where('status', 'pending')->count();
+        $pemeriksaanPending = DB::table('tambah_data')->whereDate('tanggal_periksa', $today)->where('status', 'pending')->count();
+        $totalPemeriksaanPending = DB::table('tambah_data')->where('status', 'pending')->count();
 
         // CHART 7 HARI
-        $chartPemeriksaan = DB::table('tambah_data')
+        $chartPemeriksaanRaw = DB::table('tambah_data')
             ->selectRaw('DATE(tanggal_periksa) as label, COUNT(*) as value')
             ->where('tanggal_periksa', '>=', now()->subDays(6))
             ->groupBy('label')
             ->orderBy('label')
-            ->get();
+            ->pluck('value', 'label');
 
-        $chartPendapatan = DB::table('tambah_data')
+        $chartPendapatanRaw = DB::table('tambah_data')
             ->selectRaw('DATE(tanggal_periksa) as label, SUM(total_harga) as value')
             ->where('tanggal_periksa', '>=', now()->subDays(6))
             ->groupBy('label')
             ->orderBy('label')
-            ->get();
+            ->pluck('value', 'label');
+
+        // Pastikan grafik selalu berisi 7 hari penuh meski ada hari tanpa transaksi.
+        $chartPemeriksaan = collect();
+        $chartPendapatan = collect();
+
+        for ($i = 6; $i >= 0; $i--) {
+            $date = now()->subDays($i);
+            $key = $date->toDateString();
+
+            $chartPemeriksaan->push([
+                'label' => $date->format('d M'),
+                'value' => (int) ($chartPemeriksaanRaw[$key] ?? 0),
+            ]);
+
+            $chartPendapatan->push([
+                'label' => $date->format('d M'),
+                'value' => (float) ($chartPendapatanRaw[$key] ?? 0),
+            ]);
+        }
 
         // INSIGHT
         $diagnosaTerbanyak = DB::table('tambah_data')
@@ -225,6 +243,7 @@ class DashboardController extends Controller
             'pasienHariIni',
             'pendapatanHariIni',
             'pemeriksaanPending',
+            'totalPemeriksaanPending',
             'chartPemeriksaan',
             'chartPendapatan',
             'diagnosaTerbanyak',

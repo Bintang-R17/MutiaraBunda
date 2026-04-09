@@ -3,20 +3,49 @@
 @section('title', 'Lengkapi Data Pemeriksaan')
 
 @section('content_header')
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-start flex-wrap mb-3">
     <div>
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Lengkapi Data Pemeriksaan</h1>
-        <p class="text-muted mb-0 small">Isi hasil pemeriksaan fisik dan resep obat</p>
+        <p class="text-muted mb-2 small">Lengkapi data klinis dan resep sebelum status pemeriksaan menjadi selesai</p>
+
+        <div class="d-flex align-items-center flex-wrap gap-2">
+            <span class="status-pill status-pending">Status: {{ strtoupper($pemeriksaan->status ?? 'pending') }}</span>
+            <span class="status-pill status-id">ID: {{ $pemeriksaan->id_pemeriksaan }}</span>
+        </div>
     </div>
-    <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-outline-secondary btn-sm">
+
+    <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-outline-secondary btn-sm mt-2 mt-md-0">
         <x-heroicon name="arrow-left" class="w-4 h-4 inline-block" /> Kembali
     </a>
+</div>
+
+<div class="workflow-steps mb-4">
+    <div class="step-item is-done">1. Registrasi</div>
+    <div class="step-item is-active">2. Lengkapi Medis</div>
+    <div class="step-item">3. Selesai</div>
 </div>
 @stop
 
 @section('content')
+@php
+    $existingObat = old('obat');
 
-{{-- ALERT MESSAGE --}}
+    if ($existingObat === null) {
+        $existingObat = $pemeriksaan->obatPemeriksaan->map(function ($item) {
+            return [
+                'id_obat' => $item->id_obat,
+                'jumlah' => $item->jumlah,
+            ];
+        })->toArray();
+    }
+
+    if (empty($existingObat)) {
+        $existingObat = [['id_obat' => '', 'jumlah' => 1]];
+    }
+
+    $jenisVisit = $visit->jenis_kunjungan ?? 'umum';
+@endphp
+
 @if($errors->any())
 <div class="alert alert-danger alert-dismissible fade show" role="alert">
     <strong>Terdapat kesalahan:</strong>
@@ -31,157 +60,156 @@
 </div>
 @endif
 
-<form action="{{ route('administrasi.pemeriksaan.updateComplete', $pemeriksaan->id_pemeriksaan) }}" method="POST">
+<form action="{{ route('administrasi.pemeriksaan.updateComplete', $pemeriksaan->id_pemeriksaan) }}" method="POST" id="complete-form">
     @csrf
     @method('PUT')
 
 <div class="row">
-    {{-- KOLOM KIRI: INFORMASI PASIEN --}}
-    <div class="col-lg-5">
-        {{-- ===================== INFORMASI PASIEN ===================== --}}
+    <div class="col-lg-5 mb-4">
         <div class="card border-0 shadow-sm mb-4">
             <div class="card-header bg-white border-bottom">
                 <h3 class="card-title font-weight-semibold mb-0">
-                    <x-heroicon name="user" class="w-5 h-5 inline-block text-gray-400" /> Informasi Pasien & Data Awal
+                    <x-heroicon name="user" class="w-5 h-5 inline-block text-gray-400" /> Ringkasan Pasien
                 </h3>
             </div>
 
-    <div class="card-body">
-        {{-- IDENTITAS --}}
-        <div class="row">
-            <div class="col-12 mb-3">
-                <label class="text-muted small mb-1">Nama Pasien</label>
-                <p class="mb-0 font-weight-semibold text-gray-900">{{ $pemeriksaan->pasien->nama ?? '-' }}</p>
-            </div>
-            <div class="col-6 mb-3">
-                <label class="text-muted small mb-1">Usia</label>
-                <p class="mb-0 font-weight-semibold text-gray-900">{{ $pemeriksaan->pasien->umur_lengkap ?? '-' }}</p>
-            </div>
-            <div class="col-6 mb-3">
-                <label class="text-muted small mb-1">Jenis Kunjungan</label>
-                <p class="mb-0">
-                    @if($visit && $visit->jenis_kunjungan === 'hamil')
-                        <span class="badge" style="background-color: #fef2f2; color: #ef4444;">IBU HAMIL</span>
-                    @elseif($visit && $visit->jenis_kunjungan === 'anak')
-                        <span class="badge" style="background-color: #fef3c7; color: #f59e0b;">PEMERIKSAAN ANAK</span>
-                    @else
-                        <span class="badge" style="background-color: #eff6ff; color: #2563eb;">UMUM</span>
-                    @endif
-                </p>
-            </div>
-            <div class="col-6 mb-3">
-                <label class="text-muted small mb-1">Tanggal Pemeriksaan</label>
-                <p class="mb-0 font-weight-semibold text-gray-900">
-                    <x-heroicon name="calendar" class="w-4 h-4 inline-block text-gray-400" />
-                    {{ \Carbon\Carbon::parse($pemeriksaan->tanggal_periksa)->format('d F Y, H:i') }} WIB
-                </p>
-            </div>
-            <div class="col-6 mb-3">
-                <label class="text-muted small mb-1">Pemeriksa</label>
-                <p class="mb-0 font-weight-semibold text-gray-900">
-                    <x-heroicon name="user-circle" class="w-4 h-4 inline-block text-gray-400" />
-                    {{ $pemeriksaan->nama_pemeriksa }}
-                </p>
-            </div>
-        </div>
-
-        {{-- DATA VITAL SIGNS --}}
-        <div class="row">
-            <div class="col-6 mb-3">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Tensi</span>
-                            <x-heroicon name="heart" class="w-5 h-5 text-gray-400" />
-                        </div>
-                        <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ !empty($pemeriksaan->tensi) ? '#111827' : '#9ca3af' }};">
-                            {{ $pemeriksaan->tensi ?? 'N/A' }}
-                        </h2>
-                        <p class="text-muted small mb-0">mmHg</p>
+            <div class="card-body">
+                <div class="summary-grid mb-3">
+                    <div>
+                        <label>Nama Pasien</label>
+                        <p>{{ $pemeriksaan->pasien->nama ?? '-' }}</p>
                     </div>
-                </div>
-            </div>
-            <div class="col-6 mb-3">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Suhu</span>
-                            <x-heroicon name="fire" class="w-5 h-5 text-gray-400" />
-                        </div>
-                        <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ $pemeriksaan->suhu >= 38 ? '#ef4444' : '#111827' }};">
-                            {{ $pemeriksaan->suhu ?? 'N/A' }}
-                        </h2>
-                        <p class="text-muted small mb-0">°C</p>
+                    <div>
+                        <label>Usia</label>
+                        <p>{{ $pemeriksaan->pasien->umur_lengkap ?? '-' }}</p>
                     </div>
-                </div>
-            </div>
-            <div class="col-6 mb-3">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Tinggi</span>
-                            <x-heroicon name="arrow-trending-up" class="w-5 h-5 text-gray-400" />
-                        </div>
-                        <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ !empty($pemeriksaan->tinggi_badan) ? '#111827' : '#9ca3af' }};">
-                            {{ $pemeriksaan->tinggi_badan ?? 'N/A' }}
-                        </h2>
-                        <p class="text-muted small mb-0">cm</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-6 mb-3">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Berat</span>
-                            <x-heroicon name="scale" class="w-5 h-5 text-gray-400" />
-                        </div>
-                        <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ !empty($pemeriksaan->berat_badan) ? '#111827' : '#9ca3af' }};">
-                            {{ $pemeriksaan->berat_badan ?? 'N/A' }}
-                        </h2>
-                        <p class="text-muted small mb-0">kg</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        {{-- DATA KHUSUS IBU HAMIL (dari form awal) --}}
-        @if($visit && $visit->jenis_kunjungan === 'hamil' && $visit->pregnancyRecord)
-            <div class="alert border-left-warning" style="background-color: #fffbeb; border-left: 4px solid #f59e0b;">
-                <h6 class="font-weight-semibold mb-3">
-                    <x-heroicon name="heart" class="w-5 h-5 inline-block text-gray-400" /> Data Kehamilan (dari form awal)
-                </h6>
-                <div class="row">
-                    <div class="col-6 mb-2">
-                        <label class="text-muted small mb-1">HPHT</label>
-                        <p class="mb-0 font-weight-semibold">{{ $visit->pregnancyRecord->hpht ? \Carbon\Carbon::parse($visit->pregnancyRecord->hpht)->format('d/m/Y') : '-' }}</p>
-                    </div>
-                    <div class="col-6 mb-2">
-                        <label class="text-muted small mb-1">Usia Kehamilan</label>
-                        <p class="mb-0 font-weight-semibold">{{ $visit->pregnancyRecord->usia_kehamilan ?? '-' }} minggu</p>
-                    </div>
-                    <div class="col-6 mb-2">
-                        <label class="text-muted small mb-1">LILA</label>
-                        <p class="mb-0 font-weight-semibold">{{ $visit->pregnancyRecord->lila ?? '-' }} cm</p>
-                    </div>
-                    <div class="col-6 mb-2">
-                        <label class="text-muted small mb-1">Status Gizi</label>
-                        <p class="mb-0">
-                            @if($visit->pregnancyRecord->lila && $visit->pregnancyRecord->lila < 23.5)
-                                <span class="badge" style="background-color: #fef2f2; color: #ef4444;">KEK</span>
+                    <div>
+                        <label>Jenis Kunjungan</label>
+                        <p>
+                            @if($jenisVisit === 'hamil')
+                                <span class="badge badge-soft-danger">IBU HAMIL</span>
+                            @elseif($jenisVisit === 'anak')
+                                <span class="badge badge-soft-warning">PEMERIKSAAN ANAK</span>
+                            @elseif($jenisVisit === 'kb')
+                                <span class="badge badge-soft-info">KB</span>
                             @else
-                                <span class="badge" style="background-color: #d1fae5; color: #10b981;">Normal</span>
+                                <span class="badge badge-soft-primary">UMUM</span>
                             @endif
                         </p>
                     </div>
+                    <div>
+                        <label>Pemeriksa</label>
+                        <p>{{ $pemeriksaan->nama_pemeriksa ?? '-' }}</p>
+                    </div>
+                    <div>
+                        <label>Tanggal Pemeriksaan</label>
+                        <p>{{ \Carbon\Carbon::parse($pemeriksaan->tanggal_periksa)->format('d F Y, H:i') }} WIB</p>
+                    </div>
+                </div>
+
+                <div class="vital-grid">
+                    <div class="vital-item">
+                        <small>Tensi</small>
+                        <strong>{{ $pemeriksaan->tensi ?? '-' }}</strong>
+                        <span class="metric-unit">mmHg</span>
+                    </div>
+                    <div class="vital-item">
+                        <small>Suhu</small>
+                        <strong class="{{ $pemeriksaan->suhu >= 38 ? 'text-danger' : '' }}">{{ $pemeriksaan->suhu ?? '-' }}</strong>
+                        <span class="metric-unit">°C</span>
+                    </div>
+                    <div class="vital-item">
+                        <small>Tinggi</small>
+                        <strong>{{ $pemeriksaan->tinggi_badan ?? '-' }}</strong>
+                        <span class="metric-unit">cm</span>
+                    </div>
+                    <div class="vital-item">
+                        <small>Berat</small>
+                        <strong>{{ $pemeriksaan->berat_badan ?? '-' }}</strong>
+                        <span class="metric-unit">kg</span>
+                    </div>
                 </div>
             </div>
+        </div>
+
+        @if($jenisVisit === 'hamil' && $visit->pregnancyRecord)
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white border-bottom">
+                    <h3 class="card-title font-weight-semibold mb-0">
+                        <x-heroicon name="heart" class="w-5 h-5 inline-block text-gray-400" /> Ringkasan ANC Tersimpan
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="summary-grid">
+                        <div>
+                            <label>Kunjungan Ke</label>
+                            <p>{{ $visit->pregnancyRecord->kunjungan_ke ?? '-' }}</p>
+                        </div>
+                        <div>
+                            <label>HPHT</label>
+                            <p>{{ $visit->pregnancyRecord->hpht ? \Carbon\Carbon::parse($visit->pregnancyRecord->hpht)->format('d/m/Y') : '-' }}</p>
+                        </div>
+                        <div>
+                            <label>HPL</label>
+                            <p>{{ $visit->pregnancyRecord->hpl ? \Carbon\Carbon::parse($visit->pregnancyRecord->hpl)->format('d/m/Y') : '-' }}</p>
+                        </div>
+                        <div>
+                            <label>Usia Kehamilan</label>
+                            <p>{{ $visit->pregnancyRecord->usia_kehamilan ?? '-' }} minggu</p>
+                        </div>
+                        <div>
+                            <label>LILA</label>
+                            <p>{{ $visit->pregnancyRecord->lila ?? '-' }} cm</p>
+                        </div>
+                        <div>
+                            <label>Status Gizi</label>
+                            <p>
+                                @if($visit->pregnancyRecord->lila && $visit->pregnancyRecord->lila < 23.5)
+                                    <span class="badge badge-soft-danger">KEK</span>
+                                @else
+                                    <span class="badge badge-soft-success">Normal</span>
+                                @endif
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @if($ancHistory->isNotEmpty())
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+                        <h3 class="card-title font-weight-semibold mb-0">Riwayat ANC (10 Terakhir)</h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Kunjungan</th>
+                                        <th>Usia</th>
+                                        <th>TFU</th>
+                                        <th>DJJ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($ancHistory as $history)
+                                        <tr>
+                                            <td>{{ \Carbon\Carbon::parse($history->waktu_datang)->format('d/m/Y') }}</td>
+                                            <td>{{ $history->kunjungan_ke ?? '-' }}</td>
+                                            <td>{{ $history->usia_kehamilan ?? '-' }}</td>
+                                            <td>{{ $history->tinggi_fundus ?? '-' }}</td>
+                                            <td>{{ $history->djj ?? '-' }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            @endif
         @endif
 
-    </div>
-</div>
-
-        {{-- TOTAL BIAYA PEMERIKSAAN --}}
         <div class="card border-0 shadow-sm mb-4">
             <div class="card-header bg-white border-bottom">
                 <h3 class="card-title font-weight-semibold mb-0">
@@ -190,19 +218,16 @@
             </div>
             <div class="card-body">
                 <div class="form-group mb-0">
-                    <label for="total_harga" class="text-muted small mb-2">
-                        Total Biaya Pemeriksaan <span class="text-danger">*</span>
-                    </label>
+                    <label for="total_harga" class="text-muted small mb-2">Total Biaya Pemeriksaan <span class="text-danger">*</span></label>
                     <div class="input-group input-group-lg">
                         <div class="input-group-prepend">
                             <span class="input-group-text">Rp</span>
                         </div>
-                        <input 
-                            type="number" 
-                            name="total_harga" 
-                            id="total_harga" 
-                            class="form-control form-control-lg @error('total_harga') is-invalid @enderror" 
-                            placeholder="Contoh: 150000"
+                        <input
+                            type="number"
+                            name="total_harga"
+                            id="total_harga"
+                            class="form-control form-control-lg @error('total_harga') is-invalid @enderror"
                             min="0"
                             step="1000"
                             value="{{ old('total_harga', $pemeriksaan->total_harga) }}"
@@ -211,190 +236,219 @@
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
                     </div>
-                    <small class="form-text text-muted mt-2">
-                        Total biaya termasuk konsultasi, tindakan, dan obat
-                    </small>
+                    <small class="form-text text-muted mt-2">Total biaya meliputi konsultasi, tindakan, dan obat.</small>
                 </div>
             </div>
         </div>
     </div>
-    {{-- END KOLOM KIRI --}}
 
-    {{-- KOLOM KANAN: FORM PEMERIKSAAN --}}
-    <div class="col-lg-7">
-{{-- ===================== FORM LENGKAPI DATA PEMERIKSAAN ===================== --}}
-
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-header bg-white border-bottom">
-            <h3 class="card-title font-weight-semibold mb-0">
-                <x-heroicon name="clipboard-document-check" class="w-5 h-5 inline-block text-gray-400" /> Hasil Pemeriksaan Fisik
-            </h3>
-        </div>
-
-        <div class="card-body">
-            
-            {{-- KELUHAN AWAL (DATA DARI FORM PENDAFTARAN - NON EDITABLE) --}}
-            <div class="form-group">
-                <label class="font-weight-bold">
-                    <x-heroicon name="document-text" class="w-4 h-4 inline-block text-gray-400" /> Keluhan Awal (dari form pendaftaran)
-                </label>
-                <div class="alert mb-2" style="background-color: #f3f4f6; border: 1px solid #e5e7eb;">
-                    <p class="mb-0 text-dark">{{ $pemeriksaan->diagnosa ?: 'Belum ada keluhan tercatat' }}</p>
-                </div>
-                <small class="form-text text-muted">
-                    <x-heroicon name="information-circle" class="w-4 h-4 inline-block" /> Data ini berasal dari form pendaftaran pemeriksaan dan tidak dapat diubah
-                </small>
-                {{-- Hidden input untuk mengirim data diagnosa --}}
-                <input type="hidden" name="diagnosa" value="{{ $pemeriksaan->diagnosa }}">
+    <div class="col-lg-7 mb-4">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white border-bottom">
+                <h3 class="card-title font-weight-semibold mb-0">
+                    <x-heroicon name="clipboard-document-check" class="w-5 h-5 inline-block text-gray-400" /> Form Lengkapi Medis
+                </h3>
             </div>
 
-            {{-- KHUSUS IBU HAMIL: TINGGI FUNDUS --}}
-            @if($visit && $visit->jenis_kunjungan === 'hamil')
-                <div class="alert border-left-info" style="background-color: #eff6ff; border-left: 4px solid #2563eb;">
-                    <h6 class="font-weight-semibold mb-3">
-                        <x-heroicon name="heart" class="w-5 h-5 inline-block text-gray-400" /> Data Tambahan untuk Ibu Hamil
-                    </h6>
+            <div class="card-body">
+                <div class="form-group">
+                    <label class="font-weight-bold">
+                        <x-heroicon name="document-text" class="w-4 h-4 inline-block text-gray-400" /> Keluhan Awal (readonly)
+                    </label>
+                    <div class="readonly-box">{{ $pemeriksaan->diagnosa ?: 'Belum ada keluhan tercatat' }}</div>
+                    <input type="hidden" name="diagnosa" value="{{ $pemeriksaan->diagnosa }}">
+                </div>
 
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label for="tinggi_fundus" class="font-weight-bold">
-                                    Tinggi Fundus Uteri (TFU)
-                                </label>
-                                <div class="input-group">
-                                    <input 
-                                        type="number" 
-                                        name="tinggi_fundus" 
-                                        id="tinggi_fundus" 
-                                        class="form-control @error('tinggi_fundus') is-invalid @enderror"
-                                        placeholder="Contoh: 28"
-                                        step="0.1"
-                                        min="0"
-                                        value="{{ old('tinggi_fundus', $visit->pregnancyRecord->tinggi_fundus ?? '') }}">
-                                    <div class="input-group-append">
-                                        <span class="input-group-text">cm</span>
-                                    </div>
-                                    @error('tinggi_fundus')
+                @if($jenisVisit === 'hamil')
+                    <div class="anc-panel mb-3">
+                        <h6 class="font-weight-semibold mb-3">
+                            <x-heroicon name="heart" class="w-5 h-5 inline-block text-gray-400" /> Data ANC Lanjutan
+                        </h6>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="hpht" class="font-weight-bold">HPHT</label>
+                                    <input
+                                        type="date"
+                                        name="hpht"
+                                        id="hpht"
+                                        class="form-control @error('hpht') is-invalid @enderror"
+                                        value="{{ old('hpht', optional($visit->pregnancyRecord?->hpht)->format('Y-m-d')) }}">
+                                    @error('hpht')
                                         <span class="invalid-feedback">{{ $message }}</span>
                                     @enderror
                                 </div>
-                                <small class="form-text text-muted">
-                                    <x-heroicon name="arrows-up-down" class="w-4 h-4 inline-block" /> Diukur dari simfisis pubis ke fundus uteri
-                                </small>
                             </div>
-                        </div>
 
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label for="tindakan_saran" class="font-weight-bold">
-                                    Tindakan & Saran Kehamilan
-                                </label>
-                                <textarea 
-                                    name="tindakan_saran" 
-                                    id="tindakan_saran" 
-                                    class="form-control @error('tindakan_saran') is-invalid @enderror"
-                                    rows="3"
-                                    placeholder="Contoh: Konsumsi tablet Fe, kontrol rutin tiap 2 minggu">{{ old('tindakan_saran', $visit->pregnancyRecord->tindakan_saran ?? '') }}</textarea>
-                                @error('tindakan_saran')
-                                    <span class="invalid-feedback">{{ $message }}</span>
-                                @enderror
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="usia_kehamilan" class="font-weight-bold">Usia Kehamilan (minggu)</label>
+                                    <input
+                                        type="text"
+                                        name="usia_kehamilan"
+                                        id="usia_kehamilan"
+                                        class="form-control @error('usia_kehamilan') is-invalid @enderror"
+                                        placeholder="Contoh: 24 atau -"
+                                        value="{{ old('usia_kehamilan', $visit->pregnancyRecord->usia_kehamilan ?? '') }}">
+                                    @error('usia_kehamilan')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="lila" class="font-weight-bold">LILA (cm)</label>
+                                    <input
+                                        type="text"
+                                        name="lila"
+                                        id="lila"
+                                        class="form-control @error('lila') is-invalid @enderror"
+                                        placeholder="Contoh: 24.5 atau -"
+                                        value="{{ old('lila', $visit->pregnancyRecord->lila ?? '') }}">
+                                    @error('lila')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="tinggi_fundus" class="font-weight-bold">Tinggi Fundus Uteri (TFU)</label>
+                                    <div class="input-group">
+                                        <input
+                                            type="text"
+                                            name="tinggi_fundus"
+                                            id="tinggi_fundus"
+                                            class="form-control @error('tinggi_fundus') is-invalid @enderror"
+                                            placeholder="Contoh: 28 atau -"
+                                            value="{{ old('tinggi_fundus', $visit->pregnancyRecord->tinggi_fundus ?? '') }}">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">cm</span>
+                                        </div>
+                                        @error('tinggi_fundus')
+                                            <span class="invalid-feedback">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                    <small class="form-text text-muted">Diukur dari simfisis pubis ke fundus uteri</small>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="djj" class="font-weight-bold">DJJ (Denyut Jantung Janin)</label>
+                                    <input
+                                        type="text"
+                                        name="djj"
+                                        id="djj"
+                                        class="form-control @error('djj') is-invalid @enderror"
+                                        placeholder="Contoh: 144 x/menit atau -"
+                                        value="{{ old('djj', $visit->pregnancyRecord->djj ?? '') }}">
+                                    @error('djj')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="form-group mb-0">
+                                    <label for="tindakan_saran" class="font-weight-bold">Tindakan & Saran Kehamilan</label>
+                                    <textarea
+                                        name="tindakan_saran"
+                                        id="tindakan_saran"
+                                        class="form-control @error('tindakan_saran') is-invalid @enderror"
+                                        rows="3"
+                                        placeholder="Contoh: Konsumsi tablet Fe, kontrol rutin tiap 2 minggu atau -">{{ old('tindakan_saran', $visit->pregnancyRecord->tindakan_saran ?? '') }}</textarea>
+                                    @error('tindakan_saran')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
                             </div>
                         </div>
                     </div>
+                @endif
+
+                <div class="form-group">
+                    <label for="tindakan" class="font-weight-bold">Tindakan Medis</label>
+                    <textarea
+                        name="tindakan"
+                        id="tindakan"
+                        class="form-control @error('tindakan') is-invalid @enderror"
+                        rows="3"
+                        placeholder="Contoh: Injeksi, nebulizer, infus, observasi">{{ old('tindakan', $pemeriksaan->tindakan) }}</textarea>
+                    @error('tindakan')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                    @enderror
                 </div>
-            @endif
 
-            {{-- TINDAKAN MEDIS --}}
-            <div class="form-group">
-                <label for="tindakan" class="font-weight-bold">
-                    Tindakan Medis
-                </label>
-                <textarea 
-                    name="tindakan" 
-                    id="tindakan" 
-                    class="form-control @error('tindakan') is-invalid @enderror" 
-                    rows="3"
-                    placeholder="Contoh: Injeksi, Nebulizer, Infus, dll">{{ old('tindakan', $pemeriksaan->tindakan) }}</textarea>
-                @error('tindakan')
-                    <span class="invalid-feedback">{{ $message }}</span>
-                @enderror
-            </div>
-
-            {{-- CATATAN MEDIS --}}
-            <div class="form-group">
-                <label for="catatan_medis" class="font-weight-bold">
-                    Catatan Medis / Resep
-                </label>
-                <textarea 
-                    name="catatan_medis" 
-                    id="catatan_medis" 
-                    class="form-control @error('catatan_medis') is-invalid @enderror" 
-                    rows="4"
-                    placeholder="Catatan tambahan, instruksi khusus, atau resep obat">{{ old('catatan_medis', $pemeriksaan->catatan_medis) }}</textarea>
-                @error('catatan_medis')
-                    <span class="invalid-feedback">{{ $message }}</span>
-                @enderror
-            </div>
-
-        </div>
-    </div>
-
-    {{-- ===================== DAFTAR OBAT ===================== --}}
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-header bg-white border-bottom">
-            <h3 class="card-title font-weight-semibold mb-0">
-                <x-heroicon name="beaker" class="w-5 h-5 inline-block text-gray-400" /> Daftar Obat
-            </h3>
-        </div>
-
-        <div class="card-body">
-            <div id="obat-container">
-                {{-- Default 1 row obat --}}
-                <div class="obat-item mb-3">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <select name="obat[0][id_obat]" class="form-control select2">
-                                <option value="">-- Pilih Obat --</option>
-                                @foreach(\App\Models\Obat::all() as $obat)
-                                    <option value="{{ $obat->id }}">{{ $obat->nama }} </option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-md-3">
-                            <input type="number" name="obat[0][jumlah]" class="form-control" placeholder="Jumlah" min="1" value="1">
-                        </div>
-                        <div class="col-md-1">
-                            <button type="button" class="btn btn-danger btn-block remove-obat" disabled>
-                                <x-heroicon name="trash" class="w-4 h-4" />
-                            </button>
-                        </div>
-                    </div>
+                <div class="form-group mb-0">
+                        <label for="catatan_medis" class="font-weight-bold">Catatan Medis / Instruksi Obat</label>
+                    <textarea
+                        name="catatan_medis"
+                        id="catatan_medis"
+                        class="form-control @error('catatan_medis') is-invalid @enderror"
+                        rows="4"
+                        placeholder="Catatan tambahan, instruksi khusus, atau resep obat">{{ old('catatan_medis', $pemeriksaan->catatan_medis) }}</textarea>
+                    @error('catatan_medis')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                    @enderror
                 </div>
             </div>
+        </div>
 
-            <button type="button" class="btn btn-success btn-sm" id="add-obat">
-                Tambah Obat
-            </button>
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white border-bottom">
+                <h3 class="card-title font-weight-semibold mb-0">
+                    <x-heroicon name="beaker" class="w-5 h-5 inline-block text-gray-400" /> Daftar Obat
+                </h3>
+            </div>
+            <div class="card-body">
+                <div id="obat-container">
+                    @foreach($existingObat as $i => $obat)
+                        <div class="obat-item mb-3">
+                            <div class="row align-items-center">
+                                <div class="col-md-8 mb-2 mb-md-0">
+                                    <select name="obat[{{ $i }}][id_obat]" class="form-control select2">
+                                        <option value="">-- Pilih Obat --</option>
+                                        @foreach(\App\Models\Obat::all() as $opsiObat)
+                                            <option value="{{ $opsiObat->id }}" {{ (string)($obat['id_obat'] ?? '') === (string)$opsiObat->id ? 'selected' : '' }}>
+                                                {{ $opsiObat->nama }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-md-3 mb-2 mb-md-0">
+                                    <input type="number" name="obat[{{ $i }}][jumlah]" class="form-control" min="1" value="{{ $obat['jumlah'] ?? 1 }}">
+                                </div>
+                                <div class="col-md-1">
+                                    <button type="button" class="btn btn-danger btn-block remove-obat">
+                                        <x-heroicon name="trash" class="w-4 h-4" />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+
+                <button type="button" class="btn btn-success btn-sm" id="add-obat">Tambah Obat</button>
+            </div>
         </div>
     </div>
+</div>
 
-    {{-- TOMBOL AKSI --}}
-    <div class="text-center mt-4 mb-3">
-        <button type="submit" class="btn btn-primary px-4">
-            <x-heroicon name="check" class="w-4 h-4 inline-block" /> Simpan Data Pemeriksaan
-        </button>
-        <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-outline-secondary px-4 ml-2">
+<div class="sticky-action-bar">
+    <div class="d-flex justify-content-end flex-wrap gap-2">
+        <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-outline-secondary px-4">
             <x-heroicon name="x-mark" class="w-4 h-4 inline-block" /> Batal
         </a>
+        <button type="submit" class="btn btn-primary px-4" id="submit-btn">
+            <x-heroicon name="check" class="w-4 h-4 inline-block" /> Simpan Data Pemeriksaan
+        </button>
     </div>
-
-    </div>
-    {{-- END KOLOM KANAN --}}
 </div>
-{{-- END ROW --}}
 
 </form>
-
 @stop
 
 @push('css')
@@ -407,23 +461,184 @@
     .w-5 { width: 1.25rem; }
     .h-5 { height: 1.25rem; }
     .inline-block { display: inline-block; }
-    .border-left-warning {
-        border-left: 4px solid #f59e0b !important;
+
+    .gap-2 { gap: .5rem; }
+
+    .card.border-0 { border: none !important; }
+    .card.shadow-sm { box-shadow: 0 1px 3px rgba(0, 0, 0, .08), 0 1px 2px rgba(0, 0, 0, .04) !important; }
+    .card-header.bg-white { background-color: #fff !important; }
+
+    .status-pill {
+        display: inline-block;
+        padding: .25rem .6rem;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid transparent;
     }
-    .border-left-info {
-        border-left: 4px solid #2563eb !important;
+
+    .status-pending {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-color: #bfdbfe;
     }
+
+    .status-id {
+        background: #f9fafb;
+        color: #374151;
+        border-color: #e5e7eb;
+    }
+
+    .workflow-steps {
+        display: flex;
+        gap: .5rem;
+        flex-wrap: wrap;
+    }
+
+    .step-item {
+        padding: .4rem .75rem;
+        border-radius: .5rem;
+        font-size: 12px;
+        font-weight: 600;
+        background: #f3f4f6;
+        color: #6b7280;
+    }
+
+    .step-item.is-done {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .step-item.is-active {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .75rem;
+    }
+
+    .summary-grid label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        margin: 0;
+        color: #6b7280;
+        font-weight: 700;
+    }
+
+    .summary-grid p {
+        margin: .2rem 0 0;
+        font-weight: 600;
+        color: #111827;
+    }
+
+    .vital-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .6rem;
+    }
+
+    .vital-item {
+        background: #f8fafc;
+        border: 1px solid #e5e7eb;
+        border-radius: .5rem;
+        padding: .6rem .7rem;
+    }
+
+    .vital-item small {
+        display: block;
+        text-transform: uppercase;
+        font-size: 10px;
+        letter-spacing: .5px;
+        color: #6b7280;
+        font-weight: 700;
+    }
+
+    .vital-item strong {
+        font-size: 1rem;
+        color: #111827;
+    }
+
+    .metric-unit {
+        display: block;
+        font-size: 12px;
+        color: #6b7280;
+    }
+
+    .readonly-box {
+        background: #f3f4f6;
+        border: 1px solid #e5e7eb;
+        border-radius: .35rem;
+        padding: .7rem .8rem;
+        color: #1f2937;
+        min-height: 46px;
+    }
+
+    .anc-panel {
+        background: #eff6ff;
+        border-left: 4px solid #2563eb;
+        border-radius: .4rem;
+        padding: .9rem;
+    }
+
+    .obat-item {
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-left: 4px solid #2563eb;
+        border-radius: .4rem;
+        padding: .65rem;
+    }
+
+    .badge-soft-danger {
+        background: #fef2f2;
+        color: #b91c1c;
+    }
+
+    .badge-soft-warning {
+        background: #fffbeb;
+        color: #b45309;
+    }
+
+    .badge-soft-primary {
+        background: #eff6ff;
+        color: #1d4ed8;
+    }
+
+    .badge-soft-info {
+        background: #ecfeff;
+        color: #0e7490;
+    }
+
+    .badge-soft-success {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .select2-container { width: 100% !important; }
     .select2-container .select2-selection--single {
         height: 38px !important;
         padding: 5px;
     }
-    .card-header.bg-white {
-        background-color: #fff !important;
+
+    .sticky-action-bar {
+        position: sticky;
+        bottom: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, .96);
+        border: 1px solid #e5e7eb;
+        border-radius: .6rem;
+        padding: .65rem;
+        margin-top: .5rem;
+        backdrop-filter: blur(4px);
     }
-    /* Responsive adjustments for 2-column layout */
+
     @media (max-width: 991px) {
-        .col-lg-5, .col-lg-7 {
-            margin-bottom: 1rem;
+        .summary-grid,
+        .vital-grid {
+            grid-template-columns: 1fr;
         }
     }
 </style>
@@ -433,33 +648,36 @@
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
 $(document).ready(function() {
-    // Initialize Select2
-    $('.select2').select2({
-        placeholder: '-- Pilih Obat --',
-        allowClear: true
-    });
+    function initSelect2(context) {
+        context.find('.select2').select2({
+            placeholder: '-- Pilih Obat --',
+            allowClear: true,
+            width: '100%'
+        });
+    }
 
-    let obatIndex = 1;
+    initSelect2($(document));
 
-    // Tambah obat
+    let obatIndex = {{ count($existingObat) }};
+
     $('#add-obat').on('click', function() {
         const newObat = `
             <div class="obat-item mb-3">
-                <div class="row">
-                    <div class="col-md-8">
+                <div class="row align-items-center">
+                    <div class="col-md-8 mb-2 mb-md-0">
                         <select name="obat[${obatIndex}][id_obat]" class="form-control select2">
                             <option value="">-- Pilih Obat --</option>
                             @foreach(\App\Models\Obat::all() as $obat)
-                                <option value="{{ $obat->id }}">{{ $obat->nama }} </option>
+                                <option value="{{ $obat->id }}">{{ $obat->nama }}</option>
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-3 mb-2 mb-md-0">
                         <input type="number" name="obat[${obatIndex}][jumlah]" class="form-control" placeholder="Jumlah" min="1" value="1">
                     </div>
                     <div class="col-md-1">
                         <button type="button" class="btn btn-danger btn-block remove-obat">
-                            <svg class="w-4 h-4 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" /></svg>
+                            <x-heroicon name="trash" class="w-4 h-4" />
                         </button>
                     </div>
                 </div>
@@ -467,32 +685,39 @@ $(document).ready(function() {
         `;
 
         $('#obat-container').append(newObat);
-        
-        // Re-initialize Select2 for new element
-        $('#obat-container').find('.select2').last().select2({
-            placeholder: '-- Pilih Obat --',
-            allowClear: true
-        });
-
+        initSelect2($('#obat-container').children().last());
         obatIndex++;
         updateRemoveButtons();
     });
 
-    // Hapus obat
     $(document).on('click', '.remove-obat', function() {
+        const items = $('.obat-item');
+
+        if (items.length <= 1) {
+            const current = $(this).closest('.obat-item');
+            current.find('select').val(null).trigger('change');
+            current.find('input[type="number"]').val(1);
+            return;
+        }
+
         $(this).closest('.obat-item').remove();
         updateRemoveButtons();
     });
 
-    // Update status tombol hapus
     function updateRemoveButtons() {
         const items = $('.obat-item');
         if (items.length === 1) {
-            items.find('.remove-obat').prop('disabled', true);
+            items.find('.remove-obat').prop('disabled', false);
         } else {
             items.find('.remove-obat').prop('disabled', false);
         }
     }
+
+    updateRemoveButtons();
+
+    $('#complete-form').on('submit', function() {
+        $('#submit-btn').prop('disabled', true).text('Menyimpan...');
+    });
 });
 </script>
 @endpush
