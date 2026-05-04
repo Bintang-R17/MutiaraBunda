@@ -17,8 +17,9 @@ class PasienController extends Controller
 
         if ($request->filled('search')) {
             $search = trim($request->search);
+            $normalizedNik = Pasien::normalizeNik($search);
 
-            $query->where(function ($q) use ($search) {
+            $query->where(function ($q) use ($search, $normalizedNik) {
                 $q->where('nama', 'like', '%' . $search . '%')
                     ->orWhere('nama_kk', 'like', '%' . $search . '%')
                     ->orWhere('alamat', 'like', '%' . $search . '%')
@@ -30,6 +31,14 @@ class PasienController extends Controller
 
                 if (is_numeric($search)) {
                     $q->orWhere('id', (int) $search);
+                }
+
+                if ($normalizedNik !== '') {
+                    if (strlen($normalizedNik) === 16) {
+                        $q->orWhere('nik_hash', Pasien::makeNikHash($normalizedNik));
+                    } elseif (strlen($normalizedNik) === 4) {
+                        $q->orWhere('nik_last4', $normalizedNik);
+                    }
                 }
             });
         }
@@ -138,15 +147,29 @@ class PasienController extends Controller
     // Simpan data
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'nama' => 'required|string|max:100',
             'alamat' => 'nullable|string|max:255',
             'no_telp' => 'nullable|string|max:20',
             'tanggal_lahir' => 'nullable|date',
             'jenis_kelamin' => 'nullable|in:L,P',
+            'nik' => 'nullable|digits:16',
         ]);
 
-        Pasien::create($request->all());
+        $normalizedNik = Pasien::normalizeNik($validated['nik'] ?? '');
+        if ($normalizedNik !== '') {
+            $nikHash = Pasien::makeNikHash($normalizedNik);
+            $duplicate = Pasien::where('nik_hash', $nikHash)->exists();
+            if ($duplicate) {
+                return back()
+                    ->withInput()
+                    ->withErrors(['nik' => 'NIK sudah terdaftar.']);
+            }
+
+            $validated['nik'] = $normalizedNik;
+        }
+
+        Pasien::create($validated);
 
         return redirect()->route('administrasi.pasien.index')->with('success', 'Pasien berhasil ditambahkan');
     }
@@ -169,15 +192,31 @@ class PasienController extends Controller
     // Update data
     public function update(Request $request, Pasien $pasien)
     {
-        $request->validate([
+        $validated = $request->validate([
             'nama' => 'required|string|max:100',
             'alamat' => 'nullable|string|max:255',
             'no_telp' => 'nullable|string|max:20',
             'tanggal_lahir' => 'nullable|date',
             'jenis_kelamin' => 'nullable|in:L,P',
+            'nik' => 'nullable|digits:16',
         ]);
 
-        $pasien->update($request->all());
+        $normalizedNik = Pasien::normalizeNik($validated['nik'] ?? '');
+        if ($normalizedNik !== '') {
+            $nikHash = Pasien::makeNikHash($normalizedNik);
+            $duplicate = Pasien::where('nik_hash', $nikHash)
+                ->where('id', '!=', $pasien->id)
+                ->exists();
+            if ($duplicate) {
+                return back()
+                    ->withInput()
+                    ->withErrors(['nik' => 'NIK sudah terdaftar.']);
+            }
+
+            $validated['nik'] = $normalizedNik;
+        }
+
+        $pasien->update($validated);
 
         return redirect()->route('administrasi.pasien.index')->with('success', 'Pasien berhasil diperbarui');
     }

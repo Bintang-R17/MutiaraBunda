@@ -72,6 +72,18 @@
                 </div>
             </div>
 
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>NIK Bayi</label>
+                        <input type="text" name="nik" class="form-control" value="{{ old('nik') }}" maxlength="16" placeholder="16 digit NIK">
+                        <small class="form-text text-muted">
+                            <i class="fas fa-lock text-success"></i> NIK disimpan terenkripsi untuk keamanan
+                        </small>
+                    </div>
+                </div>
+            </div>
+
             <div class="form-group">
                 <label>Alamat <span class="text-danger">*</span></label>
                 <textarea name="alamat" class="form-control" rows="2" required>{{ old('alamat') }}</textarea>

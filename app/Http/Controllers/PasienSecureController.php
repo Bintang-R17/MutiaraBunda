@@ -195,11 +195,20 @@ class PasienSecureController extends Controller
             ], 400);
         }
 
-        // Ambil semua pasien dan cari yang NIK-nya match
-        // Note: Ini tidak efisien untuk data besar, consider hashing untuk search
-        $pasien = Pasien::all()->filter(function($p) use ($nikSearch) {
-            return $p->nik === $nikSearch;
-        })->values();
+        $normalized = Pasien::normalizeNik($nikSearch);
+        if ($normalized === '' || !in_array(strlen($normalized), [4, 16], true)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Format NIK tidak valid'
+            ], 422);
+        }
+
+        if (strlen($normalized) === 16) {
+            $nikHash = Pasien::makeNikHash($normalized);
+            $pasien = Pasien::where('nik_hash', $nikHash)->get();
+        } else {
+            $pasien = Pasien::where('nik_last4', $normalized)->get();
+        }
 
         return response()->json([
             'success' => true,

@@ -24,7 +24,7 @@ Route::prefix('administrasi')->name('administrasi.')->middleware('auth')->group(
     });
 
     Route::resource('obat', ObatController::class);
-    Route::resource('bayi', BabyController::class);
+    Route::resource('bayi', BabyController::class)->middleware('check.nik.access');
 
     Route::resource('pemeriksaan', PemeriksaanController::class);
     Route::get('pemeriksaan/{pemeriksaan}/print', [PemeriksaanController::class, 'print'])
@@ -42,13 +42,19 @@ Route::prefix('administrasi')->name('administrasi.')->middleware('auth')->group(
 
     Route::prefix('laporan')->name('laporan.')->group(function () {
         Route::get('/', [LaporanController::class, 'index'])->name('index');
-        Route::get('/pemeriksaan', [LaporanController::class, 'pemeriksaan'])->name('pemeriksaan');
-        Route::get('/pemeriksaan/export', [LaporanController::class, 'exportPemeriksaan'])->name('pemeriksaan.export');
+        Route::get('/pemeriksaan', [LaporanController::class, 'pemeriksaan'])
+            ->name('pemeriksaan')
+            ->middleware(['check.nik.access', 'throttle:nik.access']);
+        Route::get('/pemeriksaan/export', [LaporanController::class, 'exportPemeriksaan'])
+            ->name('pemeriksaan.export')
+            ->middleware(['check.nik.access', 'throttle:nik.access']);
         Route::get('/keuangan', [LaporanController::class, 'keuangan'])->name('keuangan');
         Route::get('/keuangan/export', [LaporanController::class, 'exportKeuangan'])->name('keuangan.export');
         Route::get('/statistik', [LaporanController::class, 'statistik'])->name('statistik');
         Route::get('/obat', [LaporanController::class, 'obat'])->name('obat');
-        Route::get('/pasien-aktif', [LaporanController::class, 'pasienAktif'])->name('pasien-aktif');
+        Route::get('/pasien-aktif', [LaporanController::class, 'pasienAktif'])
+            ->name('pasien-aktif')
+            ->middleware(['check.nik.access', 'throttle:nik.access']);
 
         Route::get('/advanced', [LaporanController::class, 'advanced'])->name('advanced');
         Route::get('/advanced/export', [LaporanController::class, 'exportAdvanced'])->name('advanced.export');

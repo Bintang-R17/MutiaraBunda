@@ -63,6 +63,17 @@
                         <td>{{ $baby->nama_ayah ?? '-' }}</td>
                     </tr>
                     <tr>
+                        <th>NIK Bayi</th>
+                        <td>
+                            @if($baby->nik)
+                                <x-heroicon name="lock-closed" class="w-4 h-4 inline-block text-success" />
+                                {{ $baby->nik_secure }}
+                            @else
+                                <span class="text-muted">-</span>
+                            @endif
+                        </td>
+                    </tr>
+                    <tr>
                         <th>Alamat</th>
                         <td>{{ $baby->alamat }}</td>
                     </tr>

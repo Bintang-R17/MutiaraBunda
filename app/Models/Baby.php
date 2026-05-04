@@ -17,6 +17,7 @@ class Baby extends Model
         'nama_ibu',
         'nama_ayah',
         'alamat',
+        'nik',
         'dukuh',
         'rt',
         'rw',
@@ -25,6 +26,12 @@ class Baby extends Model
         'tinggi_lahir',
         'golongan_darah',
         'catatan',
+    ];
+
+    protected $hidden = [
+        'nik',
+        'nik_hash',
+        'nik_last4',
     ];
 
     protected $casts = [
@@ -86,9 +93,21 @@ class Baby extends Model
      */
     public function scopeSearch($query, $term)
     {
-        return $query->where('nama_bayi', 'like', "%{$term}%")
-                    ->orWhere('nama_ibu', 'like', "%{$term}%")
-                    ->orWhere('nama_ayah', 'like', "%{$term}%");
+        $normalized = self::normalizeNik($term);
+
+        return $query->where(function ($q) use ($term, $normalized) {
+            $q->where('nama_bayi', 'like', "%{$term}%")
+                ->orWhere('nama_ibu', 'like', "%{$term}%")
+                ->orWhere('nama_ayah', 'like', "%{$term}%");
+
+            if ($normalized !== '') {
+                if (strlen($normalized) === 16) {
+                    $q->orWhere('nik_hash', self::makeNikHash($normalized));
+                } elseif (strlen($normalized) === 4) {
+                    $q->orWhere('nik_last4', $normalized);
+                }
+            }
+        });
     }
 
     /**
@@ -97,5 +116,68 @@ class Baby extends Model
     public function isEligibleForImmunization()
     {
         return $this->usia_tahun < 5;
+    }
+
+    public function setNikAttribute($value): void
+    {
+        $normalized = self::normalizeNik($value);
+
+        if ($normalized !== '') {
+            $this->attributes['nik'] = encrypt($normalized);
+            $this->attributes['nik_hash'] = self::makeNikHash($normalized);
+            $this->attributes['nik_last4'] = strlen($normalized) >= 4
+                ? substr($normalized, -4)
+                : null;
+        } else {
+            $this->attributes['nik'] = null;
+            $this->attributes['nik_hash'] = null;
+            $this->attributes['nik_last4'] = null;
+        }
+    }
+
+    public function getNikMaskedAttribute(): string
+    {
+        $nik = $this->nik;
+
+        if (!empty($nik) && strlen($nik) >= 6) {
+            return substr($nik, 0, 3) . str_repeat('*', strlen($nik) - 6) . substr($nik, -3);
+        }
+
+        return '****';
+    }
+
+    public function canAccessFullNik(): bool
+    {
+        $user = auth()->user();
+
+        if (!$user) {
+            return false;
+        }
+
+        return isset($user->role) && $user->role === 'petugas';
+    }
+
+    public function getNikSecureAttribute(): string
+    {
+        return $this->canAccessFullNik() ? (string) $this->nik : $this->nik_masked;
+    }
+
+    public static function normalizeNik($value): string
+    {
+        $value = is_string($value) ? $value : (string) $value;
+        $digits = preg_replace('/\D+/', '', $value);
+
+        return $digits ?? '';
+    }
+
+    public static function makeNikHash($value): ?string
+    {
+        $normalized = self::normalizeNik($value);
+
+        if ($normalized === '') {
+            return null;
+        }
+
+        return hash_hmac('sha256', $normalized, config('app.key'));
     }
 }

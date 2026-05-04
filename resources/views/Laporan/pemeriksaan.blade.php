@@ -103,7 +103,7 @@
                             <td><strong>{{ $item->id_pemeriksaan }}</strong></td>
                             <td>{{ \Carbon\Carbon::parse($item->tanggal_periksa)->format('d/m/Y') }}</td>
                             <td><strong>{{ $item->visit->patient->nama }}</strong></td>
-                            <td><small>{{ $item->visit->patient->nik }}</small></td>
+                            <td><small>{{ $item->visit->patient->nik_secure ?? '-' }}</small></td>
                             <td>{{ $item->visit->patient->nama_kk }}</td>
                             <td>{{ $item->visit->patient->alamat }}</td>
                             <td>{{ $item->visit->patient->dukuh ?? '-' }}</td>

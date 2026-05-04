@@ -91,7 +91,7 @@
                                 @endif
                             </td>
                             <td><strong>{{ $item->nama }}</strong></td>
-                            <td><small>{{ $item->nik }}</small></td>
+                            <td><small>{{ $item->nik_secure ?? '-' }}</small></td>
                             <td>{{ $item->nama_kk }}</td>
                             <td>{{ $item->no_telp ?? '-' }}</td>
                             <td class="text-center">
@@ -154,7 +154,7 @@
                         <tr>
                             <td>{{ $index + 1 }}</td>
                             <td><strong>{{ $item->nama }}</strong></td>
-                            <td><small>{{ $item->nik }}</small></td>
+                            <td><small>{{ $item->nik_secure ?? '-' }}</small></td>
                             <td>{{ $item->nama_kk }}</td>
                             <td>
                                 @if($item->no_telp)

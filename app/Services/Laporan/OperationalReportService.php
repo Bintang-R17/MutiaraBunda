@@ -113,11 +113,17 @@ class OperationalReportService
         $bulan = $request->input('bulan') ?? Carbon::now()->format('m');
         $tahun = $request->input('tahun') ?? Carbon::now()->format('Y');
 
-        $pasienAktif = Visit::join('pasien', 'visits.patient_id', '=', 'pasien.id')
-            ->selectRaw('pasien.id, pasien.nama, pasien.nama_kk, pasien.nik, pasien.no_telp, COUNT(visits.id) as jumlah_kunjungan')
-            ->whereYear('visits.waktu_datang', $tahun)
-            ->whereMonth('visits.waktu_datang', $bulan)
-            ->groupBy('pasien.id', 'pasien.nama', 'pasien.nama_kk', 'pasien.nik', 'pasien.no_telp')
+        $pasienAktif = Pasien::select('pasien.id', 'pasien.nama', 'pasien.nama_kk', 'pasien.no_telp')
+            ->whereHas('visits', function ($query) use ($tahun, $bulan) {
+                $query->whereYear('waktu_datang', $tahun)
+                    ->whereMonth('waktu_datang', $bulan);
+            })
+            ->withCount([
+                'visits as jumlah_kunjungan' => function ($query) use ($tahun, $bulan) {
+                    $query->whereYear('waktu_datang', $tahun)
+                        ->whereMonth('waktu_datang', $bulan);
+                }
+            ])
             ->orderBy('jumlah_kunjungan', 'desc')
             ->limit(20)
             ->get();

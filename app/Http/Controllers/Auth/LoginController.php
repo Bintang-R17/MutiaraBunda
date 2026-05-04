@@ -66,6 +66,7 @@ class LoginController extends Controller
 
         return match($role) {
             'admin' => route('management.dashboard'),
+            'petugas' => route('administrasi.index'),
             'receptionist', 'staff' => route('administrasi.index'),
             default => route('administrasi.index'),
         };

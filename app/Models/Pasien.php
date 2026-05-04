@@ -41,6 +41,8 @@ class Pasien extends Model
      */
     protected $hidden = [
         'nik', // NIK tidak akan muncul di JSON response secara default
+        'nik_hash',
+        'nik_last4',
     ];
 
     /**
@@ -66,13 +68,21 @@ class Pasien extends Model
      */
     public function setNikAttribute($value)
     {
-        if (!empty($value)) {
-            $this->attributes['nik'] = encrypt($value);
+        $normalized = self::normalizeNik($value);
+
+        if ($normalized !== '') {
+            $this->attributes['nik'] = encrypt($normalized);
+            $this->attributes['nik_hash'] = self::makeNikHash($normalized);
+            $this->attributes['nik_last4'] = strlen($normalized) >= 4
+                ? substr($normalized, -4)
+                : null;
             
             // Log akses untuk audit trail
             $this->logNikAccess('CREATE/UPDATE', 'NIK dienkripsi dan disimpan');
         } else {
             $this->attributes['nik'] = null;
+            $this->attributes['nik_hash'] = null;
+            $this->attributes['nik_last4'] = null;
         }
     }
 
@@ -129,7 +139,7 @@ class Pasien extends Model
                 'ip_address' => request()->ip() ?? 'CLI',
                 'user_agent' => request()->userAgent() ?? 'N/A',
                 'description' => $description,
-                'request_url' => request()->fullUrl(),
+                'request_url' => request()->url(),
                 'timestamp' => now()->toDateTimeString(),
             ]);
         } catch (\Exception $e) {
@@ -149,7 +159,7 @@ class Pasien extends Model
         }
 
         // Role yang boleh akses NIK penuh
-        $allowedRoles = ['admin', 'doctor', 'nurse', 'staff'];
+        $allowedRoles = ['petugas'];
         
         // Jika menggunakan role field di tabel users
         if (isset($user->role) && in_array($user->role, $allowedRoles)) {
@@ -197,5 +207,24 @@ class Pasien extends Model
             $totalBulan = $tanggalLahir->diffInMonths($now);
             return $totalBulan . ' Bulan';
         }
+    }
+
+    public static function normalizeNik($value): string
+    {
+        $value = is_string($value) ? $value : (string) $value;
+        $digits = preg_replace('/\D+/', '', $value);
+
+        return $digits ?? '';
+    }
+
+    public static function makeNikHash($value): ?string
+    {
+        $normalized = self::normalizeNik($value);
+
+        if ($normalized === '') {
+            return null;
+        }
+
+        return hash_hmac('sha256', $normalized, config('app.key'));
     }
 }

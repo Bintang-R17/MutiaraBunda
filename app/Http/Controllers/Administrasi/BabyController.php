@@ -46,6 +46,7 @@ class BabyController extends Controller
             'nama_ibu' => 'required|string|max:255',
             'nama_ayah' => 'nullable|string|max:255',
             'alamat' => 'required|string',
+            'nik' => 'nullable|digits:16',
             'dukuh' => 'nullable|string|max:25',
             'rt' => 'nullable|string|max:3',
             'rw' => 'nullable|string|max:3',
@@ -63,6 +64,19 @@ class BabyController extends Controller
             'alamat.required' => 'Alamat harus diisi',
             'no_telp.required' => 'Nomor telepon harus diisi',
         ]);
+
+        $normalizedNik = Baby::normalizeNik($validated['nik'] ?? '');
+        if ($normalizedNik !== '') {
+            $nikHash = Baby::makeNikHash($normalizedNik);
+            $duplicate = Baby::where('nik_hash', $nikHash)->exists();
+            if ($duplicate) {
+                return back()
+                    ->withInput()
+                    ->with('error', 'NIK bayi sudah terdaftar.');
+            }
+
+            $validated['nik'] = $normalizedNik;
+        }
 
         try {
             Baby::create($validated);
@@ -112,6 +126,7 @@ class BabyController extends Controller
             'nama_ibu' => 'required|string|max:255',
             'nama_ayah' => 'nullable|string|max:255',
             'alamat' => 'required|string',
+            'nik' => 'nullable|digits:16',
             'no_telp' => 'required|string|max:20',
             'berat_lahir' => 'nullable|numeric|min:0|max:10',
             'tinggi_lahir' => 'nullable|numeric|min:0|max:100',
@@ -126,6 +141,21 @@ class BabyController extends Controller
             'alamat.required' => 'Alamat harus diisi',
             'no_telp.required' => 'Nomor telepon harus diisi',
         ]);
+
+        $normalizedNik = Baby::normalizeNik($validated['nik'] ?? '');
+        if ($normalizedNik !== '') {
+            $nikHash = Baby::makeNikHash($normalizedNik);
+            $duplicate = Baby::where('nik_hash', $nikHash)
+                ->where('id', '!=', $baby->id)
+                ->exists();
+            if ($duplicate) {
+                return back()
+                    ->withInput()
+                    ->with('error', 'NIK bayi sudah terdaftar.');
+            }
+
+            $validated['nik'] = $normalizedNik;
+        }
 
         try {
             $baby->update($validated);
