@@ -16,8 +16,8 @@
         </div>
     </div>
 
-    <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-outline-secondary btn-sm mt-2 mt-md-0">
-        <x-heroicon name="arrow-left" class="w-4 h-4 inline-block" /> Kembali
+    <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-sm border-0 btn-tonal-neutral">
+        <i class="fas fa-arrow-left"></i> Kembali
     </a>
 </div>
 
@@ -69,7 +69,7 @@
         <div class="card border-0 shadow-sm mb-4">
             <div class="card-header bg-white border-bottom">
                 <h3 class="card-title font-weight-semibold mb-0">
-                    <x-heroicon name="user" class="w-5 h-5 inline-block text-gray-400" /> Ringkasan Pasien
+                    <x-heroicon type="bold" name="user" class="w-5 h-5 inline-block text-gray-400" /> Ringkasan Pasien
                 </h3>
             </div>
 
@@ -117,7 +117,7 @@
         <div class="card border-0 shadow-sm">
             <div class="card-header bg-white border-bottom">
                 <h3 class="card-title font-weight-semibold mb-0">
-                    <x-heroicon name="currency-dollar" class="w-5 h-5 inline-block text-gray-400" /> Total Biaya
+                    <x-heroicon type="bold" name="currency-dollar" class="w-5 h-5 inline-block text-gray-400" /> Total Biaya
                 </h3>
             </div>
             <div class="card-body">
@@ -148,7 +148,7 @@
         <div class="card border-0 shadow-sm mb-4">
             <div class="card-header bg-white border-bottom">
                 <h3 class="card-title font-weight-semibold mb-0">
-                    <x-heroicon name="clipboard-document-check" class="w-5 h-5 inline-block text-gray-400" /> Hasil Pemeriksaan Medis
+                    <x-heroicon type="bold" name="clipboard-document-check" class="w-5 h-5 inline-block text-gray-400" /> Hasil Pemeriksaan Medis
                 </h3>
             </div>
 
@@ -177,7 +177,7 @@
         <div class="card border-0 shadow-sm mb-4">
             <div class="card-header bg-white border-bottom">
                 <h3 class="card-title font-weight-semibold mb-0">
-                    <x-heroicon name="beaker" class="w-5 h-5 inline-block text-gray-400" /> Resep Obat
+                    <x-heroicon type="bold" name="beaker" class="w-5 h-5 inline-block text-gray-400" /> Resep Obat
                 </h3>
             </div>
 
@@ -206,9 +206,9 @@
                                         value="{{ $obat['jumlah'] ?? 1 }}">
                                 </div>
 
-                                <div class="col-md-2">
-                                    <button type="button" class="btn btn-outline-danger btn-block remove-obat">
-                                        <x-heroicon name="trash" class="w-4 h-4 inline-block" />
+                                <div class="col-md-2 d-flex align-items-center justify-content-center">
+                                    <button type="button" class="btn btn-sm border-0 btn-tonal-danger remove-obat" title="Hapus obat">
+                                        <i class="fas fa-trash"></i>
                                     </button>
                                 </div>
                             </div>
@@ -216,8 +216,8 @@
                     @endforeach
                 </div>
 
-                <button type="button" id="add-obat" class="btn btn-outline-secondary btn-sm mt-2">
-                    <x-heroicon name="plus" class="w-4 h-4 inline-block" /> Tambah Obat
+                <button type="button" id="add-obat" class="btn btn-sm border-0 btn-tonal-neutral mt-2">
+                    <i class="fas fa-plus"></i> Tambah Obat
                 </button>
             </div>
         </div>
@@ -226,11 +226,11 @@
 
 <div class="sticky-action-bar">
     <div class="d-flex justify-content-end gap-2 flex-wrap">
-        <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-outline-secondary">
-            <x-heroicon name="x-mark" class="w-4 h-4 inline-block" /> Batal
+        <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn border-0 btn-tonal-neutral">
+            <i class="fas fa-times"></i> Batal
         </a>
-        <button type="submit" class="btn btn-theme-primary" id="submit-btn">
-            <x-heroicon name="check" class="w-4 h-4 inline-block" /> Simpan Perubahan
+        <button type="submit" class="btn border-0 btn-tonal-primary" id="submit-btn">
+            <i class="fas fa-check"></i> Simpan Pemeriksaan
         </button>
     </div>
 </div>
@@ -252,6 +252,79 @@
     .card.border-0 { border: none !important; }
     .card.shadow-sm { box-shadow: 0 1px 3px rgba(0, 0, 0, .08), 0 1px 2px rgba(0, 0, 0, .04) !important; }
     .card-header.border-bottom { border-bottom: 1px solid var(--mb-gray-200, #e5e7eb) !important; }
+
+    /* Tonal action buttons aligned with action buttons in pemeriksaan table */
+    .btn-tonal-neutral,
+    .btn-tonal-primary,
+    .btn-tonal-danger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .35rem;
+        border: 0 !important;
+        transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .08s ease;
+    }
+
+    .btn-tonal-neutral {
+        background-color: rgba(107, 114, 128, 0.12);
+        color: #4b5563;
+    }
+
+    .btn-tonal-neutral:hover,
+    .btn-tonal-neutral:focus {
+        background-color: rgba(107, 114, 128, 0.18);
+        color: #374151;
+    }
+
+    .btn-tonal-neutral:active {
+        background-color: rgba(107, 114, 128, 0.24) !important;
+        color: #1f2937 !important;
+    }
+
+    .btn-tonal-primary {
+        background-color: rgba(20, 125, 115, 0.12);
+        color: #147d73;
+    }
+
+    .btn-tonal-primary:hover,
+    .btn-tonal-primary:focus {
+        background-color: rgba(20, 125, 115, 0.18);
+        color: #0f665e;
+    }
+
+    .btn-tonal-primary:active {
+        background-color: rgba(20, 125, 115, 0.24) !important;
+        color: #0b4f49 !important;
+    }
+
+    .btn-tonal-danger {
+        background-color: rgba(239, 68, 68, 0.12);
+        color: #dc2626;
+    }
+
+    .btn-tonal-danger:hover,
+    .btn-tonal-danger:focus {
+        background-color: rgba(239, 68, 68, 0.18);
+        color: #b91c1c;
+    }
+
+    .btn-tonal-danger:active {
+        background-color: rgba(239, 68, 68, 0.24) !important;
+        color: #991b1b !important;
+    }
+
+    .remove-obat {
+        width: 36px;
+        height: 32px;
+        padding: 0;
+        border-radius: .35rem;
+    }
+
+    .btn-tonal-neutral:active,
+    .btn-tonal-primary:active,
+    .btn-tonal-danger:active {
+        transform: translateY(1px);
+    }
 
     .font-weight-semibold { font-weight: 600; }
 
@@ -414,9 +487,9 @@ $(function () {
                     <div class="col-md-2 mb-2 mb-md-0">
                         <input type="number" name="obat[${index}][jumlah]" class="form-control" value="1" min="1">
                     </div>
-                    <div class="col-md-2">
-                        <button type="button" class="btn btn-outline-danger btn-block remove-obat">
-                            <x-heroicon name="trash" class="w-4 h-4 inline-block" />
+                    <div class="col-md-2 d-flex align-items-center justify-content-center">
+                        <button type="button" class="btn btn-sm border-0 btn-tonal-danger remove-obat" title="Hapus obat">
+                            <i class="fas fa-trash"></i>
                         </button>
                     </div>
                 </div>

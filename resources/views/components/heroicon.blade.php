@@ -82,6 +82,7 @@ $icons = [
 $path = $icons[$name] ?? '';
 $strokeWidth = match($type) {
     'solid' => '0',
+    'bold' => '2.75',
     default => '1.5',
 };
 $fill = $type === 'solid' ? 'currentColor' : 'none';

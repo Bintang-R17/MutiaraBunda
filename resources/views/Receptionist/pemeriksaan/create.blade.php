@@ -8,8 +8,8 @@
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Registrasi Pemeriksaan</h1>
         <p class="text-muted mb-0 small">Input data umum pasien sebelum dilengkapi pada tahap medis</p>
     </div>
-    <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-outline-secondary btn-sm">
-        <x-heroicon name="arrow-left" class="w-4 h-4 inline-block" /> Kembali
+    <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-sm border-0 btn-tonal-neutral">
+        <i class="fas fa-arrow-left"></i> Kembali
     </a>
 </div>
 @stop
@@ -54,11 +54,11 @@
 <div class="card border-0 shadow-sm">
     <div class="card-header bg-white border-bottom">
         <h3 class="card-title font-weight-semibold mb-0">
-            <x-heroicon name="clipboard-document-list" class="w-5 h-5 inline-block text-gray-400" /> Form Pemeriksaan Pasien
+            <x-heroicon type="bold" name="clipboard-document-list" class="w-5 h-5 inline-block text-gray-400" /> Form Pemeriksaan Pasien
         </h3>
     </div>
 
-    <fzorm action="{{ route('administrasi.pemeriksaan.store') }}" method="POST">
+    <form action="{{ route('administrasi.pemeriksaan.store') }}" method="POST">
         @csrf
 
         <div class="card-body">
@@ -172,7 +172,7 @@
             <div id="section-hamil" class="dynamic-section" style="display: none;">
                 <hr class="my-4">
                 <h5 class="mb-3" style="color: var(--mb-primary);">
-                    <x-heroicon name="heart" class="w-5 h-5 inline-block" /> Skrining Awal Kehamilan (ANC)
+                    <x-heroicon type="bold" name="heart" class="w-5 h-5 inline-block" /> Skrining Awal Kehamilan (ANC)
                 </h5>
                 
                 <div class="row">
@@ -244,7 +244,7 @@
             <div id="section-kb" class="dynamic-section" style="display: none;">
                 <hr class="my-4">
                 <h5 class="mb-3 text-warning">
-                    <x-heroicon name="beaker" class="w-5 h-5 inline-block" /> Data Keluarga Berencana (KB)
+                    <x-heroicon type="bold" name="beaker" class="w-5 h-5 inline-block" /> Data Keluarga Berencana (KB)
                 </h5>
 
                 <div class="row">
@@ -298,8 +298,8 @@
 
         <div class="card-footer" style="background-color: var(--mb-gray-50, #f9fafb);">
             <div class="d-flex justify-content-end">
-                <button type="submit" class="btn btn-theme-primary">
-                    <x-heroicon name="check" class="w-4 h-4 inline-block" /> Simpan Registrasi
+                <button type="submit" class="btn border-0 btn-tonal-primary">
+                    <i class="fas fa-check"></i> Simpan Registrasi
                 </button>
             </div>
         </div>
@@ -326,6 +326,43 @@
     .card.border-0 { border: none !important; }
     .card.shadow-sm { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important; }
     .card-header.border-bottom { border-bottom: 1px solid var(--mb-gray-200, #e5e7eb) !important; }
+
+    .btn-tonal-neutral,
+    .btn-tonal-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .35rem;
+        border: 0 !important;
+        transition: background-color .15s ease, color .15s ease, transform .08s ease;
+    }
+
+    .btn-tonal-neutral {
+        background-color: rgba(107, 114, 128, 0.12);
+        color: #4b5563;
+    }
+
+    .btn-tonal-neutral:hover,
+    .btn-tonal-neutral:focus {
+        background-color: rgba(107, 114, 128, 0.18);
+        color: #374151;
+    }
+
+    .btn-tonal-primary {
+        background-color: rgba(20, 125, 115, 0.12);
+        color: #147d73;
+    }
+
+    .btn-tonal-primary:hover,
+    .btn-tonal-primary:focus {
+        background-color: rgba(20, 125, 115, 0.18);
+        color: #0f665e;
+    }
+
+    .btn-tonal-neutral:active,
+    .btn-tonal-primary:active {
+        transform: translateY(1px);
+    }
     
     /* Typography */
     .font-weight-semibold { font-weight: 600; }
@@ -429,7 +466,7 @@ $(document).ready(function() {
                     results: $.map(data, function (item) {
                         return {
                             id: item.id,
-                            text: item.nama + ' — ' + item.alamat,
+                            text: item.nama + ' - ' + item.alamat,
                             tanggal_lahir: item.tanggal_lahir // Tambahkan tanggal lahir
                         }
                     })
@@ -479,3 +516,4 @@ $(document).ready(function() {
 });
 </script>
 @endpush
+

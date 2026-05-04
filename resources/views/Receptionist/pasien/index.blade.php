@@ -224,13 +224,13 @@
 
                     <td class="text-center">
                         <div class="d-flex justify-content-center align-items-center" style="gap: 0.35rem;">
-                            <!-- Detail: Mutiara Bunda Teal Tonal Button -->
+                            <!-- Detail: Teal Tonal Button -->
                             <a href="{{ route('administrasi.pasien.show', $p->id) }}"
                                class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
                                style="background-color: rgba(20, 125, 115, 0.12); color: #147d73; width: 32px; height: 32px; padding: 0;"
                                data-toggle="tooltip"
                                title="Detail">
-                                <x-heroicon name="eye" class="w-4 h-4" />
+                                <i class="fas fa-eye"></i>
                             </a>
                             
                             <!-- Edit: Amber Tonal Button -->
@@ -239,10 +239,10 @@
                                style="background-color: rgba(245, 158, 11, 0.12); color: #d97706; width: 32px; height: 32px; padding: 0;"
                                data-toggle="tooltip"
                                title="Edit">
-                                <x-heroicon name="pencil" class="w-4 h-4" />
+                                <i class="fas fa-edit"></i>
                             </a>
                             
-                            <!-- Delete: Red Danger Tonal Button -->
+                            <!-- Delete: Red Tonal Button -->
                             <form action="{{ route('administrasi.pasien.destroy', $p->id) }}"
                                   method="POST"
                                   class="m-0 p-0"
@@ -254,7 +254,7 @@
                                         style="background-color: rgba(239, 68, 68, 0.12); color: #ef4444; width: 32px; height: 32px; padding: 0;"
                                         data-toggle="tooltip"
                                         title="Hapus">
-                                    <x-heroicon name="trash" class="w-4 h-4" />
+                                    <i class="fas fa-trash"></i>
                                 </button>
                             </form>
                         </div>
@@ -373,8 +373,6 @@
     /* Table */
     .table-hover tbody tr:hover { background-color: var(--mb-gray-50, #f9fafb); }
     
-    .btn-outline-danger { color: var(--mb-danger, #ef4444); border-color: var(--mb-danger, #ef4444); }
-    .btn-outline-danger:hover { background-color: var(--mb-danger, #ef4444); color: white; }
 </style>
 @endpush
 

@@ -9,12 +9,12 @@
         <p class="text-muted mb-0 small">Informasi lengkap hasil pemeriksaan pasien</p>
     </div>
     <div class="btn-group">
-        <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-outline-secondary btn-sm">
-            <x-heroicon name="arrow-left" class="w-4 h-4 inline-block" /> Kembali
+        <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-sm border-0 btn-tonal-neutral">
+            <i class="fas fa-arrow-left"></i> Kembali
         </a>
         @if($pemeriksaan->status === 'pending')
-        <a href="{{ route('administrasi.pemeriksaan.edit', $pemeriksaan->id_pemeriksaan) }}" class="btn btn-theme-primary btn-sm">
-            <x-heroicon name="pencil" class="w-4 h-4 inline-block" /> Lengkapi Data
+        <a href="{{ route('administrasi.pemeriksaan.edit', $pemeriksaan->id_pemeriksaan) }}" class="btn btn-sm border-0 btn-tonal-primary">
+            <i class="fas fa-edit"></i> Lengkapi Data
         </a>
         @endif
     </div>
@@ -27,7 +27,7 @@
 <div class="card border-0 shadow-sm mb-4">
     <div class="card-header bg-white border-bottom">
         <h3 class="card-title font-weight-semibold mb-0">
-            <x-heroicon name="user" class="w-5 h-5 inline-block text-gray-400" /> Informasi Pasien
+            <x-heroicon type="bold" name="user" class="w-5 h-5 inline-block text-gray-400" /> Informasi Pasien
         </h3>
     </div>
     <div class="card-body">
@@ -61,7 +61,7 @@
             <div class="col-md-6 mb-3">
                 <label class="text-muted small mb-1">No. Telepon</label>
                 <p class="mb-0 font-weight-semibold text-gray-900">
-                    <x-heroicon name="phone" class="w-4 h-4 inline-block text-gray-400" /> {{ $pemeriksaan->pasien->no_telp ?? '-' }}
+                    <x-heroicon type="bold" name="phone" class="w-4 h-4 inline-block text-gray-400" /> {{ $pemeriksaan->pasien->no_telp ?? '-' }}
                 </p>
             </div>
             <div class="col-md-6 mb-3">
@@ -79,7 +79,7 @@
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-start mb-2">
                     <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Tensi</span>
-                    <x-heroicon name="heart" class="w-5 h-5 text-gray-400" />
+                    <x-heroicon type="bold" name="heart" class="w-5 h-5 text-gray-400" />
                 </div>
                 <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ !empty($pemeriksaan->tensi) ? 'var(--mb-gray-900, #111827)' : 'var(--mb-gray-400, #9ca3af)' }};">
                     {{ $pemeriksaan->tensi ?? 'N/A' }}
@@ -93,7 +93,7 @@
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-start mb-2">
                     <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Suhu</span>
-                    <x-heroicon name="fire" class="w-5 h-5 text-gray-400" />
+                    <x-heroicon type="bold" name="fire" class="w-5 h-5 text-gray-400" />
                 </div>
                 <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ $pemeriksaan->suhu >= 38 ? 'var(--mb-danger, #ef4444)' : 'var(--mb-gray-900, #111827)' }};">
                     {{ $pemeriksaan->suhu ?? 'N/A' }}
@@ -107,7 +107,7 @@
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-start mb-2">
                     <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Tinggi</span>
-                    <x-heroicon name="arrow-trending-up" class="w-5 h-5 text-gray-400" />
+                    <x-heroicon type="bold" name="arrow-trending-up" class="w-5 h-5 text-gray-400" />
                 </div>
                 <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ !empty($pemeriksaan->tinggi_badan) ? 'var(--mb-gray-900, #111827)' : 'var(--mb-gray-400, #9ca3af)' }};">
                     {{ $pemeriksaan->tinggi_badan ?? 'N/A' }}
@@ -121,7 +121,7 @@
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-start mb-2">
                     <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Berat</span>
-                    <x-heroicon name="scale" class="w-5 h-5 text-gray-400" />
+                    <x-heroicon type="bold" name="scale" class="w-5 h-5 text-gray-400" />
                 </div>
                 <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ !empty($pemeriksaan->berat_badan) ? 'var(--mb-gray-900, #111827)' : 'var(--mb-gray-400, #9ca3af)' }};">
                     {{ $pemeriksaan->berat_badan ?? 'N/A' }}
@@ -136,7 +136,7 @@
 <div class="card border-0 shadow-sm mb-4">
     <div class="card-header bg-white border-bottom">
         <h3 class="card-title font-weight-semibold mb-0">
-            <x-heroicon name="clipboard-document-list" class="w-5 h-5 inline-block text-gray-400" /> Data Pemeriksaan
+            <x-heroicon type="bold" name="clipboard-document-list" class="w-5 h-5 inline-block text-gray-400" /> Data Pemeriksaan
         </h3>
     </div>
     <div class="card-body">
@@ -144,7 +144,7 @@
             <div class="col-md-6 mb-3">
                 <label class="text-muted small mb-1">Tanggal Pemeriksaan</label>
                 <p class="mb-0 font-weight-semibold text-gray-900">
-                    <x-heroicon name="calendar" class="w-4 h-4 inline-block text-gray-400" />
+                    <x-heroicon type="bold" name="calendar" class="w-4 h-4 inline-block text-gray-400" />
                     {{ \Carbon\Carbon::parse($pemeriksaan->tanggal_periksa)->format('d F Y, H:i') }} WIB
                 </p>
             </div>
@@ -157,11 +157,11 @@
                 <p class="mb-0">
                     @if($pemeriksaan->status === 'completed')
                         <span class="badge" style="background-color: #d1fae5; color: #065f46; font-weight: 500; padding: 0.5rem 1rem;">
-                            <x-heroicon name="check-circle" class="w-4 h-4 inline-block" /> Completed
+                            <i class="fas fa-check-circle"></i> Completed
                         </span>
                     @else
                         <span class="badge" style="background-color: var(--mb-gray-100, #f3f4f6); color: var(--mb-gray-700, #374151); font-weight: 500; padding: 0.5rem 1rem;">
-                            <x-heroicon name="clock" class="w-4 h-4 inline-block" /> Pending
+                            <i class="fas fa-clock"></i> Pending
                         </span>
                     @endif
                 </p>
@@ -191,7 +191,7 @@
         <div class="card border-0 shadow-sm mb-4">
             <div class="card-header bg-danger text-white">
                 <h3 class="card-title font-weight-semibold mb-0">
-                    <x-heroicon name="heart" class="w-5 h-5 inline-block" /> Data Pemeriksaan Kehamilan (ANC)
+                    <x-heroicon type="bold" name="heart" class="w-5 h-5 inline-block" /> Data Pemeriksaan Kehamilan (ANC)
                 </h3>
             </div>
             <div class="card-body">
@@ -245,7 +245,7 @@
         <div class="card border-0 shadow-sm mb-4">
             <div class="card-header bg-theme-primary text-white">
                 <h3 class="card-title font-weight-semibold mb-0">
-                    <x-heroicon name="user" class="w-5 h-5 inline-block" /> Data Pemeriksaan Anak
+                    <x-heroicon type="bold" name="user" class="w-5 h-5 inline-block" /> Data Pemeriksaan Anak
                 </h3>
             </div>
             <div class="card-body">
@@ -299,7 +299,7 @@
         <div class="card border-0 shadow-sm mb-4">
             <div class="card-header bg-success text-white">
                 <h3 class="card-title font-weight-semibold mb-0">
-                    <x-heroicon name="shield-check" class="w-5 h-5 inline-block" /> Data Imunisasi
+                    <x-heroicon type="bold" name="shield-check" class="w-5 h-5 inline-block" /> Data Imunisasi
                 </h3>
             </div>
             <div class="card-body">
@@ -340,7 +340,7 @@
 <div class="card border-0 shadow-sm">
     <div class="card-header bg-white border-bottom">
         <h3 class="card-title font-weight-semibold mb-0">
-            <x-heroicon name="beaker" class="w-5 h-5 inline-block text-gray-400" /> Obat yang Diberikan
+            <x-heroicon type="bold" name="beaker" class="w-5 h-5 inline-block text-gray-400" /> Obat yang Diberikan
         </h3>
     </div>
     <div class="card-body p-0">
@@ -374,7 +374,7 @@
             </div>
         @else
             <div class="text-center text-muted py-5">
-                <x-heroicon name="beaker" class="w-12 h-12 inline-block mb-2 text-gray-400" />
+                <x-heroicon type="bold" name="beaker" class="w-12 h-12 inline-block mb-2 text-gray-400" />
                 <p class="mb-0">Tidak ada obat yang diberikan</p>
             </div>
         @endif
@@ -398,5 +398,42 @@
     /* Color System */
     .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
     .text-gray-400 { color: var(--mb-gray-400, #9ca3af) !important; }
+
+    .btn-tonal-neutral,
+    .btn-tonal-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .35rem;
+        border: 0 !important;
+        transition: background-color .15s ease, color .15s ease, transform .08s ease;
+    }
+
+    .btn-tonal-neutral {
+        background-color: rgba(107, 114, 128, 0.12);
+        color: #4b5563;
+    }
+
+    .btn-tonal-neutral:hover,
+    .btn-tonal-neutral:focus {
+        background-color: rgba(107, 114, 128, 0.18);
+        color: #374151;
+    }
+
+    .btn-tonal-primary {
+        background-color: rgba(20, 125, 115, 0.12);
+        color: #147d73;
+    }
+
+    .btn-tonal-primary:hover,
+    .btn-tonal-primary:focus {
+        background-color: rgba(20, 125, 115, 0.18);
+        color: #0f665e;
+    }
+
+    .btn-tonal-neutral:active,
+    .btn-tonal-primary:active {
+        transform: translateY(1px);
+    }
 </style>
 @endpush

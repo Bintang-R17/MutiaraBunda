@@ -14,15 +14,23 @@
 
             @php
                 $lastPage = $paginator->lastPage();
-                $pages = collect([1, 2, $lastPage - 1, $lastPage])
+                $current = $paginator->currentPage();
+                $window = 2;
+                $start = max(1, $current - $window);
+                $end = min($lastPage, $current + $window);
+
+                $pages = collect([1])
+                    ->merge(range($start, $end))
+                    ->merge([$lastPage])
                     ->filter(fn ($page) => $page >= 1 && $page <= $lastPage)
                     ->unique()
+                    ->sort()
                     ->values();
 
                 $previousPage = null;
             @endphp
 
-            {{-- Fixed compact page numbers: 1, 2, ..., n-1, n --}}
+            {{-- Dynamic compact page numbers: 1 ... current-2..current+2 ... n --}}
             @foreach ($pages as $page)
                 @if (!is_null($previousPage) && $page - $previousPage > 1)
                     <li class="page-item disabled" aria-disabled="true">

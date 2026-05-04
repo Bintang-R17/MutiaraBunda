@@ -158,10 +158,10 @@
                                         </div>
                                     </div>
                                     <div class="btn-group shadow-sm">
-                                        <a href="{{ route('administrasi.laporan.comprehensive') }}" class="btn btn-primary btn-sm px-3">
+                                        <a href="{{ route('administrasi.laporan.comprehensive') }}" class="btn btn-theme-primary btn-sm px-3">
                                             <i class="fas fa-layer-group mr-1"></i> Laporan Terintegrasi
                                         </a>
-                                        <a href="{{ route('administrasi.laporan.keuangan') }}" class="btn btn-outline-primary btn-sm px-3 ml-2">
+                                        <a href="{{ route('administrasi.laporan.keuangan') }}" class="btn btn-theme-outline btn-sm px-3 ml-2">
                                             <i class="fas fa-wallet mr-1"></i> Keuangan
                                         </a>
                                     </div>

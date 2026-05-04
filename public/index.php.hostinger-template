@@ -1,0 +1,43 @@
+<?php
+
+use Illuminate\Contracts\Http\Kernel;
+use Illuminate\Http\Request;
+
+define('LARAVEL_START', microtime(true));
+
+/*
+|--------------------------------------------------------------------------
+| HOSTINGER DEPLOYMENT - index.php yang sudah diedit
+|--------------------------------------------------------------------------
+| Ganti path di bawah sesuai username Hostinger kamu.
+| Cek username di File Manager Hostinger, biasanya ada di:
+|   /home/u123456789/
+|
+| SEBELUM (default Laravel - untuk lokal):
+|   __DIR__.'/../storage/...'
+|   __DIR__.'/../vendor/autoload.php'
+|   __DIR__.'/../bootstrap/app.php'
+|
+| SESUDAH (untuk Hostinger - path absolut):
+|   /home/u123456789/laravel/storage/...
+|   /home/u123456789/laravel/vendor/autoload.php
+|   /home/u123456789/laravel/bootstrap/app.php
+|
+| File ini ditaruh di: public_html/index.php
+*/
+
+if (file_exists($maintenance = '/home/u123456789/laravel/storage/framework/maintenance.php')) {
+    require $maintenance;
+}
+
+require '/home/u123456789/laravel/vendor/autoload.php';
+
+$app = require_once '/home/u123456789/laravel/bootstrap/app.php';
+
+$kernel = $app->make(Kernel::class);
+
+$response = $kernel->handle(
+    $request = Request::capture()
+)->send();
+
+$kernel->terminate($request, $response);
