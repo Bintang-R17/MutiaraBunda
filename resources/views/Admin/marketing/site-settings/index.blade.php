@@ -110,7 +110,7 @@
         </div>
     </div>
     <div class="card-footer">
-        {{ $siteSettings->links() }}
+        {{ $siteSettings->links('vendor.pagination.compact-four') }}
     </div>
 </div>
 @stop

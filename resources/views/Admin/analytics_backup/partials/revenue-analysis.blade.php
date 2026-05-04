@@ -49,9 +49,9 @@
                 </h2>
                 <small class="text-muted">Based on 30-day average</small>
                 <hr class="my-3">
-                <div class="progress mb-2" style="height: 20px; background-color: #f3f4f6;">
+                <div class="progress mb-2" style="height: 20px; background-color: var(--mb-gray-100, #f3f4f6);">
                     <div class="progress-bar" role="progressbar" 
-                         style="width: {{ min(($avgDailyRevenue / 5000000) * 100, 100) }}%; background-color: #2563eb;">
+                         style="width: {{ min(($avgDailyRevenue / 5000000) * 100, 100) }}%; background-color: var(--mb-primary, #147d73);">
                         <small class="font-weight-medium">{{ number_format($avgDailyRevenue / 1000000, 1) }}M/day</small>
                     </div>
                 </div>

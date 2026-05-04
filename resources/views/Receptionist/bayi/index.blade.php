@@ -8,7 +8,7 @@
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Data Profil Bayi</h1>
         <p class="text-muted mb-0 small">Kelola data bayi untuk imunisasi</p>
     </div>
-    <a href="{{ route('administrasi.bayi.create') }}" class="btn btn-primary btn-sm">
+    <a href="{{ route('administrasi.bayi.create') }}" class="btn btn-theme-primary btn-sm">
         <i class="fas fa-plus"></i> Tambah Bayi
     </a>
 </div>
@@ -47,7 +47,7 @@
                        placeholder="Cari nama bayi atau nama ibu..." 
                        value="{{ request('search') }}">
                 <div class="input-group-append">
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-theme-primary">
                         <i class="fas fa-search"></i> Cari
                     </button>
                 </div>
@@ -138,7 +138,7 @@
     </div>
     @if($babies->hasPages())
     <div class="card-footer clearfix">
-        {{ $babies->links() }}
+        {{ $babies->links('vendor.pagination.compact-four') }}
     </div>
     @endif
 </div>
@@ -147,7 +147,7 @@
 
 @push('css')
 <style>
-    .text-gray-900 { color: #111827 !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
     .font-weight-bold { font-weight: 700; }
     .badge-pink { background-color: #ec4899; color: white; }
 </style>

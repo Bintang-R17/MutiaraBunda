@@ -22,13 +22,13 @@
                 @forelse($topDiagnoses as $index => $diag)
                 <tr>
                     <td>
-                        <span class="badge" style="background-color: {{ $index < 3 ? '#10b981' : '#6b7280' }}; color: white; font-size: 10px;">
+                        <span class="badge" style="background-color: {{ $index < 3 ? 'var(--mb-success, #10b981)' : 'var(--mb-gray-500, #6b7280)' }}; color: white; font-size: 10px;">
                             #{{ $index + 1 }}
                         </span>
                         {{ Str::limit($diag->diagnosa, 30) }}
                     </td>
                     <td class="text-center">
-                        <span class="badge" style="background-color: #eff6ff; color: #2563eb;">{{ $diag->total_cases }}</span>
+                        <span class="badge" style="background-color: var(--mb-primary-soft, #e6f4f2); color: var(--mb-primary, #147d73);">{{ $diag->total_cases }}</span>
                     </td>
                     <td class="text-right">
                         <strong>Rp {{ number_format($diag->total_revenue, 0, ',', '.') }}</strong>
@@ -45,7 +45,7 @@
             </tbody>
         </table>
     </div>
-    <div class="card-footer" style="background-color: #f9fafb;">
+    <div class="card-footer" style="background-color: var(--mb-gray-50, #f9fafb);">
         <small class="text-muted">
             <x-heroicon name="information-circle" class="w-4 h-4 inline-block text-gray-400" /> Focus marketing & inventory pada diagnosa top 3
         </small>

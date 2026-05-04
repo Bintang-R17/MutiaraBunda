@@ -1,6 +1,6 @@
 @if ($paginator->hasPages())
     <nav aria-label="Pagination Navigation">
-        <ul class="pagination mb-0">
+        <ul class="pagination mb-0 mb-pagination-theme">
             {{-- Previous Page Link --}}
             @if ($paginator->onFirstPage())
                 <li class="page-item disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
@@ -31,9 +31,9 @@
                 @endif
 
                 @if ($page == $paginator->currentPage())
-                    <li class="page-item active" aria-current="page"><span class="page-link">{{ $page }}</span></li>
+                    <li class="page-item active" aria-current="page"><span class="page-link bg-theme-primary border-theme-primary">{{ $page }}</span></li>
                 @else
-                    <li class="page-item"><a class="page-link" href="{{ $paginator->url($page) }}">{{ $page }}</a></li>
+                    <li class="page-item"><a class="page-link text-theme-primary" href="{{ $paginator->url($page) }}">{{ $page }}</a></li>
                 @endif
 
                 @php $previousPage = $page; @endphp

@@ -5,7 +5,7 @@
             <x-heroicon name="exclamation-triangle" class="w-5 h-5 inline-block text-gray-400" /> Churn Risk Patients
         </h3>
         <div class="card-tools">
-            <span class="badge" style="background-color: {{ $churnRiskCount > 0 ? '#ef4444' : '#10b981' }}; color: white;">{{ $churnRiskCount }} Patients</span>
+            <span class="badge" style="background-color: {{ $churnRiskCount > 0 ? 'var(--mb-danger, #ef4444)' : 'var(--mb-success, #10b981)' }}; color: white;">{{ $churnRiskCount }} Patients</span>
         </div>
     </div>
     <div class="card-body p-0" style="max-height: 400px; overflow-y: auto;">
@@ -26,7 +26,7 @@
                         <br><small class="text-muted">{{ $patient->no_telp }}</small>
                     </td>
                     <td class="text-center">
-                        <span class="badge" style="background-color: #fef2f2; color: #ef4444;">
+                        <span class="badge" style="background-color: var(--mb-danger-soft, #fef2f2); color: var(--mb-danger, #ef4444);">
                             {{ $patient->days_ago }} hari
                         </span>
                     </td>
@@ -38,7 +38,7 @@
                     </td>
                     <td class="text-center">
                         <button class="btn btn-sm" 
-                                style="background-color: #2563eb; color: white; border: none;"
+                                style="background-color: var(--mb-primary, #147d73); color: white; border: none;"
                                 onclick="alert('Follow up: {{ $patient->nama }}\nTelp: {{ $patient->no_telp }}')">
                             <x-heroicon name="phone" class="w-4 h-4 inline-block" /> Call
                         </button>
@@ -55,7 +55,7 @@
             </tbody>
         </table>
     </div>
-    <div class="card-footer" style="background-color: #f9fafb; border-top: 3px solid {{ $churnRiskCount > 0 ? '#ef4444' : '#10b981' }};">
+    <div class="card-footer" style="background-color: var(--mb-gray-50, #f9fafb); border-top: 3px solid {{ $churnRiskCount > 0 ? 'var(--mb-danger, #ef4444)' : 'var(--mb-success, #10b981)' }};">
         <small class="text-muted font-weight-medium">
             <x-heroicon name="megaphone" class="w-4 h-4 inline-block text-gray-400" /> Priority Action: 
         </small>

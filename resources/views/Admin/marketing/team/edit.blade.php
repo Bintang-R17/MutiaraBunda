@@ -70,12 +70,51 @@
 
                         <!-- Schedule -->
                         <div class="form-group">
-                            <label for="schedule">Jadwal Praktik</label>
-                            <input type="text" class="form-control @error('schedule') is-invalid @enderror" 
-                                   id="schedule" name="schedule" value="{{ old('schedule', $team->schedule) }}" 
-                                   placeholder="Contoh: Senin - Sabtu, Selasa Kamis Sabtu">
+                            <label>Jadwal Praktik</label>
+                            <p class="text-muted small mb-3">Tambahkan lebih dari satu slot jadwal jika praktik memiliki beberapa hari/jam.</p>
+
+                            @php
+                                $oldSchedules = old('schedule');
+                                if ($oldSchedules === null) {
+                                    $oldSchedules = $team->schedule_entries ?: [['day' => '', 'start' => '', 'end' => '']];
+                                }
+                            @endphp
+
+                            <div id="scheduleRows">
+                                @foreach($oldSchedules as $index => $schedule)
+                                    <div class="schedule-row border rounded p-3 mb-3">
+                                        <div class="form-row">
+                                            <div class="form-group col-md-4 mb-0">
+                                                <label>Hari</label>
+                                                <select class="form-control" name="schedule[{{ $index }}][day]">
+                                                    <option value="">Pilih hari</option>
+                                                    @foreach(['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'] as $day)
+                                                        <option value="{{ $day }}" {{ ($schedule['day'] ?? '') === $day ? 'selected' : '' }}>{{ $day }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-3 mb-0">
+                                                <label>Mulai</label>
+                                                <input type="time" class="form-control" name="schedule[{{ $index }}][start]" value="{{ $schedule['start'] ?? '' }}">
+                                            </div>
+                                            <div class="form-group col-md-3 mb-0">
+                                                <label>Selesai</label>
+                                                <input type="time" class="form-control" name="schedule[{{ $index }}][end]" value="{{ $schedule['end'] ?? '' }}">
+                                            </div>
+                                            <div class="form-group col-md-2 mb-0 d-flex align-items-end">
+                                                <button type="button" class="btn btn-outline-danger btn-block remove-schedule-row">Hapus</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            <button type="button" class="btn btn-outline-primary btn-sm" id="addScheduleRow">
+                                <i class="fas fa-plus"></i> Tambah Jadwal
+                            </button>
+
                             @error('schedule')
-                            <span class="invalid-feedback">{{ $message }}</span>
+                            <span class="invalid-feedback d-block">{{ $message }}</span>
                             @enderror
                         </div>
 
@@ -167,6 +206,73 @@
 
 @section('js')
 <script>
+    const dayOptions = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+    const scheduleRows = document.getElementById('scheduleRows');
+    const addScheduleRowButton = document.getElementById('addScheduleRow');
+
+    function buildScheduleRow(index, schedule = {}) {
+        const options = dayOptions.map(day => {
+            const selected = (schedule.day || '') === day ? 'selected' : '';
+            return `<option value="${day}" ${selected}>${day}</option>`;
+        }).join('');
+
+        const row = document.createElement('div');
+        row.className = 'schedule-row border rounded p-3 mb-3';
+        row.innerHTML = `
+            <div class="form-row">
+                <div class="form-group col-md-4 mb-0">
+                    <label>Hari</label>
+                    <select class="form-control" name="schedule[${index}][day]">
+                        <option value="">Pilih hari</option>
+                        ${options}
+                    </select>
+                </div>
+                <div class="form-group col-md-3 mb-0">
+                    <label>Mulai</label>
+                    <input type="time" class="form-control" name="schedule[${index}][start]" value="${schedule.start || ''}">
+                </div>
+                <div class="form-group col-md-3 mb-0">
+                    <label>Selesai</label>
+                    <input type="time" class="form-control" name="schedule[${index}][end]" value="${schedule.end || ''}">
+                </div>
+                <div class="form-group col-md-2 mb-0 d-flex align-items-end">
+                    <button type="button" class="btn btn-outline-danger btn-block remove-schedule-row">Hapus</button>
+                </div>
+            </div>
+        `;
+
+        return row;
+    }
+
+    function refreshScheduleRowNames() {
+        const rows = scheduleRows.querySelectorAll('.schedule-row');
+        rows.forEach((row, index) => {
+            row.querySelectorAll('select, input').forEach((field) => {
+                field.name = field.name.replace(/schedule\[\d+\]/, `schedule[${index}]`);
+            });
+        });
+    }
+
+    if (addScheduleRowButton) {
+        addScheduleRowButton.addEventListener('click', function () {
+            const index = scheduleRows.querySelectorAll('.schedule-row').length;
+            scheduleRows.appendChild(buildScheduleRow(index));
+            refreshScheduleRowNames();
+        });
+    }
+
+    scheduleRows.addEventListener('click', function (event) {
+        if (event.target.classList.contains('remove-schedule-row')) {
+            event.target.closest('.schedule-row').remove();
+
+            if (!scheduleRows.querySelector('.schedule-row')) {
+                scheduleRows.appendChild(buildScheduleRow(0));
+            }
+
+            refreshScheduleRowNames();
+        }
+    });
+
     // Preview foto sebelum upload
     document.getElementById('photo').addEventListener('change', function(e) {
         const file = e.target.files[0];

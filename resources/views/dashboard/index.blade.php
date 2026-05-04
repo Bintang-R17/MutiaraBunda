@@ -8,14 +8,6 @@
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Dashboard Management & Analytics</h1>
         <p class="text-muted mb-0 small">Real-time overview dan business insights BPM Mutiara Bunda</p>
     </div>
-    <div class="btn-group shadow-sm">
-        <a href="{{ route('administrasi.laporan.index') }}" class="btn btn-success btn-sm">
-            <i class="fas fa-file-export mr-1"></i> Buka Pusat Laporan
-        </a>
-        <button type="button" class="btn btn-white btn-sm border-left" onclick="window.location.reload()">
-            <x-heroicon name="arrow-path" class="w-4 h-4 inline-block" /> Refresh
-        </button>
-    </div>
 </div>
 @stop
 
@@ -103,7 +95,7 @@
                     <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Pending Hari Ini</span>
                     <x-heroicon name="clock" class="w-5 h-5 text-gray-400" />
                 </div>
-                <h2 class="mb-1 font-weight-bold" style="font-size: 2rem; color: {{ $pemeriksaanPending > 0 ? '#ef4444' : '#10b981' }};">
+                <h2 class="mb-1 font-weight-bold" style="font-size: 2rem; color: {{ $pemeriksaanPending > 0 ? 'var(--mb-danger, #ef4444)' : 'var(--mb-success, #10b981)' }};">
                     {{ $pemeriksaanPending }}
                 </h2>
                 <p class="text-muted small mb-0">
@@ -207,7 +199,7 @@
                         @forelse($diagnosaTerbanyak as $item)
                         <tr>
                             <td>{{ $item->diagnosa }}</td>
-                            <td class="text-right"><span class="badge" style="background-color: #eff6ff; color: #2563eb;">{{ $item->total }}</span></td>
+                            <td class="text-right"><span class="badge" style="background-color: var(--mb-primary-soft, #e6f4f2); color: var(--mb-primary, #147d73);">{{ $item->total }}</span></td>
                         </tr>
                         @empty
                         <tr>
@@ -232,7 +224,7 @@
                         @forelse($obatTerbanyak as $item)
                         <tr>
                             <td>{{ $item->obat_id }}</td>
-                            <td class="text-right"><span class="badge" style="background-color: #eff6ff; color: #2563eb;">{{ $item->total }}</span></td>
+                            <td class="text-right"><span class="badge" style="background-color: var(--mb-primary-soft, #e6f4f2); color: var(--mb-primary, #147d73);">{{ $item->total }}</span></td>
                         </tr>
                         @empty
                         <tr>
@@ -257,7 +249,7 @@
                         @forelse($pemeriksaAktif as $item)
                         <tr>
                             <td>{{ $item->nama_pemeriksa }}</td>
-                            <td class="text-right"><span class="badge" style="background-color: #eff6ff; color: #2563eb;">{{ $item->total }}</span></td>
+                            <td class="text-right"><span class="badge" style="background-color: var(--mb-primary-soft, #e6f4f2); color: var(--mb-primary, #147d73);">{{ $item->total }}</span></td>
                         </tr>
                         @empty
                         <tr>
@@ -282,7 +274,7 @@
                                     <h5 class="mb-1 font-weight-bold text-gray-900">Business Snapshot</h5>
                                     <p class="mb-0 text-muted small">Gambaran cepat performa bisnis 30-60 hari terakhir.</p>
                                 </div>
-                                <span class="badge" style="background-color: #eff6ff; color: #2563eb;">Auto Update</span>
+                                <span class="badge" style="background-color: var(--mb-primary-soft, #e6f4f2); color: var(--mb-primary, #147d73);">Auto Update</span>
                             </div>
                         </div>
                     </div>
@@ -310,7 +302,7 @@
                     <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Growth Rate</span>
                     <x-heroicon name="chart-bar" class="w-5 h-5 text-gray-400" />
                 </div>
-                <h2 class="mb-1 font-weight-bold" style="font-size: 2rem; color: {{ $growthRate >= 0 ? '#10b981' : '#ef4444' }};">
+                <h2 class="mb-1 font-weight-bold" style="font-size: 2rem; color: {{ $growthRate >= 0 ? 'var(--mb-success, #10b981)' : 'var(--mb-danger, #ef4444)' }};">
                     {{ $growthRate > 0 ? '+' : '' }}{{ number_format($growthRate, 1) }}%
                 </h2>
                 <p class="text-muted small mb-0">
@@ -350,7 +342,7 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-4">
-                        <div class="p-3 rounded" style="background-color: #f9fafb; border-left: 3px solid #2563eb;">
+                        <div class="p-3 rounded" style="background-color: var(--mb-gray-50, #f9fafb); border-left: 3px solid var(--mb-primary, #147d73);">
                             <div class="d-flex align-items-center mb-2">
                                 <x-heroicon name="clock" class="w-5 h-5 text-gray-400 mr-2" />
                                 <small class="text-muted font-weight-medium">Jam Tersibuk</small>
@@ -359,7 +351,7 @@
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="p-3 rounded" style="background-color: #f9fafb; border-left: 3px solid #10b981;">
+                        <div class="p-3 rounded" style="background-color: var(--mb-gray-50, #f9fafb); border-left: 3px solid var(--mb-success, #10b981);">
                             <div class="d-flex align-items-center mb-2">
                                 <x-heroicon name="calendar-days" class="w-5 h-5 text-gray-400 mr-2" />
                                 <small class="text-muted font-weight-medium">Hari Tersibuk</small>
@@ -368,7 +360,7 @@
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="p-3 rounded" style="background-color: #f9fafb; border-left: 3px solid #6b7280;">
+                        <div class="p-3 rounded" style="background-color: var(--mb-gray-50, #f9fafb); border-left: 3px solid var(--mb-gray-500, #6b7280);">
                             <div class="d-flex align-items-center mb-2">
                                 <x-heroicon name="calendar" class="w-5 h-5 text-gray-400 mr-2" />
                                 <small class="text-muted font-weight-medium">Minggu Tersibuk</small>
@@ -464,7 +456,7 @@
                         @foreach($topPatients as $item)
                         <tr>
                             <td>{{ $item->pasien->nama ?? 'Unknown' }}</td>
-                            <td><span class="badge" style="background-color: #eff6ff; color: #2563eb;">{{ $item->total_visits }}</span></td>
+                            <td><span class="badge" style="background-color: var(--mb-primary-soft, #e6f4f2); color: var(--mb-primary, #147d73);">{{ $item->total_visits }}</span></td>
                             <td class="font-weight-semibold text-gray-900">Rp {{ number_format($item->total_spent, 0, ',', '.') }}</td>
                         </tr>
                         @endforeach
@@ -562,41 +554,41 @@
     .mb-2 { margin-bottom: 0.5rem; }
     
     /* Color System - Grayscale Palette */
-    .text-gray-900 { color: #111827 !important; }
-    .text-gray-600 { color: #4b5563 !important; }
-    .text-gray-500 { color: #6b7280 !important; }
-    .text-gray-400 { color: #9ca3af !important; }
-    .bg-gray-50 { background-color: #f9fafb !important; }
-    .bg-gray-100 { background-color: #f3f4f6 !important; }
-    .border-gray-200 { border-color: #e5e7eb !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
+    .text-gray-600 { color: var(--mb-gray-600, #4b5563) !important; }
+    .text-gray-500 { color: var(--mb-gray-500, #6b7280) !important; }
+    .text-gray-400 { color: var(--mb-gray-400, #9ca3af) !important; }
+    .bg-gray-50 { background-color: var(--mb-gray-50, #f9fafb) !important; }
+    .bg-gray-100 { background-color: var(--mb-gray-100, #f3f4f6) !important; }
+    .border-gray-200 { border-color: var(--mb-gray-200, #e5e7eb) !important; }
     
     /* Brand Colors - Strategic Use Only */
-    .text-primary { color: #2563eb !important; }
-    .text-accent { color: #10b981 !important; }
-    .bg-primary { background-color: #2563eb !important; }
-    .bg-accent { background-color: #10b981 !important; }
+    .text-primary { color: var(--mb-primary, #147d73) !important; }
+    .text-accent { color: var(--mb-success, #10b981) !important; }
+    .bg-primary { background-color: var(--mb-primary, #147d73) !important; }
+    .bg-accent { background-color: var(--mb-success, #10b981) !important; }
     
     /* Tab Navigation - Modern Clean Style */
     .nav-pills-modern .nav-link {
         border-radius: 0.375rem;
         margin-right: 0.5rem;
         padding: 0.5rem 1rem;
-        color: #6b7280;
+        color: var(--mb-gray-500, #6b7280);
         font-weight: 500;
         transition: all 0.2s;
         border: 1px solid transparent;
     }
     .nav-pills-modern .nav-link:hover {
-        background-color: #f3f4f6;
-        color: #111827;
+        background-color: var(--mb-gray-100, #f3f4f6);
+        color: var(--mb-gray-900, #111827);
     }
     .nav-pills-modern .nav-link.active {
-        background-color: #2563eb;
+        background-color: var(--mb-primary, #147d73);
         color: white;
-        border-color: #2563eb;
+        border-color: var(--mb-primary, #147d73);
     }
     .nav-pills-modern .nav-link.active:hover {
-        background-color: #1d4ed8;
+        background-color: var(--mb-primary-dark, #0f665e);
     }
 
     /* Custom tab panel visibility controller */
@@ -615,7 +607,7 @@
         box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important;
     }
     .card-header.border-bottom {
-        border-bottom: 1px solid #e5e7eb !important;
+        border-bottom: 1px solid var(--mb-gray-200, #e5e7eb) !important;
     }
     
     /* Typography Hierarchy */
@@ -624,12 +616,12 @@
     
     /* Table Styling */
     .table-hover tbody tr:hover {
-        background-color: #f9fafb;
+        background-color: var(--mb-gray-50, #f9fafb);
     }
     
     /* Badge Consistency */
     .badge-secondary {
-        background-color: #6b7280;
+        background-color: var(--mb-gray-500, #6b7280);
         color: white;
     }
     
@@ -700,8 +692,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 datasets: [{
                     label: 'Pemeriksaan',
                     data: {!! json_encode($chartPemeriksaan->pluck('value')->toArray()) !!},
-                    borderColor: '#2563eb',
-                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    borderColor: '#147d73',
+                    backgroundColor: 'rgba(20, 125, 115, 0.12)',
                     tension: 0.4,
                     fill: true
                 }]
@@ -741,8 +733,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 datasets: [{
                     label: 'Pendapatan (Rp)',
                     data: {!! json_encode($chartPendapatan->pluck('value')->toArray()) !!},
-                    backgroundColor: 'rgba(37, 99, 235, 0.8)',
-                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(20, 125, 115, 0.78)',
+                    borderColor: '#147d73',
                     borderWidth: 0,
                     borderRadius: 4
                 }]

@@ -13,7 +13,7 @@
             <canvas id="chartStaffProductivity"></canvas>
         </div>
     </div>
-    <div class="card-footer" style="background-color: #f9fafb;">
+    <div class="card-footer" style="background-color: var(--mb-gray-50, #f9fafb);">
         <div class="row text-center">
             @foreach($staffProductivity->take(3) as $staff)
             <div class="col-md-4">

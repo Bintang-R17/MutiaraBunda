@@ -75,18 +75,30 @@
         <tbody>
             @php $totalHarga = 0; @endphp
             @foreach($data as $index => $item)
-                @php $totalHarga += $item->total_harga; @endphp
+                @php
+                    $harga = (float) data_get($item, 'total_harga', 0);
+                    $totalHarga += $harga;
+                    $namaPasien = data_get($item, 'pasien.nama', '-');
+                    $umur = data_get($item, 'umur');
+                    $jenisKunjungan = data_get($item, 'visit.jenis_kunjungan');
+                @endphp
                 <tr>
                     <td class="text-center">{{ $index + 1 }}</td>
-                    <td>{{ $item->id_pemeriksaan }}</td>
-                    <td>{{ \Carbon\Carbon::parse($item->tanggal_periksa)->format('d/m/Y H:i') }}</td>
-                    <td>{{ $item->pasien->nama ?? '-' }}</td>
-                    <td class="text-center">{{ $item->umur }} tahun</td>
-                    <td>{{ $item->visit ? ucfirst($item->visit->jenis_kunjungan) : '-' }}</td>
-                    <td>{{ $item->diagnosa }}</td>
-                    <td>{{ $item->nama_pemeriksa }}</td>
-                    <td class="text-right">Rp {{ number_format($item->total_harga, 0, ',', '.') }}</td>
-                    <td class="text-center">{{ $item->status }}</td>
+                    <td>{{ data_get($item, 'id_pemeriksaan', '-') }}</td>
+                    <td>
+                        @if(data_get($item, 'tanggal_periksa'))
+                            {{ \Carbon\Carbon::parse(data_get($item, 'tanggal_periksa'))->format('d/m/Y H:i') }}
+                        @else
+                            -
+                        @endif
+                    </td>
+                    <td>{{ $namaPasien }}</td>
+                    <td class="text-center">{{ is_null($umur) ? '-' : $umur . ' tahun' }}</td>
+                    <td>{{ $jenisKunjungan ? ucfirst($jenisKunjungan) : '-' }}</td>
+                    <td>{{ data_get($item, 'diagnosa', '-') }}</td>
+                    <td>{{ data_get($item, 'nama_pemeriksa', '-') }}</td>
+                    <td class="text-right">Rp {{ number_format($harga, 0, ',', '.') }}</td>
+                    <td class="text-center">{{ data_get($item, 'status', '-') }}</td>
                 </tr>
             @endforeach
         </tbody>

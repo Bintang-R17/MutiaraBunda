@@ -129,41 +129,41 @@
     .mb-2 { margin-bottom: 0.5rem; }
     
     /* Color System - Grayscale Palette */
-    .text-gray-900 { color: #111827 !important; }
-    .text-gray-600 { color: #4b5563 !important; }
-    .text-gray-500 { color: #6b7280 !important; }
-    .text-gray-400 { color: #9ca3af !important; }
-    .bg-gray-50 { background-color: #f9fafb !important; }
-    .bg-gray-100 { background-color: #f3f4f6 !important; }
-    .border-gray-200 { border-color: #e5e7eb !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
+    .text-gray-600 { color: var(--mb-gray-600, #4b5563) !important; }
+    .text-gray-500 { color: var(--mb-gray-500, #6b7280) !important; }
+    .text-gray-400 { color: var(--mb-gray-400, #9ca3af) !important; }
+    .bg-gray-50 { background-color: var(--mb-gray-50, #f9fafb) !important; }
+    .bg-gray-100 { background-color: var(--mb-gray-100, #f3f4f6) !important; }
+    .border-gray-200 { border-color: var(--mb-gray-200, #e5e7eb) !important; }
     
     /* Brand Colors - Strategic Use Only */
-    .text-primary { color: #2563eb !important; }
-    .text-accent { color: #10b981 !important; }
-    .bg-primary { background-color: #2563eb !important; }
-    .bg-accent { background-color: #10b981 !important; }
+    .text-primary { color: var(--mb-primary, #147d73) !important; }
+    .text-accent { color: var(--mb-success, #10b981) !important; }
+    .bg-primary { background-color: var(--mb-primary, #147d73) !important; }
+    .bg-accent { background-color: var(--mb-success, #10b981) !important; }
     
     /* Tab Navigation - Modern Clean Style */
     .nav-pills-modern .nav-link {
         border-radius: 0.375rem;
         margin-right: 0.5rem;
         padding: 0.5rem 1rem;
-        color: #6b7280;
+        color: var(--mb-gray-500, #6b7280);
         font-weight: 500;
         transition: all 0.2s;
         border: 1px solid transparent;
     }
     .nav-pills-modern .nav-link:hover {
-        background-color: #f3f4f6;
-        color: #111827;
+        background-color: var(--mb-gray-100, #f3f4f6);
+        color: var(--mb-gray-900, #111827);
     }
     .nav-pills-modern .nav-link.active {
-        background-color: #2563eb;
+        background-color: var(--mb-primary, #147d73);
         color: white;
-        border-color: #2563eb;
+        border-color: var(--mb-primary, #147d73);
     }
     .nav-pills-modern .nav-link.active:hover {
-        background-color: #1d4ed8;
+        background-color: var(--mb-primary-dark, #0f665e);
     }
     
     /* Card Enhancements */
@@ -174,7 +174,7 @@
         box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important;
     }
     .card-header.border-bottom {
-        border-bottom: 1px solid #e5e7eb !important;
+        border-bottom: 1px solid var(--mb-gray-200, #e5e7eb) !important;
     }
     
     /* Typography Hierarchy */
@@ -183,12 +183,12 @@
     
     /* Table Styling */
     .table-hover tbody tr:hover {
-        background-color: #f9fafb;
+        background-color: var(--mb-gray-50, #f9fafb);
     }
     
     /* Badge Consistency */
     .badge-secondary {
-        background-color: #6b7280;
+        background-color: var(--mb-gray-500, #6b7280);
         color: white;
     }
     

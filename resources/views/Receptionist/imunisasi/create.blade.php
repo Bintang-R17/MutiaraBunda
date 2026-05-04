@@ -42,7 +42,7 @@
 @endif
 
 <div class="card">
-    <div class="card-header bg-primary">
+    <div class="card-header bg-theme-primary">
         <h3 class="card-title text-white">
             <i class="fas fa-syringe"></i> Form Registrasi Vaksinasi
         </h3>
@@ -108,7 +108,7 @@
                 <a href="{{ route('administrasi.imunisasi.index') }}" class="btn btn-secondary mr-2">
                     <i class="fas fa-times"></i> Batal
                 </a>
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="btn btn-theme-primary">
                     <i class="fas fa-save"></i> Simpan Registrasi
                 </button>
             </div>
@@ -123,7 +123,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css">
 <style>
-    .text-gray-900 { color: #111827 !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
     .font-weight-bold { font-weight: 700; }
     .select2-container {
         width: 100% !important;

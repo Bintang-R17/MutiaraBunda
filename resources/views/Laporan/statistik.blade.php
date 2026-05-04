@@ -15,7 +15,7 @@
 <div class="card border-0 shadow-sm">
     <div class="card-header bg-white border-bottom">
         <div class="d-flex align-items-center">
-            <i class="fas fa-filter text-primary mr-2"></i>
+            <i class="fas fa-filter text-theme-primary mr-2"></i>
             <h5 class="mb-0 font-weight-semibold">Filter Periode</h5>
         </div>
     </div>
@@ -47,7 +47,7 @@
                 <div class="col-md-4">
                     <label>&nbsp;</label>
                     <div class="btn-group d-block">
-                        <button type="submit" class="btn btn-primary">
+                        <button type="submit" class="btn btn-theme-primary">
                             <i class="fas fa-search"></i> Tampilkan
                         </button>
                         <button type="button" class="btn btn-success" onclick="window.print()">
@@ -117,7 +117,7 @@
 <div class="card border-0 shadow-sm mb-4">
     <div class="card-header bg-white border-bottom">
         <div class="d-flex align-items-center">
-            <i class="fas fa-hospital-user text-primary mr-2"></i>
+            <i class="fas fa-hospital-user text-theme-primary mr-2"></i>
             <h5 class="mb-0 font-weight-semibold">Statistik Jenis Kunjungan</h5>
         </div>
     </div>
@@ -140,7 +140,7 @@
                                     <td>{{ $index + 1 }}</td>
                                     <td><strong>{{ $item->jenis_kunjungan }}</strong></td>
                                     <td class="text-center">
-                                        <span class="badge badge-primary">{{ $item->jumlah }}</span>
+                                        <span class="badge badge-theme-primary">{{ $item->jumlah }}</span>
                                     </td>
                                     <td class="text-center">
                                         <span class="badge badge-success">
@@ -168,7 +168,7 @@
 <div class="card border-0 shadow-sm">
     <div class="card-header bg-white border-bottom">
         <div class="d-flex align-items-center">
-            <i class="fas fa-stethoscope text-primary mr-2"></i>
+            <i class="fas fa-stethoscope text-theme-primary mr-2"></i>
             <h5 class="mb-0 font-weight-semibold">Top 10 Diagnosa Terbanyak</h5>
         </div>
     </div>
@@ -191,7 +191,7 @@
                                 <strong>{{ $item->diagnosa }}</strong>
                             </td>
                             <td class="text-center">
-                                <span class="badge badge-primary badge-lg">{{ $item->jumlah }}</span>
+                                <span class="badge badge-theme-primary badge-lg">{{ $item->jumlah }}</span>
                             </td>
                             <td class="text-center">
                                 <span class="badge badge-warning">
@@ -218,8 +218,8 @@
 @section('css')
 <style>
     /* Design System - Consistent with Management */
-    .text-gray-900 { color: #111827 !important; }
-    .text-muted { color: #6b7280 !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
+    .text-muted { color: var(--mb-gray-500, #6b7280) !important; }
     
     .shadow-sm {
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06) !important;

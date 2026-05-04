@@ -23,7 +23,7 @@
     <div class="card-body">
         <div class="row align-items-center">
             <div class="col-md-6">
-                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#filterModal">
+                <button type="button" class="btn btn-theme-primary" data-toggle="modal" data-target="#filterModal">
                     <i class="fas fa-filter"></i> Filter & Query Builder
                     @if(request()->hasAny(['tanggal_mulai', 'tanggal_selesai', 'jenis_kunjungan', 'status', 'pemeriksa', 'diagnosa', 'nama_pasien', 'harga_min', 'harga_max', 'umur_min', 'umur_max']))
                         <span class="badge badge-light ml-2">
@@ -64,7 +64,7 @@
                     <span class="badge badge-info mr-1">Sampai: {{ \Carbon\Carbon::parse(request('tanggal_selesai'))->format('d/m/Y') }}</span>
                 @endif
                 @if(request('jenis_kunjungan'))
-                    <span class="badge badge-primary mr-1">Jenis: {{ ucfirst(request('jenis_kunjungan')) }}</span>
+                    <span class="badge badge-theme-primary mr-1">Jenis: {{ ucfirst(request('jenis_kunjungan')) }}</span>
                 @endif
                 @if(request('status'))
                     <span class="badge badge-success mr-1">Status: {{ ucfirst(request('status')) }}</span>
@@ -99,7 +99,7 @@
             {{-- TANGGAL FILTER --}}
             <div class="row mb-3">
                 <div class="col-md-12 mb-2">
-                    <h6 class="text-primary"><i class="fas fa-calendar"></i> Filter Tanggal</h6>
+                    <h6 class="text-theme-primary"><i class="fas fa-calendar"></i> Filter Tanggal</h6>
                 </div>
                 <div class="col-md-4">
                     <label>Tanggal Mulai</label>
@@ -130,7 +130,7 @@
             {{-- JENIS & STATUS FILTER --}}
             <div class="row mb-3">
                 <div class="col-md-12 mb-2">
-                    <h6 class="text-primary"><i class="fas fa-list-check"></i> Filter Jenis & Status</h6>
+                    <h6 class="text-theme-primary"><i class="fas fa-list-check"></i> Filter Jenis & Status</h6>
                 </div>
                 <div class="col-md-3">
                     <label>Jenis Kunjungan</label>
@@ -173,7 +173,7 @@
             {{-- RANGE FILTER --}}
             <div class="row mb-3">
                 <div class="col-md-12 mb-2">
-                    <h6 class="text-primary"><i class="fas fa-sliders"></i> Filter Range</h6>
+                    <h6 class="text-theme-primary"><i class="fas fa-sliders"></i> Filter Range</h6>
                 </div>
                 <div class="col-md-3">
                     <label>Harga Minimum (Rp)</label>
@@ -202,7 +202,7 @@
             {{-- PASIEN & SORTING --}}
             <div class="row mb-3">
                 <div class="col-md-12 mb-2">
-                    <h6 class="text-primary"><i class="fas fa-user"></i> Filter Pasien & Sort</h6>
+                    <h6 class="text-theme-primary"><i class="fas fa-user"></i> Filter Pasien & Sort</h6>
                 </div>
                 <div class="col-md-3">
                     <label>Nama Pasien (Contains)</label>
@@ -242,7 +242,7 @@
             {{-- ACTION BUTTONS --}}
             <div class="row mt-4">
                 <div class="col-md-12">
-                    <button type="submit" class="btn btn-primary btn-lg">
+                    <button type="submit" class="btn btn-theme-primary btn-lg">
                         <i class="fas fa-search"></i> Terapkan Filter
                     </button>
                     <a href="{{ route('administrasi.laporan.advanced') }}" class="btn btn-secondary btn-lg">
@@ -296,7 +296,7 @@
 {{-- GROUP BY STATISTICS --}}
 @if(request('group_by') && count($statistics) > 0)
 <div class="card border-0 shadow-sm mb-4">
-    <div class="card-header bg-primary text-white">
+    <div class="card-header bg-theme-primary text-white">
         <h3 class="card-title">
             <i class="fas fa-chart-bar"></i> Statistik Group By: 
             <strong>{{ ucfirst(request('group_by')) }}</strong>
@@ -330,7 +330,7 @@
                                 @elseif(request('group_by') == 'bulan')
                                     {{ \Carbon\Carbon::parse($stat->bulan . '-01')->translatedFormat('F Y') }}
                                 @elseif(request('group_by') == 'jenis')
-                                    <span class="badge badge-primary">{{ ucfirst($stat->jenis_kunjungan) }}</span>
+                                    <span class="badge badge-theme-primary">{{ ucfirst($stat->jenis_kunjungan) }}</span>
                                 @endif
                             </td>
                             <td class="text-center">
@@ -407,7 +407,7 @@
                                 @if($item->visit)
                                     <span class="badge 
                                         @if($item->visit->jenis_kunjungan == 'hamil') badge-danger
-                                        @elseif($item->visit->jenis_kunjungan == 'anak') badge-primary
+                                        @elseif($item->visit->jenis_kunjungan == 'anak') badge-theme-primary
                                         @elseif($item->visit->jenis_kunjungan == 'imunisasi') badge-success
                                         @else badge-info
                                         @endif">
@@ -453,7 +453,7 @@
                     Menampilkan {{ $data->firstItem() ?? 0 }} sampai {{ $data->lastItem() ?? 0 }} dari {{ $data->total() }} record
                 </div>
                 <div>
-                    {{ $data->appends(request()->query())->links() }}
+                    {{ $data->appends(request()->query())->links('vendor.pagination.compact-four') }}
                 </div>
             </div>
         </div>

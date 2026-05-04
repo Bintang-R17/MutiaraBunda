@@ -122,7 +122,7 @@
         </div>
 
         <div class="card-footer">
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan</button>
+            <button type="submit" class="btn btn-theme-primary"><i class="fas fa-save"></i> Simpan</button>
             <a href="{{ route('administrasi.bayi.index') }}" class="btn btn-secondary">Batal</a>
         </div>
     </form>

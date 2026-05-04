@@ -26,7 +26,7 @@
 <div class="row">
     <div class="col-md-8">
         <div class="card">
-            <div class="card-header bg-primary">
+            <div class="card-header bg-theme-primary">
                 <h3 class="card-title text-white"><i class="fas fa-baby"></i> Data Bayi</h3>
                 <div class="card-tools">
                     <a href="{{ route('administrasi.bayi.edit', $baby->id) }}" class="btn btn-sm btn-warning">
@@ -112,7 +112,7 @@
                         <i class="fas fa-info-circle"></i> Belum ada riwayat imunisasi
                     </div>
                 @endif
-                <a href="{{ route('administrasi.imunisasi.create') }}" class="btn btn-sm btn-primary btn-block mt-2">
+                <a href="{{ route('administrasi.imunisasi.create') }}" class="btn btn-sm btn-theme-primary btn-block mt-2">
                     <i class="fas fa-plus"></i> Registrasi Imunisasi
                 </a>
             </div>
@@ -124,7 +124,7 @@
 
 @push('css')
 <style>
-    .text-gray-900 { color: #111827 !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
     .font-weight-bold { font-weight: 700; }
     .badge-pink { background-color: #ec4899; color: white; }
 </style>

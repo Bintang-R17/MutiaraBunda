@@ -1,97 +1,88 @@
-{{-- resources/views/sections/hero.blade.php --}}
-<section id="home" class="hero-section bg-white" style="padding-top: 180px; padding-bottom: 120px;">
-    <!-- Premium Decor -->
-    <div class="blur-decor decor-primary" style="top: -10%; right: -5%; width: 500px; height: 500px;"></div>
-    <div class="blur-decor decor-secondary" style="bottom: 10%; left: -5%; width: 400px; height: 400px; opacity: 0.1;"></div>
-    
-    <div class="container position-relative">
+<section id="home" class="pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-clinic-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         @if($heroSection)
-        <div class="row align-items-center g-5">
-            <div class="col-lg-7">
-                <div class="hero-content pe-lg-5">
-                    @if($heroSection->badge_1_text)
-                    <div class="reveal badge-pill mb-4 d-inline-flex align-items-center py-2 px-3 rounded-pill bg-primary-soft shadow-sm border border-primary-light border-opacity-10">
-                        <span class="pulse-dot me-2" style="width: 8px; height: 8px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.1);"></span>
-                        <span class="fw-bold text-uppercase" style="font-size: 0.7rem; letter-spacing: 0.1em; color: var(--primary);">{{ $heroSection->badge_1_text }}</span>
-                    </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-8 items-center">
+            
+            <div class="order-2 md:order-1 space-y-8 z-10">
+                @if($heroSection->badge_1_text)
+                <div class="inline-flex items-center space-x-2 bg-clinic-teal/10 px-4 py-2 rounded-full border border-clinic-teal/20">
+                    <span class="w-2 h-2 rounded-full bg-clinic-orange animate-pulse"></span>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-clinic-tealDark">{{ $heroSection->badge_1_text }}</span>
+                </div>
+                @endif
+                
+                <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-clinic-charcoal leading-tight">
+                    {{ $heroSection->title }} 
+                    @if($heroSection->highlighted_text)
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-clinic-teal to-clinic-tealDark italic font-normal">
+                        {{ $heroSection->highlighted_text }}
+                    </span>
                     @endif
-                    
-                    <h1 class="reveal display-title display-1 mb-4" style="max-width: 90%;">
-                        {{ $heroSection->title }} 
-                        @if($heroSection->highlighted_text)
-                        <span class="text-gradient d-block">{{ $heroSection->highlighted_text }}</span>
-                        @endif
-                    </h1>
-                    
-                    <p class="reveal lead mb-5 text-slate-600" style="font-size: 1.25rem; max-width: 85%;">
-                        {{ $heroSection->description }}
-                    </p>
-                    
-                    <div class="reveal d-flex flex-wrap gap-4">
-                        <a href="{{ $heroSection->primary_button_link }}" class="btn-premium btn-premium-primary">
-                            {{ $heroSection->primary_button_text }} <i class="fas fa-arrow-right-long ms-2"></i>
-                        </a>
-                        @if($heroSection->secondary_button_link)
-                        <a href="{{ $heroSection->secondary_button_link }}" class="btn-premium btn-premium-outline">
-                            {{ $heroSection->secondary_button_text }}
-                        </a>
-                        @endif
-                    </div>
-
-                    @if($heroSection->badge_2_text)
-                    <div class="reveal mt-5 pt-4 d-flex align-items-center" style="border-top: 1px solid var(--slate-100);">
-                        <div class="d-flex me-4">
-                            <i class="fas fa-check-circle text-primary me-2"></i>
-                            <span class="text-slate-900 fw-bold small uppercase tracking-wider">Terpercaya</span>
-                        </div>
-                        <span class="text-slate-400 fw-medium" style="font-size: 0.9rem;">{{ $heroSection->badge_2_text }}</span>
-                    </div>
+                </h1>
+                
+                <p class="text-slate-600 text-lg md:text-xl leading-relaxed max-w-lg font-light">
+                    {{ $heroSection->description }}
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="{{ $heroSection->primary_button_link ?? '#kontak' }}" class="inline-flex justify-center items-center px-8 py-3.5 border border-transparent text-base font-medium rounded-full text-white bg-clinic-teal hover:bg-clinic-tealDark shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                        {{ $heroSection->primary_button_text ?? 'Jadwalkan Kunjungan' }}
+                    </a>
+                    @if($heroSection->secondary_button_link)
+                    <a href="{{ $heroSection->secondary_button_link }}" class="inline-flex justify-center items-center px-8 py-3.5 border-2 border-clinic-teal text-clinic-teal bg-transparent hover:bg-clinic-50 text-base font-medium rounded-full transition-colors duration-300">
+                        {{ $heroSection->secondary_button_text }}
+                    </a>
                     @endif
                 </div>
+                
+                @if($heroSection->doctors_count)
+                <div class="pt-8 flex items-center gap-4 border-t border-slate-200 mt-8">
+                    <div class="flex -space-x-3">
+                        <div class="w-10 h-10 rounded-full border-2 border-clinic-sand bg-slate-200 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1594824436951-7f12a321c834?w=100&h=100&fit=crop" alt="Dokter 1" class="w-full h-full object-cover">
+                        </div>
+                        <div class="w-10 h-10 rounded-full border-2 border-clinic-sand bg-slate-200 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=100&h=100&fit=crop" alt="Dokter 2" class="w-full h-full object-cover">
+                        </div>
+                        <div class="w-10 h-10 rounded-full border-2 border-clinic-sand bg-clinic-100 flex items-center justify-center text-clinic-tealDark font-bold text-sm">
+                            +{{ $heroSection->doctors_count }}
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-500"><strong class="text-clinic-charcoal font-semibold">Bidan & Dokter</strong> Siap Membantu Anda</p>
+                </div>
+                @endif
             </div>
             
-            <div class="col-lg-5">
-                <div class="hero-image-container position-relative reveal">
-                    <!-- Premium Glass Stats -->
-                    <div class="position-absolute top-10 start-0 m-4 p-4 rounded-4 shadow-xl card-premium d-none d-md-block" style="padding: 24px !important; backdrop-filter: blur(15px); border: 1px solid var(--glass-border);">
-                        <div class="d-flex align-items-center">
-                            <div class="flex-shrink-0 bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px; font-size: 1.25rem;">
-                                <i class="fas fa-user-md"></i>
-                            </div>
-                            <div>
-                                <h5 class="fw-bold mb-0 text-slate-900">{{ $heroSection->doctors_count }}+</h5>
-                                <p class="small text-slate-500 mb-0 fw-medium">Ahli Medis</p>
-                            </div>
+            <div class="order-1 md:order-2 relative z-0">
+                <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border-8 border-white aspect-[4/5] md:aspect-auto md:h-[600px] w-full bg-slate-200">
+                    @if($heroSection->hero_image)
+                        <img src="{{ asset('storage/' . $heroSection->hero_image) }}" alt="Klinik Mutiara Bunda" class="absolute inset-0 w-full h-full object-cover">
+                    @else
+                        <!-- Authentic looking placeholder photo of a smiling professional in a clinic -->
+                        <img src="https://images.unsplash.com/photo-1582750433449-348f95c80879?q=80&w=1974&auto=format&fit=crop" alt="Pelayanan Klinik" class="absolute inset-0 w-full h-full object-cover">
+                    @endif
+                    
+                    <!-- Orange accent badge indicating 24/7 or priority -->
+                    <div class="absolute bottom-6 left-6 right-6 backdrop-blur-md bg-white/95 p-4 rounded-2xl shadow-lg border border-slate-100 flex gap-4 items-center">
+                        <div class="bg-clinic-orange/10 p-3 rounded-full text-clinic-orange shrink-0">
+                            <i class="fas fa-heartbeat text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-clinic-charcoal leading-none mb-1">Siaga 24 Jam</p>
+                            <p class="text-xs text-slate-500 leading-tight">Khusus Persalinan & UGD</p>
                         </div>
                     </div>
-
-                    <!-- Main Image with Mask -->
-                    <div class="hero-main-mask shadow-xl" style="border-radius: 4rem 4rem 10rem 4rem; overflow: hidden; border: 8px solid var(--white);">
-                        @if($heroSection->hero_image)
-                            <img src="{{ asset('storage/' . $heroSection->hero_image) }}" 
-                                 alt="BPM Mutiara Bunda"
-                                 class="img-fluid w-100 object-fit-cover" style="height: 640px; transform: scale(1.1); transition: transform 0.5s ease;">
-                        @else
-                            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop" 
-                                 alt="BPM Mutiara Bunda"
-                                 class="img-fluid w-100 object-fit-cover" style="height: 640px;">
-                        @endif
-                    </div>
-                    
-                    <!-- Decorative Grid -->
-                    <div style="position: absolute; bottom: -30px; right: -30px; width: 140px; height: 140px; background-image: radial-gradient(var(--primary-light) 2px, transparent 2px); background-size: 20px 20px; z-index: -1; opacity: 0.3;"></div>
                 </div>
+                <!-- Background decorative dot pattern -->
+                <div class="absolute -z-10 -bottom-6 -right-6 w-32 h-32 text-clinic-teal/20" style="background-image: radial-gradient(currentColor 2px, transparent 2px); background-size: 16px 16px;"></div>
             </div>
+            
         </div>
         @else
-        <div class="text-center py-5 reveal">
-            <h1 class="display-title mb-4">Masa Depan Kesehatan <span class="text-gradient">Ada Di Sini</span></h1>
-            <p class="text-muted lead mb-5">Silakan aktifkan konten hero Anda melalui dashboard admin untuk melihat tampilan penuh.</p>
+        <div class="text-center py-20">
+            <h1 class="text-4xl font-serif text-clinic-charcoal">Konten Hero Belum Diatur</h1>
+            <p class="text-slate-500 mt-4">Silakan atur di panel admin.</p>
         </div>
         @endif
     </div>
 </section>
-
-<style>
-.hero-main-mask img:hover { transform: scale(1) !important; }
-</style>

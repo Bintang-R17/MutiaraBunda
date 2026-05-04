@@ -6,7 +6,7 @@
 <div class="d-flex justify-content-between align-items-center mb-0 px-2">
     <div>
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">
-            <i class="fas fa-wallet text-primary mr-2"></i> Laporan Keuangan
+            <i class="fas fa-wallet text-theme-primary mr-2"></i> Laporan Keuangan
         </h1>
         <p class="text-muted mb-0 small ml-5">Laporan cashflow dan insight keputusan bisnis</p>
     </div>
@@ -69,7 +69,7 @@
                 </div>
             </div>
             <div class="col-md-3 text-md-right mt-3 mt-md-0">
-                <button type="submit" class="btn btn-primary btn-sm px-4 shadow-sm">
+                <button type="submit" class="btn btn-theme-primary btn-sm px-4 shadow-sm">
                     <i class="fas fa-filter mr-1"></i> Terapkan
                 </button>
                 <a href="{{ route('administrasi.laporan.keuangan.export', ['bulan' => $bulan, 'tahun' => $tahun, 'jenis_pasien' => $jenisPasien]) }}" class="btn btn-success btn-sm px-4 shadow-sm">
@@ -103,7 +103,7 @@
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body">
                 <p class="small text-muted font-weight-bold uppercase mb-2">Rata-rata per Transaksi</p>
-                <h3 class="font-weight-bold text-primary mb-0">Rp {{ number_format($rataRata, 0, ',', '.') }}</h3>
+                <h3 class="font-weight-bold text-theme-primary mb-0">Rp {{ number_format($rataRata, 0, ',', '.') }}</h3>
                 <small class="text-muted">Nilai transaksi rata-rata</small>
             </div>
         </div>
@@ -204,7 +204,7 @@
                             @forelse($topDiagnosa as $item)
                                 <li class="list-group-item d-flex justify-content-between align-items-center">
                                     <span>{{ \Illuminate\Support\Str::limit($item['label'], 55) }}</span>
-                                    <span class="badge badge-primary">{{ $item['jumlah'] }}</span>
+                                    <span class="badge badge-theme-primary">{{ $item['jumlah'] }}</span>
                                 </li>
                             @empty
                                 <li class="list-group-item text-muted">Belum ada data</li>
@@ -414,16 +414,16 @@
     }
 
     .report-tabs .nav-link.active {
-        background-color: #2563eb;
+        background-color: var(--mb-primary, #147d73);
         color: #fff;
-        border-color: #2563eb;
+        border-color: var(--mb-primary, #147d73);
     }
 
     .report-panel { display: none; }
     .report-panel.is-active { display: block; }
 
     .table-bordered th, .table-bordered td {
-        border-color: #e5e7eb !important;
+        border-color: var(--mb-gray-200, #e5e7eb) !important;
     }
 
     .card.shadow-sm { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04) !important; }

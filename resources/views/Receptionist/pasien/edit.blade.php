@@ -254,19 +254,19 @@
                 </div>
             </div>
 
-            <div class="alert" style="background-color: #eff6ff; border-color: #bfdbfe; color: #1e40af;">
+            <div class="alert" style="background-color: var(--mb-primary-soft, #e6f4f2); border-color: var(--mb-primary-border-soft, #9fd6cf); color: var(--mb-primary-ink, #0d5f57);">
                 <x-heroicon name="information-circle" class="w-5 h-5 inline-block" />
                 Field bertanda <span class="text-danger">*</span> wajib diisi.
             </div>
 
         </div>
 
-        <div class="card-footer" style="background-color: #f9fafb;">
+        <div class="card-footer" style="background-color: var(--mb-gray-50, #f9fafb);">
             <div class="d-flex justify-content-end gap-2">
                 <button type="reset" class="btn btn-outline-secondary">
                     <x-heroicon name="arrow-path" class="w-4 h-4 inline-block" /> Reset
                 </button>
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="btn btn-theme-primary">
                     <x-heroicon name="check" class="w-4 h-4 inline-block" /> Update Data
                 </button>
             </div>
@@ -286,13 +286,13 @@
     .h-5 { height: 1.25rem; }
     
     /* Color System */
-    .text-gray-900 { color: #111827 !important; }
-    .text-gray-400 { color: #9ca3af !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
+    .text-gray-400 { color: var(--mb-gray-400, #9ca3af) !important; }
     
     /* Card Enhancements */
     .card.border-0 { border: none !important; }
     .card.shadow-sm { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important; }
-    .card-header.border-bottom { border-bottom: 1px solid #e5e7eb !important; }
+    .card-header.border-bottom { border-bottom: 1px solid var(--mb-gray-200, #e5e7eb) !important; }
     
     /* Typography */
     .font-weight-semibold { font-weight: 600; }

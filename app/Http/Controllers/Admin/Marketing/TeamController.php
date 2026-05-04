@@ -14,7 +14,7 @@ class TeamController extends Controller
      */
     public function index()
     {
-        $teams = Team::orderBy('order')->orderBy('name')->paginate(10);
+        $teams = Team::orderBy('display_order')->orderBy('name')->paginate(10);
         return view('Admin.marketing.team.index', compact('teams'));
     }
 
@@ -36,12 +36,17 @@ class TeamController extends Controller
             'speciality' => 'required|string|max:255',
             'experience' => 'nullable|string|max:50',
             'description' => 'nullable|string',
-            'schedule' => 'nullable|string|max:255',
+            'schedule' => 'nullable|array',
+            'schedule.*.day' => 'nullable|string|max:50',
+            'schedule.*.start' => 'nullable|string|max:20',
+            'schedule.*.end' => 'nullable|string|max:20',
             'education' => 'nullable|string|max:255',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
             'is_active' => 'boolean',
-            'order' => 'integer|min:0',
+            'display_order' => 'integer|min:0',
         ]);
+
+        $validated['schedule'] = $this->normalizeSchedule($request->input('schedule', []));
 
         // Handle photo upload
         if ($request->hasFile('photo')) {
@@ -80,12 +85,17 @@ class TeamController extends Controller
             'speciality' => 'required|string|max:255',
             'experience' => 'nullable|string|max:50',
             'description' => 'nullable|string',
-            'schedule' => 'nullable|string|max:255',
+            'schedule' => 'nullable|array',
+            'schedule.*.day' => 'nullable|string|max:50',
+            'schedule.*.start' => 'nullable|string|max:20',
+            'schedule.*.end' => 'nullable|string|max:20',
             'education' => 'nullable|string|max:255',
             'photo' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
             'is_active' => 'boolean',
-            'order' => 'integer|min:0',
+            'display_order' => 'integer|min:0',
         ]);
+
+        $validated['schedule'] = $this->normalizeSchedule($request->input('schedule', []));
 
         // Handle photo upload
         if ($request->hasFile('photo')) {
@@ -116,5 +126,36 @@ class TeamController extends Controller
 
         return redirect()->route('management.marketing.team.index')
             ->with('success', 'Tim berhasil dihapus.');
+    }
+
+    private function normalizeSchedule($schedule): string
+    {
+        if (!is_array($schedule)) {
+            return '';
+        }
+
+        $cleanSchedule = [];
+
+        foreach ($schedule as $entry) {
+            if (!is_array($entry)) {
+                continue;
+            }
+
+            $day = trim((string) ($entry['day'] ?? ''));
+            $start = trim((string) ($entry['start'] ?? ''));
+            $end = trim((string) ($entry['end'] ?? ''));
+
+            if ($day === '' && $start === '' && $end === '') {
+                continue;
+            }
+
+            $cleanSchedule[] = [
+                'day' => $day,
+                'start' => $start,
+                'end' => $end,
+            ];
+        }
+
+        return $cleanSchedule ? json_encode($cleanSchedule, JSON_UNESCAPED_UNICODE) : '';
     }
 }

@@ -1,105 +1,59 @@
-{{-- resources/views/sections/testimonials.blade.php --}}
-<section id="testimonial" class="py-5">
-    <div class="container py-5">
-        <h2 class="text-center section-title">Apa Kata Pasien Kami</h2>
+<section id="testimonial" class="py-24 bg-white border-t border-slate-100 overflow-hidden relative">
+    <!-- Decorative background elements -->
+    <div class="absolute top-0 right-0 w-1/3 h-full bg-clinic-sand/50 -skew-x-12 transform origin-top hidden lg:block border-l border-slate-100"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         
-        @if(isset($testimonials) && $testimonials->count() > 0)
-            <div class="row g-4">
-                @foreach($testimonials as $testimonial)
-                <div class="col-md-4">
-                    <div class="testimonial-card h-100">
-                        <div class="testimonial-header mb-3">
-                            <div class="d-flex align-items-center">
-                                @if($testimonial->photo && file_exists(public_path('assets/images/testimonials/' . $testimonial->photo)))
-                                    <img src="{{ asset('assets/images/testimonials/' . $testimonial->photo) }}" 
-                                         alt="{{ $testimonial->name }}" 
-                                         class="rounded-circle me-3" 
-                                         width="60" height="60"
-                                         style="object-fit: cover;">
-                                @else
-                                    <div class="rounded-circle me-3 bg-primary d-flex align-items-center justify-content-center text-white" 
-                                         style="width: 60px; height: 60px; font-size: 24px; font-weight: 600;">
-                                        {{ strtoupper(substr($testimonial->name, 0, 1)) }}
-                                    </div>
-                                @endif
-                                <div>
-                                    <h6 class="mb-1">{{ $testimonial->name }}</h6>
-                                    @if($testimonial->service)
-                                        <small class="text-muted">{{ $testimonial->service }}</small>
-                                    @endif
-                                    <div class="text-warning">
-                                        @for($i = 1; $i <= 5; $i++)
-                                            @if($i <= floor($testimonial->rating ?? 5))
-                                                <i class="bi bi-star-fill"></i>
-                                            @elseif($i <= ($testimonial->rating ?? 5))
-                                                <i class="bi bi-star-half"></i>
-                                            @else
-                                                <i class="bi bi-star"></i>
-                                            @endif
-                                        @endfor
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <p class="mb-3">"{{ $testimonial->message }}"</p>
-                        <small class="text-muted">
-                            <i class="bi bi-clock me-1"></i>{{ $testimonial->created_at->diffForHumans() }}
-                        </small>
-                    </div>
-                </div>
-                @endforeach
+        <div class="flex flex-col lg:flex-row gap-12 lg:gap-24 items-center">
+            
+            <div class="w-full lg:w-1/3">
+                <span class="text-clinic-orange font-bold tracking-widest uppercase text-sm">Testimoni</span>
+                <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-clinic-charcoal mt-4 mb-6 leading-tight">
+                    Mendengar Dari<br><span class="italic font-light text-clinic-teal">Pasien Kami</span>
+                </h2>
+                <div class="w-16 h-1 bg-clinic-teal rounded-full mb-6"></div>
+                <p class="text-slate-600 font-light mb-8 text-lg">
+                    Kepercayaan setiap pasien adalah pencapaian terbesar bagi kami. Lihatlah pengalaman nyata ibu-ibu yang mempercayakan momen kelahiran mereka di Mutiara Bunda.
+                </p>
+                <!-- Decorative element -->
+                <div class="text-5xl font-serif text-clinic-100">"</div>
             </div>
-
-            <!-- Review Summary -->
-            <div class="row mt-5">
-                <div class="col-lg-8 mx-auto">
-                    <div class="bg-light p-4 rounded-4 text-center">
-                        <div class="row">
-                            <div class="col-md-3">
-                                <h2 class="text-primary mb-1">{{ number_format($averageRating ?? 5, 1) }}</h2>
-                                <div class="text-warning mb-2">
-                                    @for($i = 1; $i <= 5; $i++)
-                                        @if($i <= floor($averageRating ?? 5))
-                                            <i class="bi bi-star-fill"></i>
-                                        @elseif($i <= ($averageRating ?? 5))
-                                            <i class="bi bi-star-half"></i>
-                                        @else
-                                            <i class="bi bi-star"></i>
-                                        @endif
-                                    @endfor
-                                </div>
-                                <small class="text-muted">Rating Rata-rata</small>
+            
+            <div class="w-full lg:w-2/3">
+                @if($testimonials && $testimonials->count() > 0)
+                <!-- Custom elegant grid configuration -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    @foreach($testimonials->take(4) as $index => $testimonial)
+                    <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.05)] hover:shadow-xl hover:border-clinic-teal/20 transition-all duration-300 {{ $index % 2 != 0 ? 'md:mt-12' : '' }}">
+                        <div class="flex text-clinic-orange text-xs mb-5">
+                            @for($i=1; $i<=5; $i++)
+                                <i class="{{ $i <= $testimonial->rating ? 'fas' : 'far' }} fa-star mr-1"></i>
+                            @endfor
+                        </div>
+                        <p class="font-serif text-clinic-charcoal text-lg mb-8 leading-relaxed italic">
+                            "{{ $testimonial->review }}"
+                        </p>
+                        <div class="flex items-center gap-4 mt-auto">
+                            <!-- Avatar using initials -->
+                            <div class="w-12 h-12 rounded-full bg-clinic-sand border border-clinic-teal/20 text-clinic-tealDark flex items-center justify-center font-bold text-lg font-serif">
+                                {{ strtoupper(substr($testimonial->name, 0, 1)) }}
                             </div>
-                            <div class="col-md-3">
-                                <h3 class="text-success mb-1">{{ round((($averageRating ?? 5) / 5) * 100) }}%</h3>
-                                <small class="text-muted">Kepuasan Pasien</small>
-                            </div>
-                            <div class="col-md-3">
-                                <h3 class="text-info mb-1">{{ $totalTestimonials ?? 0 }}+</h3>
-                                <small class="text-muted">Ulasan Positif</small>
-                            </div>
-                            <div class="col-md-3">
-                                <h3 class="text-warning mb-1">24/7</h3>
-                                <small class="text-muted">Layanan Tersedia</small>
+                            <div>
+                                <h4 class="font-bold text-clinic-charcoal text-sm tracking-wide">{{ $testimonial->name }}</h4>
+                                <span class="text-xs text-slate-500 font-medium">Pasien Klinik</span>
                             </div>
                         </div>
                     </div>
+                    @endforeach
                 </div>
+                @else
+                <div class="flex items-center justify-center h-full min-h-[300px] bg-slate-50 rounded-3xl border border-dashed border-slate-300">
+                    <p class="text-slate-500 font-light">Kisah pasien akan ditampilkan di sini.</p>
+                </div>
+                @endif
             </div>
-        @else
-            <!-- Empty State -->
-            <div class="text-center py-5">
-                <i class="bi bi-chat-quote text-muted" style="font-size: 4rem;"></i>
-                <p class="text-muted mt-3">Belum ada testimonial dari pasien.</p>
-            </div>
-        @endif
-
-        <!-- CTA for Reviews -->
-        <div class="text-center mt-4">
-            <p class="mb-3">Pernah berkunjung ke BPM kami?</p>
-            <a href="#kontak" class="btn btn-custom-outline-secondary">
-                <i class="bi bi-star me-2"></i>Berikan Ulasan Anda
-            </a>
+            
         </div>
+        
     </div>
 </section>

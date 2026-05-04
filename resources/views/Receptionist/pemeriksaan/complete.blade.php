@@ -146,6 +146,10 @@
                             <p>{{ $visit->pregnancyRecord->kunjungan_ke ?? '-' }}</p>
                         </div>
                         <div>
+                            <label>GPA</label>
+                            <p>{{ $visit->pregnancyRecord->gpa ?? '-' }}</p>
+                        </div>
+                        <div>
                             <label>HPHT</label>
                             <p>{{ $visit->pregnancyRecord->hpht ? \Carbon\Carbon::parse($visit->pregnancyRecord->hpht)->format('d/m/Y') : '-' }}</p>
                         </div>
@@ -266,52 +270,7 @@
                         </h6>
 
                         <div class="row">
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="hpht" class="font-weight-bold">HPHT</label>
-                                    <input
-                                        type="date"
-                                        name="hpht"
-                                        id="hpht"
-                                        class="form-control @error('hpht') is-invalid @enderror"
-                                        value="{{ old('hpht', optional($visit->pregnancyRecord?->hpht)->format('Y-m-d')) }}">
-                                    @error('hpht')
-                                        <span class="invalid-feedback">{{ $message }}</span>
-                                    @enderror
-                                </div>
-                            </div>
 
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="usia_kehamilan" class="font-weight-bold">Usia Kehamilan (minggu)</label>
-                                    <input
-                                        type="text"
-                                        name="usia_kehamilan"
-                                        id="usia_kehamilan"
-                                        class="form-control @error('usia_kehamilan') is-invalid @enderror"
-                                        placeholder="Contoh: 24 atau -"
-                                        value="{{ old('usia_kehamilan', $visit->pregnancyRecord->usia_kehamilan ?? '') }}">
-                                    @error('usia_kehamilan')
-                                        <span class="invalid-feedback">{{ $message }}</span>
-                                    @enderror
-                                </div>
-                            </div>
-
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="lila" class="font-weight-bold">LILA (cm)</label>
-                                    <input
-                                        type="text"
-                                        name="lila"
-                                        id="lila"
-                                        class="form-control @error('lila') is-invalid @enderror"
-                                        placeholder="Contoh: 24.5 atau -"
-                                        value="{{ old('lila', $visit->pregnancyRecord->lila ?? '') }}">
-                                    @error('lila')
-                                        <span class="invalid-feedback">{{ $message }}</span>
-                                    @enderror
-                                </div>
-                            </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -442,7 +401,7 @@
         <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-outline-secondary px-4">
             <x-heroicon name="x-mark" class="w-4 h-4 inline-block" /> Batal
         </a>
-        <button type="submit" class="btn btn-primary px-4" id="submit-btn">
+        <button type="submit" class="btn btn-theme-primary px-4" id="submit-btn">
             <x-heroicon name="check" class="w-4 h-4 inline-block" /> Simpan Data Pemeriksaan
         </button>
     </div>
@@ -454,8 +413,8 @@
 @push('css')
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <style>
-    .text-gray-900 { color: #111827; }
-    .text-gray-400 { color: #9ca3af; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827); }
+    .text-gray-400 { color: var(--mb-gray-400, #9ca3af); }
     .w-4 { width: 1rem; }
     .h-4 { height: 1rem; }
     .w-5 { width: 1.25rem; }
@@ -478,15 +437,15 @@
     }
 
     .status-pending {
-        background: #eff6ff;
-        color: #1d4ed8;
-        border-color: #bfdbfe;
+        background: var(--mb-primary-soft, #e6f4f2);
+        color: var(--mb-primary-dark, #0f665e);
+        border-color: var(--mb-primary-border-soft, #9fd6cf);
     }
 
     .status-id {
-        background: #f9fafb;
-        color: #374151;
-        border-color: #e5e7eb;
+        background: var(--mb-gray-50, #f9fafb);
+        color: var(--mb-gray-700, #374151);
+        border-color: var(--mb-gray-200, #e5e7eb);
     }
 
     .workflow-steps {
@@ -501,7 +460,7 @@
         font-size: 12px;
         font-weight: 600;
         background: #f3f4f6;
-        color: #6b7280;
+        color: var(--mb-gray-500, #6b7280);
     }
 
     .step-item.is-done {
@@ -511,7 +470,7 @@
 
     .step-item.is-active {
         background: #dbeafe;
-        color: #1d4ed8;
+        color: var(--mb-primary-dark, #0f665e);
     }
 
     .summary-grid {
@@ -525,14 +484,14 @@
         text-transform: uppercase;
         letter-spacing: .5px;
         margin: 0;
-        color: #6b7280;
+        color: var(--mb-gray-500, #6b7280);
         font-weight: 700;
     }
 
     .summary-grid p {
         margin: .2rem 0 0;
         font-weight: 600;
-        color: #111827;
+        color: var(--mb-gray-900, #111827);
     }
 
     .vital-grid {
@@ -543,7 +502,7 @@
 
     .vital-item {
         background: #f8fafc;
-        border: 1px solid #e5e7eb;
+        border: 1px solid var(--mb-gray-200, #e5e7eb);
         border-radius: .5rem;
         padding: .6rem .7rem;
     }
@@ -553,47 +512,47 @@
         text-transform: uppercase;
         font-size: 10px;
         letter-spacing: .5px;
-        color: #6b7280;
+        color: var(--mb-gray-500, #6b7280);
         font-weight: 700;
     }
 
     .vital-item strong {
         font-size: 1rem;
-        color: #111827;
+        color: var(--mb-gray-900, #111827);
     }
 
     .metric-unit {
         display: block;
         font-size: 12px;
-        color: #6b7280;
+        color: var(--mb-gray-500, #6b7280);
     }
 
     .readonly-box {
         background: #f3f4f6;
-        border: 1px solid #e5e7eb;
+        border: 1px solid var(--mb-gray-200, #e5e7eb);
         border-radius: .35rem;
         padding: .7rem .8rem;
-        color: #1f2937;
+        color: var(--mb-gray-800, #1f2937);
         min-height: 46px;
     }
 
     .anc-panel {
-        background: #eff6ff;
-        border-left: 4px solid #2563eb;
+        background: var(--mb-primary-soft, #e6f4f2);
+        border-left: 4px solid var(--mb-primary, #147d73);
         border-radius: .4rem;
         padding: .9rem;
     }
 
     .obat-item {
-        background: #f9fafb;
-        border: 1px solid #e5e7eb;
-        border-left: 4px solid #2563eb;
+        background: var(--mb-gray-50, #f9fafb);
+        border: 1px solid var(--mb-gray-200, #e5e7eb);
+        border-left: 4px solid var(--mb-primary, #147d73);
         border-radius: .4rem;
         padding: .65rem;
     }
 
     .badge-soft-danger {
-        background: #fef2f2;
+        background: var(--mb-danger-soft, #fef2f2);
         color: #b91c1c;
     }
 
@@ -603,8 +562,8 @@
     }
 
     .badge-soft-primary {
-        background: #eff6ff;
-        color: #1d4ed8;
+        background: var(--mb-primary-soft, #e6f4f2);
+        color: var(--mb-primary-dark, #0f665e);
     }
 
     .badge-soft-info {
@@ -628,7 +587,7 @@
         bottom: 0;
         z-index: 20;
         background: rgba(255, 255, 255, .96);
-        border: 1px solid #e5e7eb;
+        border: 1px solid var(--mb-gray-200, #e5e7eb);
         border-radius: .6rem;
         padding: .65rem;
         margin-top: .5rem;

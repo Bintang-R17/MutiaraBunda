@@ -7,7 +7,7 @@
                     <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Growth Rate</span>
                     <x-heroicon name="chart-bar" class="w-5 h-5 text-gray-400" />
                 </div>
-                <h2 class="mb-1 font-weight-bold" style="font-size: 2rem; color: {{ $growthRate >= 0 ? '#10b981' : '#ef4444' }};">
+                <h2 class="mb-1 font-weight-bold" style="font-size: 2rem; color: {{ $growthRate >= 0 ? 'var(--mb-success, #10b981)' : 'var(--mb-danger, #ef4444)' }};">
                     {{ $growthRate > 0 ? '+' : '' }}{{ $growthRate }}%
                 </h2>
                 <p class="text-muted small mb-0">
@@ -58,7 +58,7 @@
                     <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Churn Risk</span>
                     <x-heroicon name="exclamation-triangle" class="w-5 h-5 text-gray-400" />
                 </div>
-                <h2 class="mb-1 font-weight-bold" style="font-size: 2rem; color: {{ $churnRiskCount > 0 ? '#ef4444' : '#10b981' }};">
+                <h2 class="mb-1 font-weight-bold" style="font-size: 2rem; color: {{ $churnRiskCount > 0 ? 'var(--mb-danger, #ef4444)' : 'var(--mb-success, #10b981)' }};">
                     {{ $churnRiskCount }}
                 </h2>
                 <p class="text-muted small mb-0">

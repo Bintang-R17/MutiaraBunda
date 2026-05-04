@@ -136,7 +136,7 @@
 .hover-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
-    border-color: #2563eb;
+    border-color: var(--mb-primary, #147d73);
 }
 </style>
 @stop

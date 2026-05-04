@@ -146,8 +146,8 @@
             @endforeach
             @if($group['items']->count() > 1)
                 <tr style="background-color: #fffbeb; font-weight: bold;">
-                    <td colspan="18" class="border text-right" style="border-top: 2px solid #f59e0b;">Subtotal {{ $group['items']->first()->pasien->nama ?? '' }} ({{ $group['items']->count() }} kunjungan)</td>
-                    <td class="border text-right" style="border-top: 2px solid #f59e0b;">{{ $group['subtotal'] }}</td>
+                    <td colspan="18" class="border text-right" style="border-top: 2px solid var(--mb-warning, #f59e0b);">Subtotal {{ $group['items']->first()->pasien->nama ?? '' }} ({{ $group['items']->count() }} kunjungan)</td>
+                    <td class="border text-right" style="border-top: 2px solid var(--mb-warning, #f59e0b);">{{ $group['subtotal'] }}</td>
                 </tr>
             @endif
             @endforeach

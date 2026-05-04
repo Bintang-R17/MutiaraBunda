@@ -24,8 +24,8 @@
         <div class="card border-0 shadow-sm h-100">
             <div class="card-body p-4">
                 <div class="d-flex align-items-center mb-4">
-                    <div class="icon-box bg-primary-light rounded-lg p-3 mr-3">
-                        <i class="fas fa-layer-group text-primary fa-2x"></i>
+                    <div class="icon-box bg-theme-primary-light rounded-lg p-3 mr-3">
+                        <i class="fas fa-layer-group text-theme-primary fa-2x"></i>
                     </div>
                     <div>
                         <h4 class="font-weight-bold text-gray-900 mb-1">Laporan Pemeriksaan</h4>
@@ -43,7 +43,7 @@
                     <div class="small text-muted"><i class="fas fa-check text-success mr-2"></i> Export Excel Siap Pendataan</div>
                 </div>
 
-                <a href="{{ route('administrasi.laporan.comprehensive') }}" class="btn btn-primary btn-block py-2 font-weight-bold">
+                <a href="{{ route('administrasi.laporan.comprehensive') }}" class="btn btn-theme-primary btn-block py-2 font-weight-bold">
                     <i class="fas fa-table mr-2"></i> BUKA LAPORAN PEMERIKSAAN
                 </a>
             </div>
@@ -87,11 +87,11 @@
 @push('css')
 <style>
     /* Consistent UI Design System */
-    .bg-primary-light { background-color: #eff6ff; }
-    .bg-success-light { background-color: #f0fdf4; }
+    .bg-theme-primary-light { background-color: var(--mb-primary-soft, #e6f4f2); }
+    .bg-success-light { background-color: var(--mb-success-soft, #f0fdf4); }
     
-    .text-gray-900 { color: #111827 !important; }
-    .text-muted { color: #6b7280 !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
+    .text-muted { color: var(--mb-gray-500, #6b7280) !important; }
     
     .card {
         border-radius: 0.75rem;
@@ -103,15 +103,15 @@
         box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05) !important;
     }
     
-    .btn-primary {
-        background-color: #2563eb;
-        border-color: #2563eb;
+    .btn-theme-primary {
+        background-color: var(--mb-primary, #147d73);
+        border-color: var(--mb-primary, #147d73);
         border-radius: 0.5rem;
     }
     
     .btn-success {
-        background-color: #10b981;
-        border-color: #10b981;
+        background-color: var(--mb-success, #10b981);
+        border-color: var(--mb-success, #10b981);
         border-radius: 0.5rem;
     }
     

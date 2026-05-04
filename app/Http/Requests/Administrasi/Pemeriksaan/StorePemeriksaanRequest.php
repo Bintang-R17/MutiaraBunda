@@ -24,6 +24,10 @@ class StorePemeriksaanRequest extends FormRequest
             'nama_pemeriksa' => 'required|string|max:100|min:3',
 
             'hpht' => ['nullable', 'date'],
+            'hpl' => ['nullable', 'date'],
+            'g_preg' => 'nullable|integer|min:0',
+            'p_preg' => 'nullable|integer|min:0',
+            'a_preg' => 'nullable|integer|min:0',
             'usia_kehamilan' => ['nullable', 'regex:/^(\-|\d+)$/'],
             'lila' => ['nullable', 'regex:/^(\-|\d+(\.\d+)?)$/'],
             'tinggi_fundus' => ['nullable', 'regex:/^(\-|\d+(\.\d+)?)$/'],

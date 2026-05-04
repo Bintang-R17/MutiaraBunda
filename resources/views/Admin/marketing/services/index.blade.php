@@ -89,7 +89,7 @@
             </div>
             @if($services->hasPages())
             <div class="card-footer clearfix">
-                {{ $services->links() }}
+                {{ $services->links('vendor.pagination.compact-four') }}
             </div>
             @endif
         </div>

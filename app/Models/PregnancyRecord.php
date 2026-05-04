@@ -10,6 +10,7 @@ class PregnancyRecord extends Model
     protected $fillable = [
         'visit_id',
         'kunjungan_ke',
+        'gpa',
         'hpht',
         'hpl',
         'usia_kehamilan',

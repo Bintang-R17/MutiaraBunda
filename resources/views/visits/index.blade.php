@@ -152,7 +152,7 @@
     </div>
     @if($visits->hasPages())
     <div class="card-footer">
-        {{ $visits->appends(request()->query())->links() }}
+        {{ $visits->appends(request()->query())->links('vendor.pagination.compact-four') }}
     </div>
     @endif
 </div>

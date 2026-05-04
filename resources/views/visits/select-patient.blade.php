@@ -77,7 +77,7 @@
     </div>
     @if($patients->hasPages())
     <div class="card-footer">
-        {{ $patients->links() }}
+        {{ $patients->links('vendor.pagination.compact-four') }}
     </div>
     @endif
 </div>

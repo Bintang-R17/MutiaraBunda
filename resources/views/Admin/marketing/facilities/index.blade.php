@@ -96,7 +96,7 @@
         </div>
     </div>
     <div class="card-footer">
-        {{ $facilities->links() }}
+        {{ $facilities->links('vendor.pagination.compact-four') }}
     </div>
 </div>
 @stop

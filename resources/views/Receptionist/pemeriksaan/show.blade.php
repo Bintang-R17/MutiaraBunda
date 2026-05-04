@@ -13,7 +13,7 @@
             <x-heroicon name="arrow-left" class="w-4 h-4 inline-block" /> Kembali
         </a>
         @if($pemeriksaan->status === 'pending')
-        <a href="{{ route('administrasi.pemeriksaan.edit', $pemeriksaan->id_pemeriksaan) }}" class="btn btn-primary btn-sm">
+        <a href="{{ route('administrasi.pemeriksaan.edit', $pemeriksaan->id_pemeriksaan) }}" class="btn btn-theme-primary btn-sm">
             <x-heroicon name="pencil" class="w-4 h-4 inline-block" /> Lengkapi Data
         </a>
         @endif
@@ -40,7 +40,7 @@
                 <label class="text-muted small mb-1">Jenis Kelamin</label>
                 <p class="mb-0">
                     @if($pemeriksaan->pasien)
-                        <span class="badge" style="background-color: {{ $pemeriksaan->pasien->jenis_kelamin == 'L' ? '#eff6ff' : '#fef2f2' }}; color: {{ $pemeriksaan->pasien->jenis_kelamin == 'L' ? '#2563eb' : '#ef4444' }};">
+                        <span class="badge" style="background-color: {{ $pemeriksaan->pasien->jenis_kelamin == 'L' ? 'var(--mb-primary-soft, #e6f4f2)' : 'var(--mb-danger-soft, #fef2f2)' }}; color: {{ $pemeriksaan->pasien->jenis_kelamin == 'L' ? 'var(--mb-primary, #147d73)' : 'var(--mb-danger, #ef4444)' }};">
                             {{ $pemeriksaan->pasien->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}
                         </span>
                     @else
@@ -81,7 +81,7 @@
                     <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Tensi</span>
                     <x-heroicon name="heart" class="w-5 h-5 text-gray-400" />
                 </div>
-                <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ !empty($pemeriksaan->tensi) ? '#111827' : '#9ca3af' }};">
+                <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ !empty($pemeriksaan->tensi) ? 'var(--mb-gray-900, #111827)' : 'var(--mb-gray-400, #9ca3af)' }};">
                     {{ $pemeriksaan->tensi ?? 'N/A' }}
                 </h2>
                 <p class="text-muted small mb-0">mmHg</p>
@@ -95,7 +95,7 @@
                     <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Suhu</span>
                     <x-heroicon name="fire" class="w-5 h-5 text-gray-400" />
                 </div>
-                <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ $pemeriksaan->suhu >= 38 ? '#ef4444' : '#111827' }};">
+                <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ $pemeriksaan->suhu >= 38 ? 'var(--mb-danger, #ef4444)' : 'var(--mb-gray-900, #111827)' }};">
                     {{ $pemeriksaan->suhu ?? 'N/A' }}
                 </h2>
                 <p class="text-muted small mb-0">°C</p>
@@ -109,7 +109,7 @@
                     <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Tinggi</span>
                     <x-heroicon name="arrow-trending-up" class="w-5 h-5 text-gray-400" />
                 </div>
-                <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ !empty($pemeriksaan->tinggi_badan) ? '#111827' : '#9ca3af' }};">
+                <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ !empty($pemeriksaan->tinggi_badan) ? 'var(--mb-gray-900, #111827)' : 'var(--mb-gray-400, #9ca3af)' }};">
                     {{ $pemeriksaan->tinggi_badan ?? 'N/A' }}
                 </h2>
                 <p class="text-muted small mb-0">cm</p>
@@ -123,7 +123,7 @@
                     <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Berat</span>
                     <x-heroicon name="scale" class="w-5 h-5 text-gray-400" />
                 </div>
-                <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ !empty($pemeriksaan->berat_badan) ? '#111827' : '#9ca3af' }};">
+                <h2 class="mb-0 font-weight-bold" style="font-size: 1.5rem; color: {{ !empty($pemeriksaan->berat_badan) ? 'var(--mb-gray-900, #111827)' : 'var(--mb-gray-400, #9ca3af)' }};">
                     {{ $pemeriksaan->berat_badan ?? 'N/A' }}
                 </h2>
                 <p class="text-muted small mb-0">kg</p>
@@ -160,7 +160,7 @@
                             <x-heroicon name="check-circle" class="w-4 h-4 inline-block" /> Completed
                         </span>
                     @else
-                        <span class="badge" style="background-color: #f3f4f6; color: #374151; font-weight: 500; padding: 0.5rem 1rem;">
+                        <span class="badge" style="background-color: var(--mb-gray-100, #f3f4f6); color: var(--mb-gray-700, #374151); font-weight: 500; padding: 0.5rem 1rem;">
                             <x-heroicon name="clock" class="w-4 h-4 inline-block" /> Pending
                         </span>
                     @endif
@@ -168,7 +168,7 @@
             </div>
             <div class="col-md-6 mb-3">
                 <label class="text-muted small mb-1">Total Biaya</label>
-                <p class="mb-0 font-weight-bold" style="font-size: 1.25rem; color: #2563eb;">
+                <p class="mb-0 font-weight-bold" style="font-size: 1.25rem; color: var(--mb-primary, #147d73);">
                     Rp {{ number_format($pemeriksaan->total_harga ?? 0, 0, ',', '.') }}
                 </p>
             </div>
@@ -243,7 +243,7 @@
     @elseif($visit->jenis_kunjungan === 'anak')
         {{-- DATA PEMERIKSAAN ANAK --}}
         <div class="card border-0 shadow-sm mb-4">
-            <div class="card-header bg-primary text-white">
+            <div class="card-header bg-theme-primary text-white">
                 <h3 class="card-title font-weight-semibold mb-0">
                     <x-heroicon name="user" class="w-5 h-5 inline-block" /> Data Pemeriksaan Anak
                 </h3>
@@ -270,7 +270,7 @@
                     @if($visitRecord->suhu_tubuh)
                     <div class="col-md-4 mb-3">
                         <label class="text-muted small mb-1">Suhu Tubuh</label>
-                        <p class="mb-0 font-weight-bold" style="font-size: 1.25rem; color: {{ $visitRecord->isDemam() ? '#ef4444' : '#111827' }};">
+                        <p class="mb-0 font-weight-bold" style="font-size: 1.25rem; color: {{ $visitRecord->isDemam() ? 'var(--mb-danger, #ef4444)' : 'var(--mb-gray-900, #111827)' }};">
                             {{ $visitRecord->suhu_tubuh }}°C
                             @if($visitRecord->isDemam())
                                 <span class="badge badge-warning">Demam</span>
@@ -396,7 +396,7 @@
     .mb-2 { margin-bottom: 0.5rem; }
     
     /* Color System */
-    .text-gray-900 { color: #111827 !important; }
-    .text-gray-400 { color: #9ca3af !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
+    .text-gray-400 { color: var(--mb-gray-400, #9ca3af) !important; }
 </style>
 @endpush

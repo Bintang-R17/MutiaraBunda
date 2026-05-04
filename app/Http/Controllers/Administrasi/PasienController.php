@@ -13,16 +13,120 @@ class PasienController extends Controller
     // Tampilkan semua data
     public function index(request $request)
     {
-        $query = pasien::query();
+        $query = Pasien::query();
 
-    if ($request->has('search')) {
-        $query->where('nama', 'like', '%' . $request->search . '%');
-    }
+        if ($request->filled('search')) {
+            $search = trim($request->search);
 
-    // Urutkan dari yang terbaru (ID terbesar di atas)
-    $pasien = $query->orderBy('id', 'desc')->paginate(10);
+            $query->where(function ($q) use ($search) {
+                $q->where('nama', 'like', '%' . $search . '%')
+                    ->orWhere('nama_kk', 'like', '%' . $search . '%')
+                    ->orWhere('alamat', 'like', '%' . $search . '%')
+                    ->orWhere('dukuh', 'like', '%' . $search . '%')
+                    ->orWhere('desa', 'like', '%' . $search . '%')
+                    ->orWhere('kecamatan', 'like', '%' . $search . '%')
+                    ->orWhere('kabupaten', 'like', '%' . $search . '%')
+                    ->orWhere('no_telp', 'like', '%' . $search . '%');
 
-    return view('Receptionist.pasien.index', compact('pasien'));
+                if (is_numeric($search)) {
+                    $q->orWhere('id', (int) $search);
+                }
+            });
+        }
+
+        if ($request->filled('jenis_kelamin') && in_array($request->jenis_kelamin, ['L', 'P'], true)) {
+            $query->where('jenis_kelamin', $request->jenis_kelamin);
+        }
+
+        if ($request->filled('rentang_umur')) {
+            switch ($request->rentang_umur) {
+                case 'balita':
+                    $query->whereDate('tanggal_lahir', '>=', now()->subYears(5)->toDateString());
+                    break;
+                case 'anak':
+                    $query->whereDate('tanggal_lahir', '>=', now()->subYears(18)->toDateString())
+                        ->whereDate('tanggal_lahir', '<', now()->subYears(5)->toDateString());
+                    break;
+                case 'dewasa':
+                    $query->whereDate('tanggal_lahir', '>=', now()->subYears(60)->toDateString())
+                        ->whereDate('tanggal_lahir', '<', now()->subYears(18)->toDateString());
+                    break;
+                case 'lansia':
+                    $query->whereDate('tanggal_lahir', '<', now()->subYears(60)->toDateString());
+                    break;
+            }
+        }
+
+        if ($request->filled('desa')) {
+            $query->where('desa', 'like', '%' . trim($request->desa) . '%');
+        }
+
+        if ($request->filled('kecamatan')) {
+            $query->where('kecamatan', 'like', '%' . trim($request->kecamatan) . '%');
+        }
+
+        if ($request->filled('tanggal_daftar_mulai')) {
+            $query->whereDate('created_at', '>=', $request->tanggal_daftar_mulai);
+        }
+
+        if ($request->filled('tanggal_daftar_selesai')) {
+            $query->whereDate('created_at', '<=', $request->tanggal_daftar_selesai);
+        }
+
+        $sort = $request->input('sort', 'terbaru');
+        switch ($sort) {
+            case 'nama_asc':
+                $query->orderBy('nama', 'asc');
+                break;
+            case 'nama_desc':
+                $query->orderBy('nama', 'desc');
+                break;
+            case 'terlama':
+                $query->orderBy('id', 'asc');
+                break;
+            case 'terbaru':
+            default:
+                $query->orderBy('id', 'desc');
+                break;
+        }
+
+        $filteredQuery = clone $query;
+        $filteredTotal = (clone $filteredQuery)->count();
+        $filteredLaki = (clone $filteredQuery)->where('jenis_kelamin', 'L')->count();
+        $filteredPerempuan = (clone $filteredQuery)->where('jenis_kelamin', 'P')->count();
+
+        $pasienBaruBulanIni = Pasien::whereYear('created_at', now()->year)
+            ->whereMonth('created_at', now()->month)
+            ->count();
+
+        $usiaBalita = (clone $filteredQuery)
+            ->whereDate('tanggal_lahir', '>=', now()->subYears(5)->toDateString())
+            ->count();
+        $usiaAnak = (clone $filteredQuery)
+            ->whereDate('tanggal_lahir', '>=', now()->subYears(18)->toDateString())
+            ->whereDate('tanggal_lahir', '<', now()->subYears(5)->toDateString())
+            ->count();
+        $usiaDewasa = (clone $filteredQuery)
+            ->whereDate('tanggal_lahir', '>=', now()->subYears(60)->toDateString())
+            ->whereDate('tanggal_lahir', '<', now()->subYears(18)->toDateString())
+            ->count();
+        $usiaLansia = (clone $filteredQuery)
+            ->whereDate('tanggal_lahir', '<', now()->subYears(60)->toDateString())
+            ->count();
+
+        $pasien = $query->paginate(10)->appends($request->query());
+
+        return view('Receptionist.pasien.index', compact(
+            'pasien',
+            'filteredTotal',
+            'filteredLaki',
+            'filteredPerempuan',
+            'pasienBaruBulanIni',
+            'usiaBalita',
+            'usiaAnak',
+            'usiaDewasa',
+            'usiaLansia'
+        ));
     }
 
     // Form tambah
@@ -118,12 +222,22 @@ class PasienController extends Controller
     public function searchAjax(Request $request)
     {
         $term = $request->input('term', '', );
-        
-        $pasien = Pasien::where('nama', 'LIKE', '%' . $term . '%')
-                        ->orWhere('alamat', 'LIKE', '%' . $term . '%')
-                        ->orWhere('no_telp', 'LIKE', '%' . $term . '%')
-                        ->limit(10)
-                        ->get(['id', 'nama', 'alamat', 'no_telp', 'tanggal_lahir']);
+
+        $pasien = Pasien::query()
+            ->when($request->filled('jenis_kelamin') && in_array($request->jenis_kelamin, ['L', 'P'], true), function ($q) use ($request) {
+                $q->where('jenis_kelamin', $request->jenis_kelamin);
+            })
+            ->where(function ($q) use ($term) {
+                $q->where('nama', 'LIKE', '%' . $term . '%')
+                    ->orWhere('alamat', 'LIKE', '%' . $term . '%')
+                    ->orWhere('no_telp', 'LIKE', '%' . $term . '%');
+
+                if (is_numeric($term)) {
+                    $q->orWhere('id', (int) $term);
+                }
+            })
+            ->limit(10)
+            ->get(['id', 'nama', 'alamat', 'no_telp', 'tanggal_lahir', 'jenis_kelamin']);
         
         return response()->json($pasien);
     }

@@ -100,7 +100,7 @@
         </div>
     </div>
     <div class="card-footer">
-        {{ $contactSections->links() }}
+        {{ $contactSections->links('vendor.pagination.compact-four') }}
     </div>
 </div>
 @stop

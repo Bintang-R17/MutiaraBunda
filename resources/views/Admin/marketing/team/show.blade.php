@@ -70,7 +70,22 @@
                             </tr>
                             <tr>
                                 <th>Jadwal Praktik</th>
-                                <td>{{ $team->schedule ?? '-' }}</td>
+                                <td>
+                                    @if($team->schedule_entries && count($team->schedule_entries) > 0)
+                                        <ul class="mb-0 pl-3">
+                                            @foreach($team->schedule_entries as $schedule)
+                                                <li>
+                                                    {{ $schedule['day'] ?? ($schedule['label'] ?? '-') }}
+                                                    @if(!empty($schedule['start']) && !empty($schedule['end']))
+                                                        : {{ $schedule['start'] }} - {{ $schedule['end'] }}
+                                                    @endif
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    @else
+                                        -
+                                    @endif
+                                </td>
                             </tr>
                             <tr>
                                 <th>Deskripsi</th>

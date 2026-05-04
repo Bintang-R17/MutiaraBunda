@@ -35,7 +35,7 @@
                 <div style="height: 250px;">
                     <canvas id="chartVisitFrequency"></canvas>
                 </div>
-                <div class="mt-3 p-3 rounded" style="background-color: #f9fafb; border-left: 3px solid #10b981;">
+                <div class="mt-3 p-3 rounded" style="background-color: var(--mb-gray-50, #f9fafb); border-left: 3px solid var(--mb-success, #10b981);">
                     <small class="text-muted font-weight-medium d-block mb-2">
                         <x-heroicon name="star" class="w-4 h-4 inline-block text-gray-400" /> Loyalty Insight
                     </small>

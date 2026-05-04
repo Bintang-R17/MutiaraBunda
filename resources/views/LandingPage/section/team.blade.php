@@ -1,180 +1,62 @@
-{{-- resources/views/sections/team.blade.php --}}
-<section id="bidan" class="py-5">
-    <div class="container py-5">
-        <h2 class="text-center section-title">Tim Bidan Profesional</h2>
-        <div class="row g-4">
-            @php
-            // Fallback hardcoded data jika database belum ada
-            if (!isset($teams) || $teams->count() == 0) {
-                $doctors = [
-                    [
-                        'photo' => 'bidan/erni-puji-estri.jpg',
-                        'name' => 'Erni Puji Estri',
-                        'speciality' => 'Bidan',
-                        'experience' => '10',
-                        'description' => 'Spesialis dalam penanganan penyakit umum dengan pengalaman lebih dari 10 tahun.',
-                        'schedule' => 'Senin - Sabtu',
-                        'education' => 'S1 Kebidanan'
-                    ],
-                    [
-                        'photo' => 'bidan/sri-wahyuni.jpg',
-                        'name' => 'Bidan Sri Wahyuni',
-                        'speciality' => 'Bidan',
-                        'experience' => '15',
-                        'description' => 'Berpengalaman dalam kesehatan ibu dan anak, serta KB.',
-                        'schedule' => 'Selasa, Kamis, Sabtu',
-                        'education' => 'D3 Kebidanan'
-                    ],
-                    [
-                        'photo' => 'bidan/dewi-sartika.jpg',
-                        'name' => 'Bidan Dewi Sartika',
-                        'speciality' => 'Bidan',
-                        'experience' => '12',
-                        'description' => 'Ahli dalam persalinan normal dan perawatan ibu hamil.',
-                        'schedule' => 'Senin - Jumat',
-                        'education' => 'D3 Kebidanan'
-                    ],
-                    [
-                        'photo' => 'bidan/dian-pertiwi.jpg',
-                        'name' => 'Bidan Dian Pertiwi',
-                        'speciality' => 'Bidan',
-                        'experience' => '8',
-                        'description' => 'Berpengalaman dalam KB, KIA, dan kesehatan reproduksi.',
-                        'schedule' => 'Senin, Rabu, Jumat',
-                        'education' => 'D4 Kebidanan'
-                    ]
-                ];
-            } else {
-                // Convert collection to array format untuk consistency
-                $doctors = $teams->map(function($team) {
-                    return [
-                        'photo' => $team->photo ?? 'bidan/default.jpg',
-                        'name' => $team->name,
-                        'speciality' => $team->speciality,
-                        'experience' => $team->experience,
-                        'description' => $team->description,
-                        'schedule' => $team->schedule,
-                        'education' => $team->education
-                    ];
-                })->toArray();
-            }
-            @endphp
+<section id="bidan" class="py-24 bg-clinic-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <span class="text-clinic-orange font-bold tracking-widest uppercase text-sm">Tim Tenaga Medis</span>
+            <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-clinic-charcoal">
+                Profesional & Berdedikasi
+            </h2>
+            <div class="w-24 h-1 bg-clinic-teal mx-auto rounded-full mt-6 mb-6"></div>
+            <p class="text-slate-600 text-lg font-light leading-relaxed">
+                Kesehatan Anda berada di tangan bidan dan perawat tersertifikasi yang berpengalaman melayani ribuan ibu dengan penuh kasih sayang.
+            </p>
+        </div>
 
-            @foreach($doctors as $doctor)
-            <div class="col-lg-3 col-md-6">
-                <div class="card h-100 text-center doctor-card">
-                    <div class="doctor-image-wrapper">
-                        <img src="{{ asset('assets/images/' . $doctor['photo']) }}" 
-                             class="card-img-top doctor-img" 
-                             alt="{{ $doctor['name'] }}"
-                             loading="lazy"
-                             onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name={{ urlencode($doctor['name']) }}&size=300&background=0F766E&color=fff&font-size=0.35';">
-                        <div class="doctor-overlay">
-                            <div class="doctor-info">
-                                <p><i class="bi bi-calendar-week"></i> {{ $doctor['schedule'] }}</p>
-                                <p><i class="bi bi-mortarboard"></i> {{ $doctor['education'] }}</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <div class="doctor-schedule-badge mb-2">
-                            <small style="color: var(--primary-light, #14B8A6);"><i class="bi bi-calendar-week me-1"></i>{{ $doctor['schedule'] }}</small>
-                        </div>
-                        <div class="doctor-edu-badge mb-3">
-                            <small style="color: var(--slate-400, #94A3B8);"><i class="bi bi-mortarboard me-1"></i>{{ $doctor['education'] }}</small>
-                        </div>
-                        <h5 class="card-title">{{ $doctor['name'] }}</h5>
-                        <p class="text-primary fw-bold">{{ $doctor['speciality'] }}</p>
-                        <p class="card-text">{{ $doctor['description'] }}</p>
-                        
-                        <!-- Doctor Actions -->
-                        <div class="doctor-actions mt-3">
-                            <button class="btn btn-custom-outline-secondary btn-sm" 
-                                    data-bs-toggle="modal" 
-                                    data-bs-target="#doctorModal{{ $loop->index }}">
-                                <i class="bi bi-info-circle me-1"></i>Detail
-                            </button>
-                        </div>
+        @if($teams && $teams->count() > 0)
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            @foreach($teams as $team)
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300 border border-slate-100 flex flex-col h-full">
+                <div class="aspect-[4/5] overflow-hidden relative bg-slate-100">
+                    <img src="{{ $team->photo ? asset('storage/' . $team->photo) : 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80' }}" 
+                         alt="{{ $team->name }}" 
+                         class="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-500">
+                    <!-- Experience badge -->
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-clinic-tealDark text-xs font-bold px-3 py-1.5 rounded-full shadow-sm flex items-center gap-1">
+                        <i class="fas fa-medal text-clinic-orange"></i> {{ $team->experience_years }} Thn Pengalaman
                     </div>
                 </div>
-            </div>
-
-            <!-- Doctor Detail Modal -->
-            <div class="modal fade" id="doctorModal{{ $loop->index }}" tabindex="-1">
-                <div class="modal-dialog modal-dialog-centered">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title">{{ $doctor['name'] }}</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                        </div>
-                        <div class="modal-body">
-                            <div class="text-center mb-3">
-                                <img src="{{ asset('assets/images/' . $doctor['photo']) }}" 
-                                     class="rounded-circle mb-3" 
-                                     width="100" height="100" 
-                                     style="object-fit: cover;"
-                                     alt="{{ $doctor['name'] }}">
-                                <h5>{{ $doctor['name'] }}</h5>
-                                <p class="text-primary">{{ $doctor['speciality'] }}</p>
-                            </div>
-                            
-                            <div class="doctor-details">
-                                <div class="row mb-3">
-                                    <div class="col-6">
-                                        <strong>Pendidikan:</strong><br>
-                                        {{ $doctor['education'] }}
+                
+                <div class="p-6 flex-grow flex flex-col">
+                    <h3 class="font-serif text-xl font-bold text-clinic-charcoal mb-1">{{ $team->name }}</h3>
+                    <p class="text-clinic-orange text-sm font-medium mb-4 uppercase tracking-wider text-[11px]">{{ $team->specialization }}</p>
+                    
+                    <!-- Schedule -->
+                    <div class="mt-auto pt-4 border-t border-slate-100 space-y-2">
+                        @if($team->schedule_entries && count($team->schedule_entries) > 0)
+                            @foreach($team->schedule_entries as $schedule)
+                                <div class="flex justify-between items-center text-sm text-slate-500 gap-3">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <i class="far fa-calendar-alt text-clinic-teal"></i>
+                                        <span class="truncate">{{ $schedule['day'] ?? ($schedule['label'] ?? '-') }}</span>
                                     </div>
-                                    <div class="col-6">
-                                        <strong>Pengalaman:</strong><br>
-                                        {{ $doctor['experience'] }} Tahun
-                                    </div>
+                                    <span class="font-medium text-clinic-charcoal whitespace-nowrap">
+                                        {{ !empty($schedule['start']) && !empty($schedule['end']) ? $schedule['start'] . ' - ' . $schedule['end'] : '-' }}
+                                    </span>
                                 </div>
-                                
-                                <div class="mb-3">
-                                    <strong>Jadwal Praktik:</strong><br>
-                                    {{ $doctor['schedule'] }}<br>
-                                    <small class="text-muted">08:00 - 16:00 WIB</small>
-                                </div>
-                                
-                                <div class="mb-3">
-                                    <strong>Deskripsi:</strong><br>
-                                    {{ $doctor['description'] }}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-                            {{-- <a href="{{ route('appointment.create', ['doctor_id' => $loop->index + 1]) }}" 
-                               class="btn btn-custom-secondary">
-                                <i class="bi bi-calendar-plus me-1"></i>Buat Janji Temu
-                            </a> --}}
-                        </div>
+                            @endforeach
+                        @else
+                            <div class="text-sm text-slate-400">Jadwal belum diatur</div>
+                        @endif
                     </div>
                 </div>
             </div>
             @endforeach
         </div>
-        
-        <!-- Call to Action -->
-        <div class="text-center mt-5">
-            <div class="cta-konsultasi">
-                <div class="cta-icon-pulse mb-3">
-                    <i class="bi bi-heart-pulse" style="font-size: 2.5rem; color: var(--primary, #0F766E);"></i>
-                </div>
-                <h4 class="mb-3" style="font-weight: 700; color: var(--slate-900, #0F172A);">Butuh Konsultasi Kebidanan?</h4>
-                <p class="mb-4 mx-auto" style="max-width: 500px; color: var(--slate-600, #475569);">Tim bidan profesional kami siap memberikan pelayanan terbaik untuk kesehatan Anda dan keluarga.</p>
-                <div class="d-flex flex-wrap gap-3 justify-content-center">
-                    <a href="https://wa.me/{{ str_replace(['+', '-', ' '], '', config('app.clinic_phone')) }}" 
-                       target="_blank"
-                       class="btn-cta-primary">
-                        <i class="bi bi-whatsapp me-2"></i>Chat via WhatsApp
-                    </a>
-                    <a href="tel:{{ config('app.clinic_phone') }}" 
-                       class="btn-cta-outline">
-                        <i class="bi bi-telephone me-2"></i>Hubungi Sekarang
-                    </a>
-                </div>
-            </div>
+        @else
+        <div class="text-center py-12 bg-white rounded-2xl shadow-sm border border-slate-100">
+            <p class="text-slate-500">Data tim medis belum ditambahkan.</p>
         </div>
+        @endif
+        
     </div>
 </section>

@@ -9,7 +9,7 @@
         <p class="text-muted mb-0 small">Pastikan data sudah benar sebelum mencetak</p>
     </div>
     <div class="btn-group shadow-sm">
-        <button class="btn btn-primary px-4" onclick="window.print()">
+        <button class="btn btn-theme-primary px-4" onclick="window.print()">
             <i class="fas fa-print mr-1"></i> CETAK DOKUMEN
         </button>
         <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-white border px-4">
@@ -44,7 +44,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-bottom: 2px solid #10b981; 
+        border-bottom: 2px solid var(--mb-success, #10b981); 
         padding-bottom: 5px;
         margin-bottom: 8px;
     }
@@ -106,7 +106,7 @@
         text-align: right;
     }
 
-    .doc-ref strong { color: #2563eb; }
+    .doc-ref strong { color: var(--mb-primary, #147d73); }
 
     /* Info Table Styling */
     .info-table {
@@ -178,7 +178,7 @@
         font-size: 11pt; 
         font-weight: 800;
         color: #2d3748;
-        border-left: 3px solid #10b981;
+        border-left: 3px solid var(--mb-success, #10b981);
         padding-left: 8px;
         margin: 10px 0 5px 0;
     }
@@ -239,8 +239,8 @@
             overflow: hidden;
         }
 
-        .header-kop { border-bottom-color: #10b981 !important; -webkit-print-color-adjust: exact; }
-        .section-header { border-left-color: #10b981 !important; -webkit-print-color-adjust: exact; }
+        .header-kop { border-bottom-color: var(--mb-success, #10b981) !important; -webkit-print-color-adjust: exact; }
+        .section-header { border-left-color: var(--mb-success, #10b981) !important; -webkit-print-color-adjust: exact; }
 
         @page {
             size: 105mm 148mm;
@@ -254,7 +254,7 @@
     <div class="header-kop">
         <div class="clinic-branding">
             <div class="clinic-logo-placeholder no-print">
-                <i class="fas fa-heart-pulse text-primary fa-2x"></i>
+                <i class="fas fa-heart-pulse text-theme-primary fa-2x"></i>
             </div>
             <h1 class="clinic-name">BPM MUTIARA BUNDA</h1>
             <div class="clinic-info">
@@ -332,10 +332,69 @@
 
     <!-- SECTIONS -->
     <div class="section-header">KELUHAN</div>
-    <div class="content-box mb-2" style="height: 25mm;"></div>
+    <div class="content-box mb-2" style="height: 20mm; font-size: 10pt; padding: 6px;">
+        {{ $pemeriksaan->diagnosa }}
+    </div>
 
-    <div class="section-header">RESEP & ANJURAN</div>
-    <div class="content-box" style="height: 30mm;"></div>
+    @if($jenisKunjungan === 'hamil' && $pemeriksaan->visit->pregnancyRecord)
+        <div class="section-header">DATA KEBIDANAN / ANC</div>
+        <div class="content-box mb-2" style="height: auto; font-size: 9pt; padding: 6px; min-height: 25mm;">
+            <table style="width: 100%; margin-bottom: 0;" class="info-table">
+                <tr>
+                    <td class="label-cell" style="width: 25%;">GPA</td>
+                    <td class="value-cell" style="width: 25%;">{{ $pemeriksaan->visit->pregnancyRecord->gpa ?? '-' }}</td>
+                    <td class="label-cell" style="width: 25%;">HPHT</td>
+                    <td class="value-cell" style="width: 25%;">{{ $pemeriksaan->visit->pregnancyRecord->hpht ? \Carbon\Carbon::parse($pemeriksaan->visit->pregnancyRecord->hpht)->format('d M Y') : '-' }}</td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Usia Kehamilan</td>
+                    <td class="value-cell">{{ $pemeriksaan->visit->pregnancyRecord->usia_kehamilan ?? '-' }} mg</td>
+                    <td class="label-cell">HPL</td>
+                    <td class="value-cell">{{ $pemeriksaan->visit->pregnancyRecord->hpl ? \Carbon\Carbon::parse($pemeriksaan->visit->pregnancyRecord->hpl)->format('d M Y') : '-' }}</td>
+                </tr>
+                <tr>
+                    <td class="label-cell">LILA</td>
+                    <td class="value-cell">{{ $pemeriksaan->visit->pregnancyRecord->lila ?? '-' }} cm</td>
+                    <td class="label-cell">Status Gizi</td>
+                    <td class="value-cell">
+                        @if($pemeriksaan->visit->pregnancyRecord->lila && $pemeriksaan->visit->pregnancyRecord->lila < 23.5)
+                            KEK (Kurang)
+                        @else
+                            Normal
+                        @endif
+                    </td>
+                </tr>
+                <tr>
+                    <td class="label-cell">TFU</td>
+                    <td class="value-cell">{{ $pemeriksaan->visit->pregnancyRecord->tinggi_fundus ?? '-' }} cm</td>
+                    <td class="label-cell">DJJ</td>
+                    <td class="value-cell">{{ $pemeriksaan->visit->pregnancyRecord->djj ?? '-' }}</td>
+                </tr>
+            </table>
+            @if($pemeriksaan->visit->pregnancyRecord->tindakan_saran && $pemeriksaan->visit->pregnancyRecord->tindakan_saran !== '-')
+                <div style="margin-top: 5px; border-top: 1px dashed #e2e8f0; padding-top: 4px;">
+                    <strong>Tindakan Medis / Saran: </strong> {{ $pemeriksaan->visit->pregnancyRecord->tindakan_saran }}
+                </div>
+            @endif
+        </div>
+    @endif
+
+    <div class="section-header">TINDAKAN / RESEP OBAT</div>
+    <div class="content-box" style="height: auto; min-height: 25mm; font-size: 10pt; padding: 6px;">
+        @if($pemeriksaan->catatan_medis)
+            <div style="margin-bottom: 5px;">
+                <strong>Instruksi:</strong> {{ $pemeriksaan->catatan_medis }}
+            </div>
+        @endif
+        
+        @if($pemeriksaan->obatPemeriksaan && $pemeriksaan->obatPemeriksaan->count() > 0)
+            <ul style="margin: 5px 0 0 15px; padding: 0;">
+                @foreach($pemeriksaan->obatPemeriksaan as $op)
+                    <li>{{ $op->obat->nama ?? 'Obat' }} ({{ $op->jumlah }} buah)</li>
+                @endforeach
+            </ul>
+        @endif
+    </div>
 
     <!-- SIGNATURE -->
     <div class="print-footer">

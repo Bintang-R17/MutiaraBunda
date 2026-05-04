@@ -8,7 +8,7 @@
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Data Obat</h1>
         <p class="text-muted mb-0 small">Manajemen obat dan harga</p>
     </div>
-    <a href="{{ route('administrasi.obat.create') }}" class="btn btn-primary btn-sm">
+    <a href="{{ route('administrasi.obat.create') }}" class="btn btn-theme-primary btn-sm">
         <x-heroicon name="beaker" class="w-4 h-4 inline-block" /> Tambah Obat
     </a>
 </div>
@@ -61,24 +61,29 @@
                                     <td>{{ $o->nama }}</td>
                                     <td>Rp {{ number_format($o->harga, 0, ',', '.') }}</td>
                                     <td class="text-center">
-                                        <div class="btn-group btn-group-sm" role="group">
+                                        <div class="d-flex justify-content-center align-items-center" style="gap: 0.35rem;">
+                                            <!-- Edit: Amber Tonal Button -->
                                             <a href="{{ route('administrasi.obat.edit', $o->id) }}" 
-                                               class="btn btn-outline-secondary"
+                                               class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
+                                               style="background-color: rgba(245, 158, 11, 0.12); color: #d97706; width: 32px; height: 32px; padding: 0;"
                                                data-toggle="tooltip"
                                                title="Edit">
-                                                <x-heroicon name="pencil" class="w-4 h-4 inline-block" />
+                                                <x-heroicon name="pencil" class="w-4 h-4" />
                                             </a>
+                                            
+                                            <!-- Delete: Red Tonal Button -->
                                             <form action="{{ route('administrasi.obat.destroy', $o->id) }}" 
                                                   method="POST" 
-                                                  style="display:inline;"
+                                                  class="m-0 p-0"
                                                   onsubmit="return confirm('Apakah Anda yakin ingin menghapus obat ini?');">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" 
-                                                        class="btn btn-outline-danger"
+                                                        class="btn btn-sm border-0 d-flex align-items-center justify-content-center shadow-none"
+                                                        style="background-color: rgba(239, 68, 68, 0.12); color: #ef4444; width: 32px; height: 32px; padding: 0;"
                                                         data-toggle="tooltip"
                                                         title="Hapus">
-                                                    <x-heroicon name="trash" class="w-4 h-4 inline-block" />
+                                                    <x-heroicon name="trash" class="w-4 h-4" />
                                                 </button>
                                             </form>
                                         </div>
@@ -98,12 +103,12 @@
                 </div>
                 
                 @if($obat->hasPages())
-                <div class="card-footer" style="background-color: #f9fafb;">
+                <div class="card-footer" style="background-color: var(--mb-gray-50, #f9fafb);">
                     <div class="d-flex justify-content-between align-items-center">
                         <small class="text-muted">
                             {{ $obat->firstItem() }} – {{ $obat->lastItem() }} / {{ $obat->total() }}
                         </small>
-                        {{ $obat->links('pagination::bootstrap-4') }}
+                        {{ $obat->links('vendor.pagination.compact-four') }}
                     </div>
                 </div>
                 @endif
@@ -123,24 +128,24 @@
     .mb-2 { margin-bottom: 0.5rem; }
     
     /* Color System */
-    .text-gray-900 { color: #111827 !important; }
-    .text-gray-400 { color: #9ca3af !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
+    .text-gray-400 { color: var(--mb-gray-400, #9ca3af) !important; }
     
     /* Card Enhancements */
     .card.border-0 { border: none !important; }
     .card.shadow-sm { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important; }
-    .card-header.border-bottom { border-bottom: 1px solid #e5e7eb !important; }
+    .card-header.border-bottom { border-bottom: 1px solid var(--mb-gray-200, #e5e7eb) !important; }
     
     /* Typography */
     .font-weight-medium { font-weight: 500; }
     .font-weight-semibold { font-weight: 600; }
     
     /* Table */
-    .table-hover tbody tr:hover { background-color: #f9fafb; }
+    .table-hover tbody tr:hover { background-color: var(--mb-gray-50, #f9fafb); }
     
     /* Button Outline Danger */
-    .btn-outline-danger { color: #ef4444; border-color: #ef4444; }
-    .btn-outline-danger:hover { background-color: #ef4444; color: white; }
+    .btn-outline-danger { color: var(--mb-danger, #ef4444); border-color: var(--mb-danger, #ef4444); }
+    .btn-outline-danger:hover { background-color: var(--mb-danger, #ef4444); color: white; }
 </style>
 @endpush
 

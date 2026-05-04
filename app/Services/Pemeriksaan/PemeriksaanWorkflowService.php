@@ -195,9 +195,10 @@ class PemeriksaanWorkflowService
                     ? ($hphtInput ?: $this->getLatestActivePregnancyHpht((int) $visit->patient_id))
                     : ($latestRecord?->hpht ?: $hphtInput ?: $this->getLatestActivePregnancyHpht((int) $visit->patient_id));
 
-                $hpl = !empty($hpht)
+                $hplInput = $this->normalizeDashToNull($data['hpl'] ?? null);
+                $hpl = $hplInput ?: (!empty($hpht)
                     ? Carbon::parse($hpht)->addDays(280)->format('Y-m-d')
-                    : ($latestRecord?->hpl ? Carbon::parse($latestRecord->hpl)->format('Y-m-d') : null);
+                    : ($latestRecord?->hpl ? Carbon::parse($latestRecord->hpl)->format('Y-m-d') : null));
 
                 $usiaKehamilan = $this->numericOrNull($data['usia_kehamilan'] ?? null);
                 if ($usiaKehamilan === null && !empty($hpht)) {
@@ -212,11 +213,14 @@ class PemeriksaanWorkflowService
                     $usiaKehamilan = 0;
                 }
 
+                $gpaStr = ((int)($data['g_preg'] ?? 0)) . '/' . ((int)($data['p_preg'] ?? 0)) . '/' . ((int)($data['a_preg'] ?? 0));
+
                 PregnancyRecord::create([
                     'visit_id' => $visit->id,
                     'kunjungan_ke' => $existingPregnancyCount + 1,
                     'hpht' => $hpht,
                     'hpl' => $hpl,
+                    'gpa' => $gpaStr,
                     'usia_kehamilan' => (int) $usiaKehamilan,
                     'tekanan_darah' => $this->dashOrFallback($data['tensi'] ?? null, '-'),
                     'berat_badan' => $this->numericOrFallback($data['berat_badan'] ?? null, 0),

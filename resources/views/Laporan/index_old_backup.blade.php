@@ -24,7 +24,7 @@
                 <div class="card-body">
                     <div class="row align-items-center">
                         <div class="col-3">
-                            <i class="fas fa-file-medical fa-3x text-primary"></i>
+                            <i class="fas fa-file-medical fa-3x text-theme-primary"></i>
                         </div>
                         <div class="col-9">
                             <h5 class="card-title font-weight-bold">Laporan Pemeriksaan</h5>
@@ -33,7 +33,7 @@
                     </div>
                 </div>
                 <div class="card-footer bg-white">
-                    <a href="{{ route('administrasi.laporan.pemeriksaan') }}" class="btn btn-primary btn-block">
+                    <a href="{{ route('administrasi.laporan.pemeriksaan') }}" class="btn btn-theme-primary btn-block">
                         <i class="fas fa-eye"></i> Lihat Laporan
                     </a>
                 </div>
@@ -305,7 +305,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
-                <button type="button" class="btn btn-primary" onclick="generateCustomReport()">
+                <button type="button" class="btn btn-theme-primary" onclick="generateCustomReport()">
                     <i class="fas fa-check"></i> Generate Laporan
                 </button>
             </div>

@@ -39,7 +39,7 @@
                 <div class="col-md-4">
                     <label>&nbsp;</label>
                     <div>
-                        <button type="submit" class="btn btn-primary">
+                        <button type="submit" class="btn btn-theme-primary">
                             <i class="fas fa-search"></i> Tampilkan
                         </button>
                         <button type="button" class="btn btn-success" onclick="window.print()">
@@ -55,7 +55,7 @@
 <!-- Summary Cards -->
 <div class="row">
     <div class="col-md-4">
-        <div class="info-box bg-primary">
+        <div class="info-box bg-theme-primary">
             <span class="info-box-icon"><i class="fas fa-pills"></i></span>
             <div class="info-box-content">
                 <span class="info-box-text">Jenis Obat Digunakan</span>
@@ -85,7 +85,7 @@
 
 <!-- Tabel Penggunaan Obat -->
 <div class="card">
-    <div class="card-header bg-primary">
+    <div class="card-header bg-theme-primary">
         <h3 class="card-title">
             <i class="fas fa-table"></i> Detail Penggunaan Obat - {{ \Carbon\Carbon::create()->month($bulan)->translatedFormat('F') }} {{ $tahun }}
         </h3>
@@ -117,7 +117,7 @@
                                 Rp {{ number_format($item->harga, 0, ',', '.') }}
                             </td>
                             <td class="text-center">
-                                <span class="badge badge-primary">{{ $item->frekuensi_penggunaan }}x</span>
+                                <span class="badge badge-theme-primary">{{ $item->frekuensi_penggunaan }}x</span>
                             </td>
                             <td class="text-center">
                                 <span class="badge badge-info">{{ $item->total_jumlah }}</span>
@@ -176,7 +176,7 @@
                                 <div class="fw-bold">{{ $item->nama_obat }}</div>
                                 <small class="text-muted">{{ $item->jenis_obat }}</small>
                             </div>
-                            <span class="badge bg-primary rounded-pill">{{ $item->frekuensi_penggunaan }}x</span>
+                            <span class="badge bg-theme-primary rounded-pill">{{ $item->frekuensi_penggunaan }}x</span>
                         </li>
                     @endforeach
                 </ol>

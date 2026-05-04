@@ -6,7 +6,7 @@
 <div class="d-flex justify-content-between align-items-center mb-0 px-2">
     <div>
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">
-            <i class="fas fa-file-contract text-primary mr-2"></i> Laporan Pemeriksaan
+            <i class="fas fa-file-contract text-theme-primary mr-2"></i> Laporan Pemeriksaan
         </h1>
         <p class="text-muted mb-0 small ml-5">Pemeriksaan pasien terintegrasi untuk audit medis dan pendataan</p>
     </div>
@@ -27,15 +27,15 @@
             <h6 class="font-weight-bold text-gray-700 mb-0 mr-3"><i class="fas fa-clock text-muted mr-1"></i> Preset Tanggal:</h6>
             <div class="btn-group shadow-sm">
                 <a href="{{ route('administrasi.laporan.comprehensive', ['tanggal_mulai' => date('Y-m-d'), 'tanggal_selesai' => date('Y-m-d')]) }}" 
-                   class="btn btn-white btn-sm px-3 {{ request('tanggal_mulai') == date('Y-m-d') ? 'active bg-light border-primary' : '' }}">
+                   class="btn btn-white btn-sm px-3 {{ request('tanggal_mulai') == date('Y-m-d') ? 'active bg-light border-theme-primary' : '' }}">
                     Hari Ini
                 </a>
                 <a href="{{ route('administrasi.laporan.comprehensive', ['tanggal_mulai' => \Carbon\Carbon::now()->startOfWeek()->format('Y-m-d'), 'tanggal_selesai' => date('Y-m-d')]) }}" 
-                   class="btn btn-white btn-sm px-3 {{ request('tanggal_mulai') == \Carbon\Carbon::now()->startOfWeek()->format('Y-m-d') ? 'active bg-light border-primary' : '' }}">
+                   class="btn btn-white btn-sm px-3 {{ request('tanggal_mulai') == \Carbon\Carbon::now()->startOfWeek()->format('Y-m-d') ? 'active bg-light border-theme-primary' : '' }}">
                     Minggu Ini
                 </a>
                 <a href="{{ route('administrasi.laporan.comprehensive', ['tanggal_mulai' => \Carbon\Carbon::now()->startOfMonth()->format('Y-m-d'), 'tanggal_selesai' => date('Y-m-d')]) }}" 
-                   class="btn btn-white btn-sm px-3 {{ request('tanggal_mulai') == \Carbon\Carbon::now()->startOfMonth()->format('Y-m-d') ? 'active bg-light border-primary' : '' }}">
+                   class="btn btn-white btn-sm px-3 {{ request('tanggal_mulai') == \Carbon\Carbon::now()->startOfMonth()->format('Y-m-d') ? 'active bg-light border-theme-primary' : '' }}">
                     Bulan Ini
                 </a>
             </div>
@@ -74,7 +74,7 @@
                 </div>
             </div>
             <div class="col-md-3">
-                <button type="submit" class="btn btn-primary btn-sm btn-block shadow-sm py-2">
+                <button type="submit" class="btn btn-theme-primary btn-sm btn-block shadow-sm py-2">
                     <i class="fas fa-filter mr-1"></i> TERAPKAN FILTER
                 </button>
             </div>
@@ -196,7 +196,7 @@
                             </td>
                             <td>
                                 @if($item->visit && $item->visit->jenis_kunjungan == 'umum' && $item->visit->generalRecord)
-                                    <p class="mb-0 xsmall text-primary"><i class="fas fa-comment-medical pt-1 mr-1"></i>{{ $item->visit->generalRecord->keluhan }}</p>
+                                    <p class="mb-0 xsmall text-theme-primary"><i class="fas fa-comment-medical pt-1 mr-1"></i>{{ $item->visit->generalRecord->keluhan }}</p>
                                 @endif
                                 <span class="text-gray-900">{{ \Illuminate\Support\Str::limit($item->diagnosa, 50) }}</span>
                             </td>
@@ -265,7 +265,7 @@
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
                 <p class="text-muted small mb-2 mb-md-0">Showing {{ $data->firstItem() }} to {{ $data->lastItem() }} of {{ $data->total() }} records</p>
                 <div class="comprehensive-pagination">
-                    {{ $data->appends(request()->query())->links('pagination::bootstrap-4') }}
+                    {{ $data->appends(request()->query())->links('vendor.pagination.compact-four') }}
                 </div>
             </div>
         </div>
@@ -311,7 +311,7 @@
     }
     
     .table-bordered th, .table-bordered td {
-        border-color: #e5e7eb !important;
+        border-color: var(--mb-gray-200, #e5e7eb) !important;
     }
 
     .table td {

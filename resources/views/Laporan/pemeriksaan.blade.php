@@ -39,7 +39,7 @@
                 <div class="col-md-4">
                     <label>&nbsp;</label>
                     <div>
-                        <button type="submit" class="btn btn-primary">
+                        <button type="submit" class="btn btn-theme-primary">
                             <i class="fas fa-search"></i> Tampilkan
                         </button>
                         <a href="{{ route('administrasi.laporan.pemeriksaan.export', ['bulan' => $bulan, 'tahun' => $tahun]) }}" class="btn btn-success">
@@ -53,7 +53,7 @@
 </div>
 
 <div class="card" id="printable-area">
-    <div class="card-header bg-primary">
+    <div class="card-header bg-theme-primary">
         <h3 class="card-title">
             <i class="fas fa-table"></i> 
             Laporan Pemeriksaan - {{ \Carbon\Carbon::create()->month($bulan)->translatedFormat('F') }} {{ $tahun }}
@@ -115,7 +115,7 @@
                             <td>{{ $item->visit->patient->tanggal_lahir ? \Carbon\Carbon::parse($item->visit->patient->tanggal_lahir)->format('d/m/Y') : '-' }}</td>
                             <td class="text-center">
                                 @if($item->visit->patient->jenis_kelamin == 'L')
-                                    <span class="badge badge-primary">L</span>
+                                    <span class="badge badge-theme-primary">L</span>
                                 @else
                                     <span class="badge badge-pink">P</span>
                                 @endif

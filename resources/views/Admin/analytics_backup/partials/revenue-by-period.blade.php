@@ -14,7 +14,7 @@
                 <div style="height: 250px;">
                     <canvas id="chartRevenueByDay"></canvas>
                 </div>
-                <div class="mt-3 p-3 rounded" style="background-color: #f9fafb; border-left: 3px solid #2563eb;">
+                <div class="mt-3 p-3 rounded" style="background-color: var(--mb-gray-50, #f9fafb); border-left: 3px solid var(--mb-primary, #147d73);">
                     <small class="text-muted font-weight-medium d-block mb-2">
                         <x-heroicon name="light-bulb" class="w-4 h-4 inline-block text-gray-400" /> Business Insight
                     </small>
@@ -41,7 +41,7 @@
                 <div style="height: 250px;">
                     <canvas id="chartRevenueByHour"></canvas>
                 </div>
-                <div class="mt-3 p-3 rounded" style="background-color: #f9fafb; border-left: 3px solid #10b981;">
+                <div class="mt-3 p-3 rounded" style="background-color: var(--mb-gray-50, #f9fafb); border-left: 3px solid var(--mb-success, #10b981);">
                     <small class="text-muted font-weight-medium d-block mb-2">
                         <x-heroicon name="users" class="w-4 h-4 inline-block text-gray-400" /> Staffing Recommendation
                     </small>

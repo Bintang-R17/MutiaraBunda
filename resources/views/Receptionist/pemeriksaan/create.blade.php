@@ -58,7 +58,7 @@
         </h3>
     </div>
 
-    <form action="{{ route('administrasi.pemeriksaan.store') }}" method="POST">
+    <fzorm action="{{ route('administrasi.pemeriksaan.store') }}" method="POST">
         @csrf
 
         <div class="card-body">
@@ -171,16 +171,72 @@
             {{-- SECTION IBU HAMIL --}}
             <div id="section-hamil" class="dynamic-section" style="display: none;">
                 <hr class="my-4">
-                <h5 class="mb-3 text-danger">
-                    <x-heroicon name="heart" class="w-5 h-5 inline-block" /> Data Kehamilan
+                <h5 class="mb-3" style="color: var(--mb-primary);">
+                    <x-heroicon name="heart" class="w-5 h-5 inline-block" /> Skrining Awal Kehamilan (ANC)
                 </h5>
                 
-                <div class="alert alert-info">
-                    <strong>Info:</strong> Form awal ini untuk profilisasi dan data umum. Detail ANC (HPHT, usia kehamilan, LILA, TFU, DJJ) diisi pada halaman <strong>Lengkapi Data Pemeriksaan</strong>.
+                <div class="row">
+                    {{-- GPA --}}
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label>Riwayat Kehamilan (GPA)</label>
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text font-weight-bold">G</span>
+                                </div>
+                                <input type="number" name="g_preg" class="form-control px-1 text-center" min="0" placeholder="0">
+                                <div class="input-group-prepend input-group-append">
+                                    <span class="input-group-text font-weight-bold border-left-0 border-right-0">P</span>
+                                </div>
+                                <input type="number" name="p_preg" class="form-control px-1 text-center" min="0" placeholder="0">
+                                <div class="input-group-prepend input-group-append">
+                                    <span class="input-group-text font-weight-bold border-left-0 border-right-0">A</span>
+                                </div>
+                                <input type="number" name="a_preg" class="form-control px-1 text-center" min="0" placeholder="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- HPHT --}}
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="hpht">HPHT</label>
+                            <input type="date"
+                                   name="hpht"
+                                   id="hpht"
+                                   class="form-control">
+                            <small class="text-muted">Hari Pertama Haid Terakhir</small>
+                        </div>
+                    </div>
+
+                    {{-- HPL --}}
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="hpl">HPL (Opsional)</label>
+                            <input type="date"
+                                   name="hpl"
+                                   id="hpl"
+                                   class="form-control">
+                            <small class="text-muted">Diisi jika berbeda dr HPHT</small>
+                        </div>
+                    </div>
+
+                    {{-- LILA --}}
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="lila">LILA (cm)</label>
+                            <input type="text"
+                                   name="lila"
+                                   id="lila"
+                                   class="form-control"
+                                   placeholder="Contoh: 24.5">
+                            <small class="text-muted">Lingkar Lengan Atas</small>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="alert alert-light border mb-0" style="border-color: #d1d5db !important;">
-                    Setelah data umum disimpan, lanjutkan ke menu <strong>Lengkapi</strong> untuk mengisi detail ANC.
+                <div class="alert alert-light border mt-2 mb-0" style="border-color: var(--mb-gray-300, #d1d5db) !important;">
+                    <strong>Catatan:</strong> Pengukuran TFU dan DJJ dilakukan pada tahap selanjutnya di menu <strong>Lengkapi Pemeriksaan</strong>.
                 </div>
             </div>
 
@@ -240,9 +296,9 @@
 
         </div>
 
-        <div class="card-footer" style="background-color: #f9fafb;">
+        <div class="card-footer" style="background-color: var(--mb-gray-50, #f9fafb);">
             <div class="d-flex justify-content-end">
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="btn btn-theme-primary">
                     <x-heroicon name="check" class="w-4 h-4 inline-block" /> Simpan Registrasi
                 </button>
             </div>
@@ -263,13 +319,13 @@
     .h-5 { height: 1.25rem; }
     
     /* Color System */
-    .text-gray-900 { color: #111827 !important; }
-    .text-gray-400 { color: #9ca3af !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
+    .text-gray-400 { color: var(--mb-gray-400, #9ca3af) !important; }
     
     /* Card Enhancements */
     .card.border-0 { border: none !important; }
     .card.shadow-sm { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important; }
-    .card-header.border-bottom { border-bottom: 1px solid #e5e7eb !important; }
+    .card-header.border-bottom { border-bottom: 1px solid var(--mb-gray-200, #e5e7eb) !important; }
     
     /* Typography */
     .font-weight-semibold { font-weight: 600; }

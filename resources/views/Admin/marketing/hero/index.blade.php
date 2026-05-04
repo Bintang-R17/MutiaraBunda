@@ -103,7 +103,7 @@
             </div>
             @if($heroSections->hasPages())
             <div class="card-footer clearfix">
-                {{ $heroSections->links() }}
+                {{ $heroSections->links('vendor.pagination.compact-four') }}
             </div>
             @endif
         </div>

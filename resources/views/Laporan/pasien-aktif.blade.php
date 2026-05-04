@@ -39,7 +39,7 @@
                 <div class="col-md-4">
                     <label>&nbsp;</label>
                     <div>
-                        <button type="submit" class="btn btn-primary">
+                        <button type="submit" class="btn btn-theme-primary">
                             <i class="fas fa-search"></i> Tampilkan
                         </button>
                         <button type="button" class="btn btn-success" onclick="window.print()">
@@ -54,7 +54,7 @@
 
 <!-- Top 20 Pasien Aktif -->
 <div class="card">
-    <div class="card-header bg-primary">
+    <div class="card-header bg-theme-primary">
         <h3 class="card-title">
             <i class="fas fa-user-friends"></i> Top 20 Pasien Paling Aktif - {{ \Carbon\Carbon::create()->month($bulan)->translatedFormat('F') }} {{ $tahun }}
         </h3>
@@ -95,7 +95,7 @@
                             <td>{{ $item->nama_kk }}</td>
                             <td>{{ $item->no_telp ?? '-' }}</td>
                             <td class="text-center">
-                                <span class="badge badge-primary badge-lg">{{ $item->jumlah_kunjungan }}x</span>
+                                <span class="badge badge-theme-primary badge-lg">{{ $item->jumlah_kunjungan }}x</span>
                             </td>
                             <td class="text-center">
                                 @if($item->jumlah_kunjungan >= 5)

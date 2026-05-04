@@ -191,7 +191,7 @@
                 <i class="fas fa-list"></i> Ke Daftar Vaksinasi
             </a>
             @if($registration->isCompleted())
-            <button class="btn btn-primary" onclick="window.print()">
+            <button class="btn btn-theme-primary" onclick="window.print()">
                 <i class="fas fa-print"></i> Cetak
             </button>
             @endif
@@ -203,7 +203,7 @@
 
 @push('css')
 <style>
-    .text-gray-900 { color: #111827 !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
     .font-weight-bold { font-weight: 700; }
     
     /* Print Styles */

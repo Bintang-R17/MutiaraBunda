@@ -8,7 +8,7 @@
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Manajemen Imunisasi</h1>
         <p class="text-muted mb-0 small">Daftar registrasi dan proses vaksinasi</p>
     </div>
-    <a href="{{ route('administrasi.imunisasi.create') }}" class="btn btn-primary btn-sm">
+    <a href="{{ route('administrasi.imunisasi.create') }}" class="btn btn-theme-primary btn-sm">
         <i class="fas fa-plus"></i> Registrasi Vaksinasi
     </a>
 </div>
@@ -52,7 +52,7 @@
                 <label for="tanggal" class="mr-2">Tanggal:</label>
                 <input type="date" name="tanggal" id="tanggal" class="form-control form-control-sm" value="{{ request('tanggal') }}">
             </div>
-            <button type="submit" class="btn btn-sm btn-primary mr-2">
+            <button type="submit" class="btn btn-sm btn-theme-primary mr-2">
                 <i class="fas fa-filter"></i> Filter
             </button>
             <a href="{{ route('administrasi.imunisasi.index') }}" class="btn btn-sm btn-secondary">
@@ -152,7 +152,7 @@
     </div>
     @if($registrations->hasPages())
     <div class="card-footer clearfix">
-        {{ $registrations->links() }}
+        {{ $registrations->links('vendor.pagination.compact-four') }}
     </div>
     @endif
 </div>
@@ -161,7 +161,7 @@
 
 @push('css')
 <style>
-    .text-gray-900 { color: #111827 !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
     .font-weight-bold { font-weight: 700; }
 </style>
 @endpush

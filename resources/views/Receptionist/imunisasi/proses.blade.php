@@ -153,7 +153,7 @@
 
 @push('css')
 <style>
-    .text-gray-900 { color: #111827 !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
     .font-weight-bold { font-weight: 700; }
 </style>
 @endpush

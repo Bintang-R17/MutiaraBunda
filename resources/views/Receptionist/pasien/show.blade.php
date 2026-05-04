@@ -23,7 +23,7 @@
         </p>
     </div>
     <div>
-        <a href="{{ route('administrasi.pasien.edit', $pasien->id) }}" class="btn btn-primary">
+        <a href="{{ route('administrasi.pasien.edit', $pasien->id) }}" class="btn btn-theme-primary">
             <x-heroicon name="pencil" class="w-4 h-4 inline-block" /> Edit Data
         </a>
     </div>
@@ -206,7 +206,7 @@
         </div>
     </div>
 
-    <div class="card-footer" style="background-color: #f9fafb;">
+    <div class="card-footer" style="background-color: var(--mb-gray-50, #f9fafb);">
         <div class="d-flex justify-content-between align-items-center">
             <div>
                 <form action="{{ route('administrasi.pasien.destroy', $pasien->id) }}" method="POST" class="d-inline"
@@ -234,7 +234,7 @@
             <h3 class="card-title font-weight-semibold mb-0">
                 <x-heroicon name="clipboard-document-list" class="w-5 h-5 inline-block text-gray-400" /> Riwayat Pemeriksaan
             </h3>
-            <span class="badge badge-primary">
+            <span class="badge badge-theme-primary">
                 {{ $pasien->pemeriksaan->count() }} Kunjungan
             </span>
         </div>
@@ -284,7 +284,7 @@
             </div>
 
             <div class="p-3 bg-light border-top">
-                <button type="submit" class="btn btn-primary btn-sm" id="btnPrint">
+                <button type="submit" class="btn btn-theme-primary btn-sm" id="btnPrint">
                     <x-heroicon name="printer" class="w-4 h-4 inline-block" /> Print Terpilih
                 </button>
             </div>
@@ -343,8 +343,8 @@
     .mb-2 { margin-bottom: 0.5rem; }
     
     /* Color System */
-    .text-gray-900 { color: #111827 !important; }
-    .text-gray-400 { color: #9ca3af !important; }
+    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
+    .text-gray-400 { color: var(--mb-gray-400, #9ca3af) !important; }
     
     /* Breadcrumb Styling */
     .breadcrumb {
@@ -354,22 +354,22 @@
     }
     
     .breadcrumb-item a {
-        color: #6b7280;
+        color: var(--mb-gray-500, #6b7280);
         transition: color 0.2s;
     }
     
     .breadcrumb-item a:hover {
-        color: #2563eb;
+        color: var(--mb-primary, #147d73);
     }
     
     .breadcrumb-item.active {
-        color: #111827;
+        color: var(--mb-gray-900, #111827);
         font-weight: 500;
     }
     
     /* Dark Mode Breadcrumb */
     [data-theme="dark"] .breadcrumb-item a {
-        color: #9ca3af;
+        color: var(--mb-gray-400, #9ca3af);
     }
     
     [data-theme="dark"] .breadcrumb-item a:hover {

@@ -21,6 +21,9 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $tindakan
  * @property float|int|string|null $total_harga
  * @property string|null $status
+ * @property-read \App\Models\Pasien|null $pasien
+ * @property-read \App\Models\Visit|null $visit
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\ObatPemeriksaan> $obatPemeriksaan
  */
 class Pemeriksaan extends Model
 {

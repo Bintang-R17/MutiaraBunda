@@ -64,7 +64,7 @@ return [
     */
 
     'logo' => '<b>Mutiara</b>Bunda',
-    'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
+    'logo_img' => 'assets/branding/logo-mutiara-bunda.png',
     'logo_img_class' => 'brand-image img-circle elevation-0 opacity-75',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',
@@ -86,7 +86,7 @@ return [
     'auth_logo' => [
         'enabled' => false,
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
+            'path' => 'assets/branding/logo-mutiara-bunda.png',
             'alt' => 'Auth Logo',
             'class' => '',
             'width' => 50,
@@ -113,11 +113,24 @@ return [
         'enabled' => true,
         'mode' => 'fullscreen',
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
+            'path' => 'assets/branding/logo-mutiara-bunda.png',
             'alt' => 'AdminLTE Preloader Image',
             'effect' => 'animation__shake',
             'width' => 60,
             'height' => 60,
+        ],
+        'lottie' => [
+            'enabled' => true,
+            'url' => env(
+                'ADMINLTE_PRELOADER_LOTTIE_URL',
+                'https://assets8.lottiefiles.com/packages/lf20_usmfx6bp.json'
+            ),
+            'speed' => 1,
+            // CSS filter to shift Lottie color tone to your brand color.
+            // Teal tone aligned with landing page branding.
+            'color_filter' => 'hue-rotate(310deg) saturate(135%) brightness(95%)',
+            'width' => 120,
+            'height' => 120,
         ],
     ],
 
@@ -196,7 +209,7 @@ return [
     'classes_content_wrapper' => '',
     'classes_content_header' => '',
     'classes_content' => '',
-    'classes_sidebar' => 'sidebar-light-primary elevation-1 sidebar-no-expand',
+    'classes_sidebar' => 'sidebar-light-primary elevation-1 sidebar-no-expand mb-sidebar-theme',
     'classes_sidebar_nav' => '',
     'classes_topnav' => 'navbar-white navbar-light',
     'classes_topnav_nav' => 'navbar-expand',
@@ -468,11 +481,6 @@ return [
                     'type' => 'css',
                     'asset' => true,
                     'location' => 'css/adminlte-custom.css',
-                ],
-                [
-                    'type' => 'js',
-                    'asset' => true,
-                    'location' => 'js/dark-mode-toggle.js',
                 ],
             ],
         ],
