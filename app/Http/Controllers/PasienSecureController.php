@@ -39,7 +39,7 @@ class PasienSecureController extends Controller
      * - Admin/Doctor/Nurse: Lihat NIK penuh
      * - Role lain: Lihat NIK ter-mask
      */
-    public function show($id)
+    public function show(int $id)
     {
         $pasien = Pasien::findOrFail($id);
         
@@ -66,7 +66,7 @@ class PasienSecureController extends Controller
                     'nama' => $p->nama,
                     'nik' => $p->nik_masked, // Selalu masked di API public
                     'alamat' => $p->alamat,
-                    'tanggal_lahir' => $p->tanggal_lahir->format('Y-m-d'),
+                    'tanggal_lahir' => $p->tanggal_lahir?->format('Y-m-d'),
                 ];
             })
         ]);
@@ -80,7 +80,7 @@ class PasienSecureController extends Controller
      * Route::get('/pasien-full/{id}', [PasienSecureController::class, 'apiShowFull'])
      *     ->middleware(['auth:sanctum', 'check.nik.access']);
      */
-    public function apiShowFull($id)
+    public function apiShowFull(int $id)
     {
         $pasien = Pasien::findOrFail($id);
         
@@ -91,7 +91,7 @@ class PasienSecureController extends Controller
                 'nama' => $pasien->nama,
                 'nik' => $pasien->nik, // NIK penuh (terdekripsi)
                 'alamat' => $pasien->alamat,
-                'tanggal_lahir' => $pasien->tanggal_lahir->format('Y-m-d'),
+                'tanggal_lahir' => $pasien->tanggal_lahir?->format('Y-m-d'),
             ]
         ]);
     }
@@ -127,7 +127,7 @@ class PasienSecureController extends Controller
      * CONTOH 6: Update data pasien
      * NIK otomatis terenkripsi ulang jika diubah
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, int $id)
     {
         $pasien = Pasien::findOrFail($id);
 
@@ -226,7 +226,7 @@ class PasienSecureController extends Controller
     /**
      * CONTOH 9: Cetak kartu pasien (dengan validasi akses)
      */
-    public function printCard($id)
+    public function printCard(int $id)
     {
         $pasien = Pasien::findOrFail($id);
         
@@ -245,7 +245,7 @@ class PasienSecureController extends Controller
      * CONTOH 10: View audit trail untuk NIK tertentu
      * Khusus untuk admin
      */
-    public function viewAuditTrail($id)
+    public function viewAuditTrail(int $id)
     {
         // Cek apakah user adalah admin
         if (auth()->user()->role !== 'admin') {

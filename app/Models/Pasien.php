@@ -3,8 +3,29 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * @property int $id
+ * @property string|null $nama
+ * @property string|null $nama_kk
+ * @property string|null $nik
+ * @property string|null $nik_hash
+ * @property string|null $nik_last4
+ * @property string|null $alamat
+ * @property string|null $dukuh
+ * @property string|null $rt
+ * @property string|null $rw
+ * @property string|null $desa
+ * @property string|null $kecamatan
+ * @property string|null $kabupaten
+ * @property string|null $no_telp
+ * @property string|null $jenis_kelamin
+ * @property \Illuminate\Support\Carbon|null $tanggal_lahir
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ */
 class Pasien extends Model
 {
     protected $table = 'pasien';
@@ -48,7 +69,7 @@ class Pasien extends Model
     /**
      * Relasi ke tabel tambah_data (history pemeriksaan)
      */
-    public function pemeriksaan()
+    public function pemeriksaan(): HasMany
     {
         return $this->hasMany(Pemeriksaan::class, 'id_pasien', 'id')
                     ->orderBy('tanggal_periksa', 'desc');
@@ -57,7 +78,7 @@ class Pasien extends Model
     /**
      * Relasi ke visits (sistem bidan)
      */
-    public function visits()
+    public function visits(): HasMany
     {
         return $this->hasMany(Visit::class, 'patient_id', 'id')
                     ->orderBy('waktu_datang', 'desc');
@@ -66,7 +87,7 @@ class Pasien extends Model
     /**
      * ENKRIPSI: Mutator untuk enkripsi NIK saat disimpan
      */
-    public function setNikAttribute($value)
+    public function setNikAttribute(mixed $value): void
     {
         $normalized = self::normalizeNik($value);
 
@@ -89,7 +110,7 @@ class Pasien extends Model
     /**
      * DEKRIPSI: Accessor untuk dekripsi NIK saat diakses
      */
-    public function getNikAttribute($value)
+    public function getNikAttribute(?string $value): ?string
     {
         if (!empty($value)) {
             try {
@@ -111,7 +132,7 @@ class Pasien extends Model
      * MASKING: Accessor untuk NIK yang di-mask (untuk tampilan UI)
      * Contoh: 330***********164
      */
-    public function getNikMaskedAttribute()
+    public function getNikMaskedAttribute(): string
     {
         $nik = $this->nik; // Ini akan trigger dekripsi
         
@@ -125,7 +146,7 @@ class Pasien extends Model
     /**
      * AUDIT TRAIL: Log setiap akses ke NIK
      */
-    private function logNikAccess($action, $description)
+    private function logNikAccess(string $action, string $description): void
     {
         try {
             // Kita log detail untuk mempermudah monitoring tanpa merubah database
@@ -150,7 +171,7 @@ class Pasien extends Model
     /**
      * Helper method untuk cek apakah user boleh akses NIK penuh
      */
-    public function canAccessFullNik()
+    public function canAccessFullNik(): bool
     {
         $user = auth()->user();
         
@@ -172,10 +193,10 @@ class Pasien extends Model
     /**
      * Get NIK dengan role-based access control
      */
-    public function getNikSecureAttribute()
+    public function getNikSecureAttribute(): string
     {
         if ($this->canAccessFullNik()) {
-            return $this->nik; // Full NIK (terdekripsi)
+            return (string) $this->nik; // Full NIK (terdekripsi)
         }
         
         return $this->nik_masked; // Masked NIK

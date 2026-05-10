@@ -24,7 +24,8 @@ class CheckNikAccess
         }
 
         // Role yang diizinkan akses NIK penuh
-        $allowedRoles = ['petugas'];
+        // Tambahkan 'admin' sehingga admin dapat mengakses dan mengubah data pasien/NIK
+        $allowedRoles = ['petugas', 'admin'];
 
         if (!in_array($user->role, $allowedRoles)) {
             abort(403, 'Forbidden - Anda tidak memiliki akses ke data NIK pasien');

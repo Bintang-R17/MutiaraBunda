@@ -11,12 +11,12 @@ use Barryvdh\Snappy\Facades\SnappyPdf;
 class PasienController extends Controller
 {
     // Tampilkan semua data
-    public function index(request $request)
+    public function index(Request $request)
     {
         $query = Pasien::query();
 
         if ($request->filled('search')) {
-            $search = trim($request->search);
+            $search = trim((string) $request->input('search', ''));
             $normalizedNik = Pasien::normalizeNik($search);
 
             $query->where(function ($q) use ($search, $normalizedNik) {
@@ -43,12 +43,14 @@ class PasienController extends Controller
             });
         }
 
-        if ($request->filled('jenis_kelamin') && in_array($request->jenis_kelamin, ['L', 'P'], true)) {
-            $query->where('jenis_kelamin', $request->jenis_kelamin);
+        $jenisKelamin = $request->input('jenis_kelamin');
+        if ($request->filled('jenis_kelamin') && in_array($jenisKelamin, ['L', 'P'], true)) {
+            $query->where('jenis_kelamin', $jenisKelamin);
         }
 
         if ($request->filled('rentang_umur')) {
-            switch ($request->rentang_umur) {
+            $rentangUmur = (string) $request->input('rentang_umur');
+            switch ($rentangUmur) {
                 case 'balita':
                     $query->whereDate('tanggal_lahir', '>=', now()->subYears(5)->toDateString());
                     break;
@@ -67,19 +69,23 @@ class PasienController extends Controller
         }
 
         if ($request->filled('desa')) {
-            $query->where('desa', 'like', '%' . trim($request->desa) . '%');
+            $desa = trim((string) $request->input('desa'));
+            $query->where('desa', 'like', '%' . $desa . '%');
         }
 
         if ($request->filled('kecamatan')) {
-            $query->where('kecamatan', 'like', '%' . trim($request->kecamatan) . '%');
+            $kecamatan = trim((string) $request->input('kecamatan'));
+            $query->where('kecamatan', 'like', '%' . $kecamatan . '%');
         }
 
         if ($request->filled('tanggal_daftar_mulai')) {
-            $query->whereDate('created_at', '>=', $request->tanggal_daftar_mulai);
+            $tanggalDaftarMulai = (string) $request->input('tanggal_daftar_mulai');
+            $query->whereDate('created_at', '>=', $tanggalDaftarMulai);
         }
 
         if ($request->filled('tanggal_daftar_selesai')) {
-            $query->whereDate('created_at', '<=', $request->tanggal_daftar_selesai);
+            $tanggalDaftarSelesai = (string) $request->input('tanggal_daftar_selesai');
+            $query->whereDate('created_at', '<=', $tanggalDaftarSelesai);
         }
 
         $sort = $request->input('sort', 'terbaru');
@@ -260,11 +266,12 @@ class PasienController extends Controller
     // AJAX search untuk autocomplete Select2
     public function searchAjax(Request $request)
     {
-        $term = $request->input('term', '', );
+        $term = (string) $request->input('term', '');
+        $jenisKelamin = $request->input('jenis_kelamin');
 
         $pasien = Pasien::query()
-            ->when($request->filled('jenis_kelamin') && in_array($request->jenis_kelamin, ['L', 'P'], true), function ($q) use ($request) {
-                $q->where('jenis_kelamin', $request->jenis_kelamin);
+            ->when($request->filled('jenis_kelamin') && in_array($jenisKelamin, ['L', 'P'], true), function ($q) use ($jenisKelamin) {
+                $q->where('jenis_kelamin', $jenisKelamin);
             })
             ->where(function ($q) use ($term) {
                 $q->where('nama', 'LIKE', '%' . $term . '%')

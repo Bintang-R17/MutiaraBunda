@@ -154,7 +154,7 @@
                                 @endif
                             </td>
                             <td class="text-gray-600">{{ $item->pasien->nama_kk ?? '-' }}</td>
-                            <td><code class="text-dark bg-light px-1">{{ $item->pasien->nik_secure ?? '-' }}</code></td>
+                            <td><code class="text-dark bg-light px-1">{{ $item->pasien->nik ?? '-' }}</code></td>
                             <td>{{ $item->pasien->tanggal_lahir ? $item->pasien->tanggal_lahir->format('d/m/y') : '-' }}</td>
                             <td>{{ $item->pasien->no_telp ?? '-' }}</td>
                             <td>

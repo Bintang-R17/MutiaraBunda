@@ -84,7 +84,7 @@
                         <label for="nik">NIK (Nomor Induk Kependudukan)</label>
                         <input type="text" name="nik" id="nik" 
                                class="form-control @error('nik') is-invalid @enderror"
-                               value="{{ old('nik', $pasien->nik_secure ?? '') }}"
+                               value="{{ old('nik', $pasien->nik ?? '') }}"
                                placeholder="16 digit NIK" maxlength="16">
                         @error('nik')
                             <span class="invalid-feedback">{{ $message }}</span>

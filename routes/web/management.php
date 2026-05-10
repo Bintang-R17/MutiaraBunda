@@ -95,4 +95,11 @@ Route::prefix('management')->name('management.')->middleware('auth')->group(func
             Route::delete('/{team}', [TeamController::class, 'destroy'])->name('destroy');
         });
     });
+
+    // Simple user management for admin: list and change roles
+    Route::prefix('users')->name('users.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Management\UserController::class, 'index'])->name('index');
+        Route::get('/{user}/edit', [\App\Http\Controllers\Management\UserController::class, 'edit'])->name('edit');
+        Route::put('/{user}', [\App\Http\Controllers\Management\UserController::class, 'update'])->name('update');
+    });
 });

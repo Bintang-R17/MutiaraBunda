@@ -192,7 +192,7 @@ class AdvancedReportService
                     $no++,
                     $item->pasien->nama ?? '-',
                     $item->pasien->nama_kk ?? '-',
-                    (string) ($item->pasien->nik_secure ?? '-'),
+                    (string) ($item->pasien->nik ?? '-'),
                     $item->pasien->tanggal_lahir ? Carbon::parse($item->pasien->tanggal_lahir)->format('d/m/Y') : '-',
                     (string) ($item->pasien->no_telp ?? '-'),
                     $jk . ' / ' . $usia,
@@ -211,7 +211,7 @@ class AdvancedReportService
                     $obatText,
                     (float) ($item->total_harga ?? 0),
                 ],
-                'nik' => (string) ($item->pasien->nik_secure ?? '-'),
+                'nik' => (string) ($item->pasien->nik ?? '-'),
                 'telp' => (string) ($item->pasien->no_telp ?? '-'),
             ];
         }

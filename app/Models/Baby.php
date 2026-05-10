@@ -4,8 +4,30 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Builder;
 use Carbon\Carbon;
 
+/**
+ * @property int $id
+ * @property string $nama_bayi
+ * @property string $jenis_kelamin
+ * @property string $nama_ibu
+ * @property string|null $nama_ayah
+ * @property string $alamat
+ * @property string|null $nik
+ * @property string|null $nik_hash
+ * @property string|null $nik_last4
+ * @property string|null $dukuh
+ * @property string|null $rt
+ * @property string|null $rw
+ * @property string|null $no_telp
+ * @property string|null $golongan_darah
+ * @property string|null $catatan
+ * @property \Illuminate\Support\Carbon $tanggal_lahir
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ */
 class Baby extends Model
 {
     use HasFactory;
@@ -44,7 +66,7 @@ class Baby extends Model
     /**
      * Relationship: Immunization Registrations
      */
-    public function immunizationRegistrations()
+    public function immunizationRegistrations(): HasMany
     {
         return $this->hasMany(ImmunizationRegistration::class, 'baby_id');
     }
@@ -52,7 +74,7 @@ class Baby extends Model
     /**
      * Accessor: Usia dalam bulan
      */
-    public function getUsiaBulanAttribute()
+    public function getUsiaBulanAttribute(): int
     {
         return $this->tanggal_lahir->diffInMonths(Carbon::now());
     }
@@ -60,7 +82,7 @@ class Baby extends Model
     /**
      * Accessor: Usia dalam tahun
      */
-    public function getUsiaTahunAttribute()
+    public function getUsiaTahunAttribute(): int
     {
         return $this->tanggal_lahir->diffInYears(Carbon::now());
     }
@@ -68,7 +90,7 @@ class Baby extends Model
     /**
      * Accessor: Usia format lengkap (X tahun Y bulan)
      */
-    public function getUsiaLengkapAttribute()
+    public function getUsiaLengkapAttribute(): string
     {
         $years = $this->tanggal_lahir->diffInYears(Carbon::now());
         $months = $this->tanggal_lahir->copy()->addYears($years)->diffInMonths(Carbon::now());
@@ -83,7 +105,7 @@ class Baby extends Model
     /**
      * Accessor: Jenis kelamin lengkap
      */
-    public function getJenisKelaminLengkapAttribute()
+    public function getJenisKelaminLengkapAttribute(): string
     {
         return $this->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan';
     }
@@ -91,7 +113,7 @@ class Baby extends Model
     /**
      * Scope: Search by name
      */
-    public function scopeSearch($query, $term)
+    public function scopeSearch(Builder $query, string $term): Builder
     {
         $normalized = self::normalizeNik($term);
 
@@ -113,7 +135,7 @@ class Baby extends Model
     /**
      * Check if baby is eligible for immunization (< 5 years)
      */
-    public function isEligibleForImmunization()
+    public function isEligibleForImmunization(): bool
     {
         return $this->usia_tahun < 5;
     }

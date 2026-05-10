@@ -135,7 +135,7 @@
                 <p class="mb-0 font-weight-semibold text-gray-900">
                     @if($pasien->nik)
                         <x-heroicon name="lock-closed" class="w-4 h-4 inline-block text-success" />
-                        {{ $pasien->nik_secure }}
+                        {{ $pasien->nik }}
                     @else
                         <span class="text-muted">-</span>
                     @endif
