@@ -100,14 +100,7 @@
             <div class="form-row align-items-end">
                 <div class="col-md-4 mb-2">
                     <label for="search" class="small text-muted mb-1">Cari Nama Pasien / ID / Pemeriksa</label>
-                    <input
-                        type="text"
-                        id="search"
-                        name="search"
-                        class="form-control"
-                        value="{{ request('search') }}"
-                        placeholder="Contoh: Siti, MB-30032026-001"
-                    >
+                    <input type="text" id="search" name="search" class="form-control" value="{{ request('search') }}" placeholder="Contoh: Siti, MB-30032026-001">
                 </div>
 
                 <div class="col-md-2 mb-2">
@@ -183,7 +176,6 @@
                     </td>
                     <td class="text-center">
                         <div class="d-flex justify-content-center align-items-center" style="gap: 0.35rem;">
-                            <!-- Detail: Teal Tonal Button -->
                             <a href="{{ route('administrasi.pemeriksaan.show', $item->id_pemeriksaan) }}"
                                class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
                                style="background-color: rgba(20, 125, 115, 0.12); color: #147d73; width: 32px; height: 32px; padding: 0;"
@@ -193,7 +185,6 @@
                             </a>
                             
                             @if($item->status === 'pending')
-                                <!-- Lengkapi: Emerald Green Tonal Button -->
                                 <a href="{{ route('administrasi.pemeriksaan.complete', $item->id_pemeriksaan) }}"
                                    class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
                                    style="background-color: rgba(16, 185, 129, 0.12); color: #10b981; width: 32px; height: 32px; padding: 0;"
@@ -202,7 +193,6 @@
                                     <i class="fas fa-file-medical"></i>
                                 </a>
                             @else
-                                <!-- Edit: Amber Tonal Button -->
                                 <a href="{{ route('administrasi.pemeriksaan.edit', $item->id_pemeriksaan) }}"
                                    class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
                                    style="background-color: rgba(245, 158, 11, 0.12); color: #d97706; width: 32px; height: 32px; padding: 0;"
@@ -212,15 +202,14 @@
                                 </a>
                             @endif
                             
-                            <!-- Print: Blue Tonal Button -->
-                            <a href="{{ route('administrasi.pemeriksaan.print', $item->id_pemeriksaan) }}"
-                               class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
-                               style="background-color: rgba(59, 130, 246, 0.12); color: #3b82f6; width: 32px; height: 32px; padding: 0;"
-                               data-toggle="tooltip"
-                               title="Print"
-                               target="_blank">
+                            <button type="button"
+                            onclick="cetakThermal('{{ route('administrasi.pemeriksaan.print', $item->id_pemeriksaan) }}')"
+                            class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
+                            style="background-color: rgba(59, 130, 246, 0.12); color: #3b82f6; width: 32px; height: 32px; padding: 0;"
+                            data-toggle="tooltip"
+                            title="Print Thermal">
                                 <i class="fas fa-print"></i>
-                            </a>
+                            </button>
                         </div>
                     </td>
                 </tr>
@@ -297,25 +286,41 @@
         padding-bottom: 0;
     }
 
-    .filter-actions {
-        gap: 0.5rem;
-    }
-
-    .filter-actions .mr-2 {
-        margin-right: 0 !important;
-    }
+    .filter-actions { gap: 0.5rem; }
+    .filter-actions .mr-2 { margin-right: 0 !important; }
 </style>
 @endpush
 
 @push('js')
 <script>
     $(function () {
-        $('[data-toggle=\"tooltip\"]').tooltip();
+        $('[data-toggle="tooltip"]').tooltip();
     });
     
     // Flash message auto hide
     setTimeout(function() {
         $('.alert').fadeOut('slow');
     }, 3000);
+
+    // FUNGSI UNTUK PRINT THERMAL TANPA PINDAH HALAMAN
+    function cetakThermal(url) {
+        // Hapus iframe lama jika sudah pernah klik sebelumnya
+        $('#print-iframe').remove();
+        
+        // Buat iframe tersembunyi
+        let iframe = $('<iframe id="print-iframe" style="display:none;" src="' + url + '"></iframe>');
+        $('body').append(iframe);
+        
+        // Ketika iframe selesai memuat halaman print, otomatis panggil dialog print
+        iframe.on('load', function() {
+            try {
+                this.contentWindow.focus();
+                this.contentWindow.print();
+            } catch (e) {
+                console.error('Gagal mencetak: ', e);
+                alert('Browser memblokir fitur auto-print. Silakan izinkan popup.');
+            }
+        });
+    }
 </script>
 @endpush

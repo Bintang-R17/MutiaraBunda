@@ -258,7 +258,11 @@ class PasienController extends Controller
         }
         
         $pdf = SnappyPdf::loadView('Receptionist.pasien.pdf_history', compact('pasien', 'history'))
-            ->setPaper('a6');
+            ->setPaper('a6')
+            ->setOption('margin-top', '0')
+            ->setOption('margin-bottom', '0')
+            ->setOption('margin-left', '0')
+            ->setOption('margin-right', '0');
             
         return $pdf->inline('history_pasien_'.$pasien->id.'.pdf');
     }
