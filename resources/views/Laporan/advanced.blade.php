@@ -140,6 +140,7 @@
                         <option value="hamil" {{ request('jenis_kunjungan') == 'hamil' ? 'selected' : '' }}>Ibu Hamil</option>
                         <option value="anak" {{ request('jenis_kunjungan') == 'anak' ? 'selected' : '' }}>Pemeriksaan Anak</option>
                         <option value="imunisasi" {{ request('jenis_kunjungan') == 'imunisasi' ? 'selected' : '' }}>Imunisasi</option>
+                        <option value="kb" {{ request('jenis_kunjungan') == 'kb' ? 'selected' : '' }}>KB</option>
                     </select>
                 </div>
                 <div class="col-md-3">

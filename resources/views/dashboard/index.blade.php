@@ -122,7 +122,9 @@
                 </div>
             </div>
             <div class="card-body">
-                <canvas id="chartPemeriksaan" height="200"></canvas>
+                <div style="position: relative; height: 260px;">
+                    <canvas id="chartPemeriksaan"></canvas>
+                </div>
             </div>
         </div>
     </div>
@@ -137,7 +139,9 @@
                 </div>
             </div>
             <div class="card-body">
-                <canvas id="chartPendapatan" height="200"></canvas>
+                <div style="position: relative; height: 260px;">
+                    <canvas id="chartPendapatan"></canvas>
+                </div>
             </div>
         </div>
     </div>

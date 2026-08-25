@@ -198,7 +198,7 @@
             </div>
             <div class="p-4">
                 <div class="row">
-                    <div class="col-md-6 mb-4">
+                    <div class="col-md-4 mb-4">
                         <h6 class="font-weight-semibold mb-2">Diagnosa Terbanyak</h6>
                         <ul class="list-group">
                             @forelse($topDiagnosa as $item)
@@ -211,7 +211,7 @@
                             @endforelse
                         </ul>
                     </div>
-                    <div class="col-md-6 mb-4">
+                    <div class="col-md-4 mb-4">
                         <h6 class="font-weight-semibold mb-2">Keluhan Terbanyak</h6>
                         <ul class="list-group">
                             @forelse($topKeluhan as $item)
@@ -221,6 +221,19 @@
                                 </li>
                             @empty
                                 <li class="list-group-item text-muted">Belum ada data</li>
+                            @endforelse
+                        </ul>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <h6 class="font-weight-semibold mb-2"><i class="fas fa-syringe text-success mr-1"></i>Vaksin Terbanyak</h6>
+                        <ul class="list-group">
+                            @forelse(($topVaksin ?? collect()) as $item)
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>{{ \Illuminate\Support\Str::limit($item['label'], 45) }}</span>
+                                    <span class="badge badge-success">{{ $item['jumlah'] }}</span>
+                                </li>
+                            @empty
+                                <li class="list-group-item text-muted">Belum ada data imunisasi</li>
                             @endforelse
                         </ul>
                     </div>
