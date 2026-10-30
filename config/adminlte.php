@@ -368,19 +368,14 @@ return [
             'icon_color' => 'pink',
             'submenu' => [
                 [
-                    'text' => 'Data Bayi',
+                    'text' => 'Arsip Data Bayi',
                     'route' => 'administrasi.bayi.index',
                     'icon' => 'fas fa-baby',
                 ],
                 [
-                    'text' => 'Daftar Imunisasi',
+                    'text' => 'Arsip Imunisasi',
                     'route' => 'administrasi.imunisasi.index',
                     'icon' => 'fas fa-shield-virus',
-                ],
-                [
-                    'text' => 'Registrasi Imunisasi',
-                    'route' => 'administrasi.imunisasi.create',
-                    'icon' => 'fas fa-plus',
                 ],
             ],
         ],

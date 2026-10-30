@@ -57,9 +57,18 @@ class Pemeriksaan extends Model
         'nama_pemeriksa',
         'diagnosa',
         'tindakan',
+        'catatan_medis',
         'total_harga',
         'status',
     ];
+
+    /**
+     * Gunakan id_pemeriksaan sebagai route key agar link tetap konsisten.
+     */
+    public function getRouteKeyName(): string
+    {
+        return 'id_pemeriksaan';
+    }
 
     /**
      * Relasi ke tabel pasien

@@ -79,6 +79,19 @@ DJJ : {{ $pemeriksaan->visit->pregnancyRecord->djj ?? '-' }}
 @if($pemeriksaan->visit->pregnancyRecord->tindakan_saran && $pemeriksaan->visit->pregnancyRecord->tindakan_saran !== '-')
 Saran: {{ $pemeriksaan->visit->pregnancyRecord->tindakan_saran }}
 @endif
+@elseif($jenisKunjungan === 'imunisasi')
+[DATA IMUNISASI]
+@php
+    $vaccines = $immunizationRecords ?? $pemeriksaan->visit->immunizationRecords;
+@endphp
+@forelse($vaccines as $vaccine)
+- {{ $vaccine->jenis_imunisasi }} (Dosis ke-{{ $vaccine->dosis_ke }})
+  Lokasi: {{ $vaccine->lokasi_suntik ?: '-' }}
+  Harga : Rp {{ number_format((float) ($vaccine->harga ?? 0), 0, ',', '.') }}
+@empty
+- Belum ada data vaksin
+@endforelse
+Total Vaksin: Rp {{ number_format((float) $vaccines->sum('harga'), 0, ',', '.') }}
 @else
 [TINDAKAN / RESEP OBAT]
 @if($pemeriksaan->catatan_medis)

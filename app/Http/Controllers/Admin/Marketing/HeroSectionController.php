@@ -13,12 +13,12 @@ class HeroSectionController extends Controller
     public function index()
     {
         $heroSections = HeroSection::latest()->paginate(10);
-        return view('admin.marketing.hero.index', compact('heroSections'));
+        return view('Admin.marketing.hero.index', compact('heroSections'));
     }
 
     public function create()
     {
-        return view('admin.marketing.hero.create');
+        return view('Admin.marketing.hero.create');
     }
 
     public function store(Request $request)
@@ -60,12 +60,12 @@ class HeroSectionController extends Controller
 
     public function show(HeroSection $hero)
     {
-        return view('admin.marketing.hero.show', compact('hero'));
+        return view('Admin.marketing.hero.show', compact('hero'));
     }
 
     public function edit(HeroSection $hero)
     {
-        return view('admin.marketing.hero.edit', compact('hero'));
+        return view('Admin.marketing.hero.edit', compact('hero'));
     }
 
     public function update(Request $request, HeroSection $hero)

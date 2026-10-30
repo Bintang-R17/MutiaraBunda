@@ -17,6 +17,7 @@ Route::prefix('administrasi')->name('administrasi.')->middleware('auth')->group(
 
     Route::middleware(['check.nik.access', 'throttle:nik.access'])->group(function () {
         Route::get('pasien/{pasien}', [PasienController::class, 'show'])->name('pasien.show');
+        Route::get('pasien/{pasien}/riwayat', [PasienController::class, 'riwayat'])->name('pasien.riwayat');
         Route::get('pasien/{pasien}/edit', [PasienController::class, 'edit'])->name('pasien.edit');
         Route::put('pasien/{pasien}', [PasienController::class, 'update'])->name('pasien.update');
         Route::post('pasien/{pasien}/print-history', [PasienController::class, 'printHistory'])
@@ -24,7 +25,9 @@ Route::prefix('administrasi')->name('administrasi.')->middleware('auth')->group(
     });
 
     Route::resource('obat', ObatController::class);
-    Route::resource('bayi', BabyController::class)->middleware('check.nik.access');
+    Route::resource('bayi', BabyController::class)
+        ->only(['index', 'show'])
+        ->middleware('check.nik.access');
 
     Route::resource('pemeriksaan', PemeriksaanController::class);
     Route::get('pemeriksaan/{pemeriksaan}/print', [PemeriksaanController::class, 'print'])
@@ -34,11 +37,7 @@ Route::prefix('administrasi')->name('administrasi.')->middleware('auth')->group(
     Route::put('pemeriksaan/{pemeriksaan}/complete', [PemeriksaanController::class, 'updateComplete'])
         ->name('pemeriksaan.updateComplete');
 
-    Route::resource('imunisasi', ImmunizationController::class);
-    Route::get('imunisasi/{imunisasi}/proses', [ImmunizationController::class, 'proses'])
-        ->name('imunisasi.proses');
-    Route::put('imunisasi/{imunisasi}/proses', [ImmunizationController::class, 'updateProses'])
-        ->name('imunisasi.updateProses');
+    Route::resource('imunisasi', ImmunizationController::class)->only(['index', 'show']);
 
     Route::prefix('laporan')->name('laporan.')->group(function () {
         Route::get('/', [LaporanController::class, 'index'])->name('index');

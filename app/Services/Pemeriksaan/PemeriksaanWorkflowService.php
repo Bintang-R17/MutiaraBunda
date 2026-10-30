@@ -52,6 +52,7 @@ class PemeriksaanWorkflowService
             $pemeriksaan = new Pemeriksaan();
             $pemeriksaan->id_pemeriksaan = $idPemeriksaan;
             $pemeriksaan->id_pasien = $pasien->id;
+            $pemeriksaan->jenis_kunjungan = $validated['jenis_kunjungan'];
             $pemeriksaan->tanggal_periksa = now();
             $pemeriksaan->diagnosa = trim($validated['diagnosa']);
             $pemeriksaan->tensi = $this->dashOrFallback($validated['tensi'] ?? null, '-');
@@ -87,13 +88,29 @@ class PemeriksaanWorkflowService
      */
     public function finalize(Pemeriksaan $pemeriksaan, array $validated): void
     {
-        $pemeriksaan->update([
-            'tindakan' => $validated['tindakan'],
-            'total_harga' => $validated['total_harga'],
-            'status' => 'completed',
-        ]);
+        DB::transaction(function () use ($pemeriksaan, $validated) {
+            $pemeriksaan->update([
+                'tindakan' => $validated['tindakan'],
+                'total_harga' => $validated['total_harga'],
+                'status' => 'completed',
+            ]);
 
-        $this->syncObatPemeriksaan($pemeriksaan, $validated['obat'] ?? []);
+            $visit = $pemeriksaan->visit;
+
+            if ($visit && $visit->jenis_kunjungan === 'imunisasi' && array_key_exists('vaccines', $validated)) {
+                $total = $this->syncImmunizationRecords($visit, $this->normalizeVaccines($validated));
+                $pemeriksaan->update(['total_harga' => $total]);
+            }
+
+            if ($visit) {
+                $visit->update([
+                    'status' => 'completed',
+                    'waktu_selesai' => $visit->waktu_selesai ?? now(),
+                ]);
+            }
+
+            $this->syncObatPemeriksaan($pemeriksaan, $validated['obat'] ?? []);
+        });
     }
 
     /**
@@ -121,6 +138,18 @@ class PemeriksaanWorkflowService
                     ->whereDate('waktu_datang', $pemeriksaan->tanggal_periksa)
                     ->orderByDesc('waktu_datang')
                     ->first();
+            }
+
+            if ($visit && $visit->jenis_kunjungan === 'imunisasi' && array_key_exists('vaccines', $validated)) {
+                $total = $this->syncImmunizationRecords($visit, $this->normalizeVaccines($validated));
+                $pemeriksaan->update(['total_harga' => $total]);
+            }
+
+            if ($visit) {
+                $visit->update([
+                    'status' => 'completed',
+                    'waktu_selesai' => $visit->waktu_selesai ?? now(),
+                ]);
             }
 
             if ($visit && $visit->jenis_kunjungan === 'hamil') {
@@ -242,13 +271,16 @@ class PemeriksaanWorkflowService
                 break;
 
             case 'imunisasi':
-                ImmunizationRecord::create([
-                    'visit_id' => $visit->id,
-                    'jenis_imunisasi' => $data['jenis_imunisasi'],
-                    'dosis_ke' => $data['dosis_ke'],
-                    'lokasi_suntik' => $data['lokasi_suntik'] ?? null,
-                    'catatan_reaksi' => $data['catatan_reaksi'] ?? null,
-                ]);
+                foreach ($this->normalizeVaccines($data) as $vaccine) {
+                    ImmunizationRecord::create([
+                        'visit_id' => $visit->id,
+                        'jenis_imunisasi' => $vaccine['jenis_imunisasi'],
+                        'dosis_ke' => (int) $vaccine['dosis_ke'],
+                        'lokasi_suntik' => $vaccine['lokasi_suntik'] ?? null,
+                        'catatan_reaksi' => $vaccine['catatan_reaksi'] ?? null,
+                        'harga' => $vaccine['harga'] ?? null,
+                    ]);
+                }
                 break;
 
             case 'umum':
@@ -418,6 +450,73 @@ class PemeriksaanWorkflowService
         ]);
 
         return $newId;
+    }
+
+    /**
+     * Normalisasi data vaksin dari form baru maupun form lama.
+     */
+    private function normalizeVaccines(array $data): array
+    {
+        $vaccines = $data['vaccines'] ?? [];
+
+        if (empty($vaccines) && !empty($data['jenis_imunisasi'])) {
+            $vaccines = [[
+                'jenis_imunisasi' => $data['jenis_imunisasi'],
+                'dosis_ke' => $data['dosis_ke'] ?? 1,
+                'lokasi_suntik' => $data['lokasi_suntik'] ?? null,
+                'catatan_reaksi' => $data['catatan_reaksi'] ?? null,
+                'harga' => $data['harga'] ?? null,
+            ]];
+        }
+
+        return array_values(array_filter($vaccines, function ($vaccine) {
+            return is_array($vaccine) && !empty($vaccine['jenis_imunisasi']);
+        }));
+    }
+
+    /**
+     * Sinkronisasi record vaksin untuk satu kunjungan imunisasi.
+     */
+    private function syncImmunizationRecords(Visit $visit, array $vaccines): float
+    {
+        $keptIds = [];
+        $total = 0.0;
+
+        foreach ($vaccines as $vaccine) {
+            $harga = (float) ($vaccine['harga'] ?? 0);
+            $total += $harga;
+
+            $record = null;
+            if (!empty($vaccine['id'])) {
+                $record = ImmunizationRecord::where('visit_id', $visit->id)
+                    ->whereKey($vaccine['id'])
+                    ->first();
+            }
+
+            $payload = [
+                'jenis_imunisasi' => $vaccine['jenis_imunisasi'],
+                'dosis_ke' => (int) ($vaccine['dosis_ke'] ?? 1),
+                'lokasi_suntik' => $vaccine['lokasi_suntik'] ?? null,
+                'catatan_reaksi' => $vaccine['catatan_reaksi'] ?? null,
+                'harga' => $harga,
+            ];
+
+            if ($record) {
+                $record->update($payload);
+                $keptIds[] = $record->id;
+            } else {
+                $record = ImmunizationRecord::create($payload + ['visit_id' => $visit->id]);
+                $keptIds[] = $record->id;
+            }
+        }
+
+        $deleteQuery = ImmunizationRecord::where('visit_id', $visit->id);
+        if (!empty($keptIds)) {
+            $deleteQuery->whereNotIn('id', $keptIds);
+        }
+        $deleteQuery->delete();
+
+        return $total;
     }
 
     /**

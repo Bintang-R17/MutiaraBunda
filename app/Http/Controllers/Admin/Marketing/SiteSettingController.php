@@ -15,7 +15,7 @@ class SiteSettingController extends Controller
     public function index()
     {
         $siteSettings = SiteSetting::latest()->paginate(10);
-        return view('admin.marketing.site-settings.index', compact('siteSettings'));
+        return view('Admin.marketing.site-settings.index', compact('siteSettings'));
     }
 
     /**
@@ -23,7 +23,7 @@ class SiteSettingController extends Controller
      */
     public function create()
     {
-        return view('admin.marketing.site-settings.create');
+        return view('Admin.marketing.site-settings.create');
     }
 
     /**
@@ -93,7 +93,7 @@ class SiteSettingController extends Controller
      */
     public function show(SiteSetting $siteSetting)
     {
-        return view('admin.marketing.site-settings.show', compact('siteSetting'));
+        return view('Admin.marketing.site-settings.show', compact('siteSetting'));
     }
 
     /**
@@ -101,7 +101,7 @@ class SiteSettingController extends Controller
      */
     public function edit(SiteSetting $siteSetting)
     {
-        return view('admin.marketing.site-settings.edit', compact('siteSetting'));
+        return view('Admin.marketing.site-settings.edit', compact('siteSetting'));
     }
 
     /**

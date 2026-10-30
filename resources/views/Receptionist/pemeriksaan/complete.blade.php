@@ -43,6 +43,21 @@
         $existingObat = [['id_obat' => '', 'jumlah' => 1]];
     }
 
+    $existingVaccines = old('vaccines');
+
+    if ($existingVaccines === null) {
+        $existingVaccines = ($visit?->immunizationRecords ?? collect())->map(function ($item) {
+            return [
+                'id' => $item->id,
+                'jenis_imunisasi' => $item->jenis_imunisasi,
+                'dosis_ke' => $item->dosis_ke,
+                'lokasi_suntik' => $item->lokasi_suntik,
+                'catatan_reaksi' => $item->catatan_reaksi,
+                'harga' => $item->harga,
+            ];
+        })->toArray();
+    }
+
     $jenisVisit = $visit->jenis_kunjungan ?? 'umum';
 @endphp
 
@@ -92,6 +107,8 @@
                                 <span class="badge badge-soft-warning">PEMERIKSAAN ANAK</span>
                             @elseif($jenisVisit === 'kb')
                                 <span class="badge badge-soft-info">KB</span>
+                            @elseif($jenisVisit === 'imunisasi')
+                                <span class="badge badge-soft-success">IMUNISASI</span>
                             @else
                                 <span class="badge badge-soft-primary">UMUM</span>
                             @endif
@@ -235,6 +252,7 @@
                             min="0"
                             step="1000"
                             value="{{ old('total_harga', $pemeriksaan->total_harga) }}"
+                            {{ $jenisVisit === 'imunisasi' ? 'readonly' : '' }}
                             required>
                         @error('total_harga')
                             <span class="invalid-feedback">{{ $message }}</span>
@@ -324,6 +342,63 @@
                                     @enderror
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                @endif
+
+                @if($jenisVisit === 'imunisasi')
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-white border-bottom">
+                            <h3 class="card-title font-weight-semibold mb-0">
+                                <x-heroicon type="bold" name="shield-check" class="w-5 h-5 inline-block text-gray-400" /> Vaksin & Harga
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            @if(empty($existingVaccines))
+                                <div class="alert alert-warning mb-0">Belum ada data vaksin pada kunjungan ini.</div>
+                            @else
+                                <div class="table-responsive">
+                                    <table class="table table-sm mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Vaksin</th>
+                                                <th width="90">Dosis</th>
+                                                <th width="150">Harga</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($existingVaccines as $i => $vaccine)
+                                                <tr>
+                                                    <td>
+                                                        <input type="hidden" name="vaccines[{{ $i }}][id]" value="{{ $vaccine['id'] ?? '' }}">
+                                                        <input type="hidden" name="vaccines[{{ $i }}][jenis_imunisasi]" value="{{ $vaccine['jenis_imunisasi'] ?? '' }}">
+                                                        <input type="hidden" name="vaccines[{{ $i }}][dosis_ke]" value="{{ $vaccine['dosis_ke'] ?? 1 }}">
+                                                        <input type="hidden" name="vaccines[{{ $i }}][lokasi_suntik]" value="{{ $vaccine['lokasi_suntik'] ?? '' }}">
+                                                        <input type="hidden" name="vaccines[{{ $i }}][catatan_reaksi]" value="{{ $vaccine['catatan_reaksi'] ?? '' }}">
+                                                        <span class="font-weight-semibold">{{ $vaccine['jenis_imunisasi'] ?? '-' }}</span>
+                                                    </td>
+                                                    <td>Ke-{{ $vaccine['dosis_ke'] ?? 1 }}</td>
+                                                    <td>
+                                                        <div class="input-group input-group-sm">
+                                                            <div class="input-group-prepend">
+                                                                <span class="input-group-text">Rp</span>
+                                                            </div>
+                                                            <input
+                                                                type="number"
+                                                                name="vaccines[{{ $i }}][harga]"
+                                                                class="form-control vaccine-price @error('vaccines.'.$i.'.harga') is-invalid @enderror"
+                                                                min="0"
+                                                                step="1000"
+                                                                value="{{ old('vaccines.'.$i.'.harga', $vaccine['harga'] ?? 0) }}"
+                                                                required>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 @endif
@@ -438,7 +513,8 @@
         justify-content: center;
         gap: .35rem;
         border: 0 !important;
-        transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .08s ease;
+        transition: none !important;
+        box-shadow: none !important;
     }
 
     .btn-tonal-neutral {
@@ -446,31 +522,9 @@
         color: #4b5563;
     }
 
-    .btn-tonal-neutral:hover,
-    .btn-tonal-neutral:focus {
-        background-color: rgba(107, 114, 128, 0.18);
-        color: #374151;
-    }
-
-    .btn-tonal-neutral:active {
-        background-color: rgba(107, 114, 128, 0.24) !important;
-        color: #1f2937 !important;
-    }
-
     .btn-tonal-primary {
         background-color: rgba(20, 125, 115, 0.12);
         color: #147d73;
-    }
-
-    .btn-tonal-primary:hover,
-    .btn-tonal-primary:focus {
-        background-color: rgba(20, 125, 115, 0.18);
-        color: #0f665e;
-    }
-
-    .btn-tonal-primary:active {
-        background-color: rgba(20, 125, 115, 0.24) !important;
-        color: #0b4f49 !important;
     }
 
     .btn-tonal-danger {
@@ -478,28 +532,11 @@
         color: #dc2626;
     }
 
-    .btn-tonal-danger:hover,
-    .btn-tonal-danger:focus {
-        background-color: rgba(239, 68, 68, 0.18);
-        color: #b91c1c;
-    }
-
-    .btn-tonal-danger:active {
-        background-color: rgba(239, 68, 68, 0.24) !important;
-        color: #991b1b !important;
-    }
-
     .remove-obat {
         width: 36px;
         height: 32px;
         padding: 0;
         border-radius: .35rem;
-    }
-
-    .btn-tonal-neutral:active,
-    .btn-tonal-primary:active,
-    .btn-tonal-danger:active {
-        transform: translateY(1px);
     }
 
     .status-pill {
@@ -682,6 +719,24 @@
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
 $(document).ready(function() {
+    const jenisVisit = @json($jenisVisit);
+
+    function updateImmunizationTotal() {
+        if (jenisVisit !== 'imunisasi') {
+            return;
+        }
+
+        let total = 0;
+        $('.vaccine-price').each(function () {
+            total += parseFloat($(this).val()) || 0;
+        });
+
+        $('#total_harga').val(total);
+    }
+
+    $('.vaccine-price').on('input change', updateImmunizationTotal);
+    updateImmunizationTotal();
+
     function initSelect2(context) {
         context.find('.select2').select2({
             placeholder: '-- Pilih Obat --',

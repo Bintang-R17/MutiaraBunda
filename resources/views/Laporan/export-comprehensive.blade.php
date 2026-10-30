@@ -107,8 +107,8 @@
                             @php $v = $item->visit; @endphp
                             @if($v->jenis_kunjungan == 'hamil' && $v->pregnancyRecord)
                                 LILA: {{ $v->pregnancyRecord->lila ?? '-' }}cm; TFU: {{ $v->pregnancyRecord->tinggi_fundus ?? '-' }}cm;
-                            @elseif($v->jenis_kunjungan == 'imunisasi' && $v->immunizationRecord)
-                                Vaksin: {{ $v->immunizationRecord->jenis_imunisasi }}; Dosis: {{ $v->immunizationRecord->dosis_ke }};
+                            @elseif($v->jenis_kunjungan == 'imunisasi' && $v->immunizationRecords->isNotEmpty())
+                                Vaksin: {{ $v->immunizationRecords->map(fn ($record) => $record->jenis_imunisasi . ' (Ke-' . $record->dosis_ke . ')')->implode('; ') }};
                             @elseif($v->jenis_kunjungan == 'kb' && $v->kbRecord)
                                 Metode: {{ $v->kbRecord->metode_kb }}; Detail: {{ $v->kbRecord->jenis_detail }};
                             @else

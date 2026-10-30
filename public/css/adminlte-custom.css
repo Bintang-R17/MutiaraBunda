@@ -646,3 +646,81 @@ aside.main-sidebar .nav-treeview > .nav-item > .nav-link.active .nav-icon {
     color: inherit !important;
 }
 
+/* ========================================
+   FLAT TONAL ACTION BUTTONS
+   Same calm feel as the eye/print icon buttons in data tables:
+   tonal background, no hover fill, no focus glow, no press shift.
+   ======================================== */
+.btn-flat,
+html body .btn-flat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border: 0 !important;
+    background-image: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+}
+
+html body .btn-flat.btn-sm {
+    height: 32px;
+    padding: 0 0.75rem;
+}
+
+html body .btn-flat.btn-flat-icon {
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+}
+
+html body .btn-flat-primary,
+html body .btn-flat-primary:hover,
+html body .btn-flat-primary:focus,
+html body .btn-flat-primary:active,
+html body .btn-flat-primary.active {
+    background-color: rgba(20, 125, 115, 0.12) !important;
+    color: #147d73 !important;
+    border-color: transparent !important;
+}
+
+html body .btn-flat-neutral,
+html body .btn-flat-neutral:hover,
+html body .btn-flat-neutral:focus,
+html body .btn-flat-neutral:active,
+html body .btn-flat-neutral.active {
+    background-color: rgba(107, 114, 128, 0.12) !important;
+    color: #4b5563 !important;
+    border-color: transparent !important;
+}
+
+html body .btn-flat-blue,
+html body .btn-flat-blue:hover,
+html body .btn-flat-blue:focus,
+html body .btn-flat-blue:active,
+html body .btn-flat-blue.active {
+    background-color: rgba(59, 130, 246, 0.12) !important;
+    color: #3b82f6 !important;
+    border-color: transparent !important;
+}
+
+html body .btn-flat-amber,
+html body .btn-flat-amber:hover,
+html body .btn-flat-amber:focus,
+html body .btn-flat-amber:active,
+html body .btn-flat-amber.active {
+    background-color: rgba(245, 158, 11, 0.12) !important;
+    color: #d97706 !important;
+    border-color: transparent !important;
+}
+
+html body .btn-flat-danger,
+html body .btn-flat-danger:hover,
+html body .btn-flat-danger:focus,
+html body .btn-flat-danger:active,
+html body .btn-flat-danger.active {
+    background-color: rgba(239, 68, 68, 0.12) !important;
+    color: #dc2626 !important;
+    border-color: transparent !important;
+}
+

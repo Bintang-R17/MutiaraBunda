@@ -254,6 +254,34 @@
                 </div>
             </div>
 
+            <div class="row" id="parent-fields" style="display: none;">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="nama_ibu">Nama Ibu</label>
+                        <input type="text" name="nama_ibu" id="nama_ibu"
+                               class="form-control @error('nama_ibu') is-invalid @enderror"
+                               value="{{ old('nama_ibu', $pasien->nama_ibu) }}" placeholder="Nama ibu pasien">
+                        @error('nama_ibu')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="nama_ayah">Nama Ayah</label>
+                        <input type="text" name="nama_ayah" id="nama_ayah"
+                               class="form-control @error('nama_ayah') is-invalid @enderror"
+                               value="{{ old('nama_ayah', $pasien->nama_ayah) }}" placeholder="Nama ayah pasien">
+                        @error('nama_ayah')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+                <div class="col-12">
+                    <small class="form-text text-muted mb-3">Data orang tua ditampilkan untuk pasien berusia 5 tahun atau kurang.</small>
+                </div>
+            </div>
+
             <div class="alert" style="background-color: var(--mb-primary-soft, #e6f4f2); border-color: var(--mb-primary-border-soft, #9fd6cf); color: var(--mb-primary-ink, #0d5f57);">
                 <x-heroicon name="information-circle" class="w-5 h-5 inline-block" />
                 Field bertanda <span class="text-danger">*</span> wajib diisi.
@@ -300,4 +328,32 @@
     /* Button Gap */
     .gap-2 > * + * { margin-left: 0.5rem; }
 </style>
+@endpush
+
+@push('js')
+<script>
+$(function () {
+    function toggleParentFields() {
+        const value = $('#tanggal_lahir').val();
+        if (!value) {
+            $('#parent-fields').hide();
+            return;
+        }
+
+        const birthDate = new Date(value + 'T00:00:00');
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+
+        $('#parent-fields').toggle(age <= 5);
+    }
+
+    $('#tanggal_lahir').on('change input', toggleParentFields);
+    toggleParentFields();
+});
+</script>
 @endpush

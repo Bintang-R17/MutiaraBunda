@@ -209,8 +209,8 @@
                                             <span class="mr-2"><b>Usia:</b> {{ $rec->pregnancyRecord->usia_kehamilan }} mg</span>
                                             <span class="mr-2"><b>TFU:</b> {{ $rec->pregnancyRecord->tinggi_fundus ?? '-' }} </span>
                                         </div>
-                                    @elseif($rec->jenis_kunjungan == 'imunisasi' && $rec->immunizationRecord)
-                                        <span><b>Vaksin:</b> {{ $rec->immunizationRecord->jenis_imunisasi }} (Ke-{{ $rec->immunizationRecord->dosis_ke }})</span>
+                                    @elseif($rec->jenis_kunjungan == 'imunisasi' && $rec->immunizationRecords->isNotEmpty())
+                                        <span><b>Vaksin:</b> {{ $rec->immunizationRecords->map(fn ($record) => $record->jenis_imunisasi . ' (Ke-' . $record->dosis_ke . ')')->implode('; ') }}</span>
                                     @elseif($rec->jenis_kunjungan == 'kb' && $rec->kbRecord)
                                         <span><b>Metode:</b> {{ $rec->kbRecord->metode_kb }}</span>
                                     @else

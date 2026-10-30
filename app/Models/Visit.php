@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * @property int $id
+ * @property int|null $legacy_registration_id
  * @property int $patient_id
  * @property int|null $bidan_id
  * @property string $jenis_kunjungan
@@ -19,6 +21,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class Visit extends Model
 {
     protected $fillable = [
+        'legacy_registration_id',
         'patient_id',
         'bidan_id',
         'jenis_kunjungan',
@@ -29,6 +32,7 @@ class Visit extends Model
     ];
 
     protected $casts = [
+        'legacy_registration_id' => 'integer',
         'waktu_datang' => 'datetime',
         'waktu_selesai' => 'datetime',
     ];
@@ -81,11 +85,19 @@ class Visit extends Model
     }
 
     /**
-     * Relasi ke Immunization Record
+     * Relasi ke Immunization Record (satu kunjungan bisa berisi beberapa vaksin)
+     */
+    public function immunizationRecords(): HasMany
+    {
+        return $this->hasMany(ImmunizationRecord::class);
+    }
+
+    /**
+     * Relasi kompatibilitas untuk data lama yang hanya menyimpan satu vaksin.
      */
     public function immunizationRecord(): HasOne
     {
-        return $this->hasOne(ImmunizationRecord::class);
+        return $this->hasOne(ImmunizationRecord::class)->orderBy('id');
     }
 
     /**

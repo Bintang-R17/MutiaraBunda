@@ -234,9 +234,14 @@
             <h3 class="card-title font-weight-semibold mb-0">
                 <x-heroicon name="clipboard-document-list" class="w-5 h-5 inline-block text-gray-400" /> Riwayat Pemeriksaan
             </h3>
-            <span class="badge badge-theme-primary">
-                {{ $pasien->pemeriksaan->count() }} Kunjungan
-            </span>
+            <div class="d-flex align-items-center">
+                <span class="badge badge-theme-primary mr-2">
+                    {{ $pasien->pemeriksaan->count() }} Kunjungan
+                </span>
+                <a href="{{ route('administrasi.pasien.riwayat', $pasien->id) }}" class="btn btn-flat btn-flat-primary btn-sm">
+                    <x-heroicon name="document-text" class="w-4 h-4 inline-block" /> Riwayat Lengkap
+                </a>
+            </div>
         </div>
     </div>
 
@@ -253,9 +258,12 @@
                                 <input type="checkbox" id="checkAll">
                             </th>
                             <th>Tanggal</th>
+                            <th width="120">Jenis</th>
                             <th>Diagnosa</th>
                             <th>Tindakan</th>
+                            <th width="130">Biaya</th>
                             <th width="120">Status</th>
+                            <th width="90" class="text-center">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -264,18 +272,36 @@
                             <td class="text-center">
                                 <input type="checkbox" name="print_ids[]" value="{{ $item->id_pemeriksaan }}" class="checkbox-item">
                             </td>
+                            @php
+                                $jenis = $item->visit->jenis_kunjungan ?? null;
+                                $jenisMeta = [
+                                    'hamil' => ['Ibu Hamil', 'badge-danger'],
+                                    'anak' => ['Anak', 'badge-info'],
+                                    'imunisasi' => ['Imunisasi', 'badge-success'],
+                                    'umum' => ['Umum', 'badge-secondary'],
+                                    'kb' => ['KB', 'badge-warning'],
+                                ][$jenis] ?? ['-', 'badge-light'];
+                            @endphp
                             <td>
                                 <strong>{{ \Carbon\Carbon::parse($item->tanggal_periksa)->format('d/m/Y') }}</strong><br>
                                 <small class="text-muted">{{ \Carbon\Carbon::parse($item->tanggal_periksa)->format('H:i') }}</small>
                             </td>
+                            <td><span class="badge {{ $jenisMeta[1] }}">{{ $jenisMeta[0] }}</span></td>
                             <td>{{ $item->diagnosa ?? '-' }}</td>
                             <td>{{ $item->tindakan ?? '-' }}</td>
+                            <td>Rp {{ number_format($item->total_harga ?? 0, 0, ',', '.') }}</td>
                             <td>
                                 @if($item->status === 'completed')
                                     <span class="badge badge-success">Completed</span>
                                 @else
                                     <span class="badge badge-secondary">Pending</span>
                                 @endif
+                            </td>
+                            <td class="text-center">
+                                <a href="{{ route('administrasi.pemeriksaan.show', $item->id_pemeriksaan) }}"
+                                   class="btn btn-flat btn-flat-primary btn-sm btn-flat-icon" title="Detail pemeriksaan">
+                                    <i class="fas fa-eye"></i>
+                                </a>
                             </td>
                         </tr>
                         @endforeach
@@ -284,7 +310,7 @@
             </div>
 
             <div class="p-3 bg-light border-top">
-                <button type="submit" class="btn btn-theme-primary btn-sm" id="btnPrint">
+                <button type="submit" class="btn btn-flat btn-flat-primary btn-sm" id="btnPrint">
                     <x-heroicon name="printer" class="w-4 h-4 inline-block" /> Print Terpilih
                 </button>
             </div>

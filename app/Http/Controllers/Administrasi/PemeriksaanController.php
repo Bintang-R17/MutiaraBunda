@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Administrasi;
 
 use App\Http\Controllers\Controller;
 
+use App\Models\ImmunizationVaccine;
 use App\Models\Pemeriksaan;
 use App\Models\Visit;
 use App\Services\Pemeriksaan\PemeriksaanWorkflowService;
@@ -69,7 +70,9 @@ class PemeriksaanController extends Controller
     // Form pendaftaran pemeriksaan
     public function create()
     {
-        return view('Receptionist.pemeriksaan.create');
+        $vaccineOptions = ImmunizationVaccine::jenisVaksinList();
+
+        return view('Receptionist.pemeriksaan.create', compact('vaccineOptions'));
     }
 
     // Proses simpan pendaftaran pemeriksaan
@@ -102,11 +105,17 @@ class PemeriksaanController extends Controller
     {
         $pemeriksaan->load('pasien', 'obatPemeriksaan.obat');
         
-        // Load visit data jika ada
-        $visit = Visit::where('patient_id', $pemeriksaan->id_pasien)
-                     ->whereDate('waktu_datang', $pemeriksaan->tanggal_periksa)
-                     ->with(['pregnancyRecord', 'childRecord', 'immunizationRecord', 'generalRecord', 'kbRecord'])
-                     ->first();
+        $visit = $pemeriksaan->visit;
+        if ($visit) {
+            $visit->load(['pregnancyRecord', 'childRecord', 'immunizationRecords', 'generalRecord', 'kbRecord']);
+        } else {
+            $visit = Visit::where('patient_id', $pemeriksaan->id_pasien)
+                         ->whereDate('waktu_datang', $pemeriksaan->tanggal_periksa)
+                         ->with(['pregnancyRecord', 'childRecord', 'immunizationRecords', 'generalRecord', 'kbRecord'])
+                         ->first();
+        }
+
+        $immunizationRecords = $visit?->immunizationRecords ?? collect();
         
         // Get specific record based on jenis kunjungan
         $visitRecord = null;
@@ -114,20 +123,21 @@ class PemeriksaanController extends Controller
             $visitRecord = match($visit->jenis_kunjungan) {
                 'hamil' => $visit->pregnancyRecord,
                 'anak' => $visit->childRecord,
-                'imunisasi' => $visit->immunizationRecord,
+                'imunisasi' => $immunizationRecords->first(),
                 'umum' => $visit->generalRecord,
                 'kb' => $visit->kbRecord,
                 default => null,
             };
         }
         
-        return view('Receptionist.pemeriksaan.show', compact('pemeriksaan', 'visit', 'visitRecord'));
+        return view('Receptionist.pemeriksaan.show', compact('pemeriksaan', 'visit', 'visitRecord', 'immunizationRecords'));
     }
 
     // Form pengisian hasil pemeriksaan
     public function edit(Pemeriksaan $pemeriksaan)
     {
-        $pemeriksaan->load('pasien');
+        $pemeriksaan->load(['pasien', 'visit.immunizationRecords']);
+
         return view('Receptionist.pemeriksaan.edit', compact('pemeriksaan'));
     }
 
@@ -156,7 +166,7 @@ class PemeriksaanController extends Controller
         $pemeriksaan = Pemeriksaan::with([
             'visit.pregnancyRecord',
             'visit.childRecord',
-            'visit.immunizationRecord',
+            'visit.immunizationRecords',
             'visit.generalRecord',
             'visit.kbRecord',
             'pasien'
@@ -169,12 +179,13 @@ class PemeriksaanController extends Controller
         }
 
         $jenisKunjungan = $visit->jenis_kunjungan;
+        $immunizationRecords = $visit->immunizationRecords;
 
         // Ambil record spesifik berdasarkan jenis
         $visitRecord = match ($jenisKunjungan) {
             'hamil'      => $visit->pregnancyRecord,
             'anak'       => $visit->childRecord,
-            'imunisasi'  => $visit->immunizationRecord,
+            'imunisasi'  => $immunizationRecords->first(),
             'umum'       => $visit->generalRecord,
             'kb'         => $visit->kbRecord,
             default      => null,
@@ -183,6 +194,7 @@ class PemeriksaanController extends Controller
         return view('Receptionist.pemeriksaan.print', [
             'pemeriksaan'   => $pemeriksaan,
             'visitRecord'   => $visitRecord,
+            'immunizationRecords' => $immunizationRecords,
             'jenisKunjungan'=> $jenisKunjungan,
         ]);
     }
@@ -191,7 +203,7 @@ class PemeriksaanController extends Controller
     public function completeForm(Pemeriksaan $pemeriksaan)
     {
         // Load relasi pasien dan visit
-        $pemeriksaan->load('pasien', 'visit.pregnancyRecord', 'visit.childRecord', 'visit.immunizationRecord', 'visit.generalRecord');
+        $pemeriksaan->load('pasien', 'visit.pregnancyRecord', 'visit.childRecord', 'visit.immunizationRecords', 'visit.generalRecord');
         
         // Get visit dari relasi
         $visit = $pemeriksaan->visit;
@@ -200,7 +212,7 @@ class PemeriksaanController extends Controller
         if (!$visit) {
             $visit = Visit::where('patient_id', $pemeriksaan->id_pasien)
                          ->whereDate('waktu_datang', $pemeriksaan->tanggal_periksa)
-                         ->with(['pregnancyRecord', 'childRecord', 'immunizationRecord', 'generalRecord'])
+                         ->with(['pregnancyRecord', 'childRecord', 'immunizationRecords', 'generalRecord'])
                          ->first();
         }
 

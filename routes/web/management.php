@@ -12,11 +12,6 @@ use App\Http\Controllers\Admin\Marketing\TeamController;
 
 Route::prefix('management')->name('management.')->middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
-
-    Route::get('/analytics', function () {
-        return redirect()->route('management.dashboard');
-    })->name('analytics');
 
     Route::prefix('marketing')->group(function () {
         Route::prefix('about')->name('about.')->group(function () {

@@ -18,11 +18,13 @@ class ImmunizationRegistration extends Model
         'petugas_registrasi',
         'petugas_vaksinasi',
         'waktu_selesai',
+        'migrated_at',
     ];
 
     protected $casts = [
         'tanggal_registrasi' => 'date',
         'waktu_selesai' => 'datetime',
+        'migrated_at' => 'datetime',
     ];
 
     /**

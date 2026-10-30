@@ -37,7 +37,10 @@ class LandingPageController extends Controller
      */
     public function about()
     {
-        return view('LandingPage.about');
+        $siteSetting = SiteSetting::first();
+        $aboutSection = AboutSection::getActive();
+
+        return view('LandingPage.about', compact('siteSetting', 'aboutSection'));
     }
 
     /**
@@ -45,7 +48,10 @@ class LandingPageController extends Controller
      */
     public function services()
     {
-        return view('LandingPage.services');
+        $siteSetting = SiteSetting::first();
+        $services = Service::getActive();
+
+        return view('LandingPage.services', compact('siteSetting', 'services'));
     }
 
     /**
@@ -53,6 +59,9 @@ class LandingPageController extends Controller
      */
     public function contact()
     {
-        return view('LandingPage.contact');
+        $siteSetting = SiteSetting::first();
+        $contactSection = ContactSection::getActive();
+
+        return view('LandingPage.contact', compact('siteSetting', 'contactSection'));
     }
 }

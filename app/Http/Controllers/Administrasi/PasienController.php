@@ -155,7 +155,16 @@ class PasienController extends Controller
     {
         $validated = $request->validate([
             'nama' => 'required|string|max:100',
+            'nama_kk' => 'nullable|string|max:100',
+            'nama_ibu' => 'nullable|string|max:100',
+            'nama_ayah' => 'nullable|string|max:100',
             'alamat' => 'nullable|string|max:255',
+            'dukuh' => 'nullable|string|max:100',
+            'rt' => 'nullable|string|max:3',
+            'rw' => 'nullable|string|max:3',
+            'desa' => 'nullable|string|max:100',
+            'kecamatan' => 'nullable|string|max:100',
+            'kabupaten' => 'nullable|string|max:100',
             'no_telp' => 'nullable|string|max:20',
             'tanggal_lahir' => 'nullable|date',
             'jenis_kelamin' => 'nullable|in:L,P',
@@ -185,8 +194,38 @@ class PasienController extends Controller
     {
         // Load relasi pemeriksaan (history medical record)
         $pasien->load('pemeriksaan');
-        $riwayat = $pasien->pemeriksaan()->orderBy('tanggal_periksa', 'desc')->get();
+        $riwayat = $pasien->pemeriksaan()
+            ->with('visit')
+            ->orderBy('tanggal_periksa', 'desc')
+            ->get();
         return view('Receptionist.pasien.show', compact('pasien', 'riwayat'));
+    }
+
+    // Riwayat pemeriksaan lengkap per pasien
+    public function riwayat(Pasien $pasien)
+    {
+        $riwayat = $pasien->pemeriksaan()
+            ->with([
+                'pasien',
+                'visit.pregnancyRecord',
+                'visit.childRecord',
+                'visit.immunizationRecord',
+                'visit.generalRecord',
+                'visit.kbRecord',
+                'visit.bidan',
+                'obatPemeriksaan.obat',
+            ])
+            ->orderByDesc('tanggal_periksa')
+            ->paginate(10);
+
+        $ringkasan = [
+            'total' => $pasien->pemeriksaan()->count(),
+            'selesai' => $pasien->pemeriksaan()->where('status', 'completed')->count(),
+            'pending' => $pasien->pemeriksaan()->where('status', 'pending')->count(),
+            'total_biaya' => (float) $pasien->pemeriksaan()->sum('total_harga'),
+        ];
+
+        return view('Receptionist.pasien.riwayat', compact('pasien', 'riwayat', 'ringkasan'));
     }
 
     // Form edit
@@ -200,7 +239,16 @@ class PasienController extends Controller
     {
         $validated = $request->validate([
             'nama' => 'required|string|max:100',
+            'nama_kk' => 'nullable|string|max:100',
+            'nama_ibu' => 'nullable|string|max:100',
+            'nama_ayah' => 'nullable|string|max:100',
             'alamat' => 'nullable|string|max:255',
+            'dukuh' => 'nullable|string|max:100',
+            'rt' => 'nullable|string|max:3',
+            'rw' => 'nullable|string|max:3',
+            'desa' => 'nullable|string|max:100',
+            'kecamatan' => 'nullable|string|max:100',
+            'kabupaten' => 'nullable|string|max:100',
             'no_telp' => 'nullable|string|max:20',
             'tanggal_lahir' => 'nullable|date',
             'jenis_kelamin' => 'nullable|in:L,P',
@@ -287,8 +335,18 @@ class PasienController extends Controller
                 }
             })
             ->limit(10)
-            ->get(['id', 'nama', 'alamat', 'no_telp', 'tanggal_lahir', 'jenis_kelamin']);
-        
+            ->get(['id', 'nama', 'alamat', 'no_telp', 'tanggal_lahir', 'jenis_kelamin'])
+            ->map(function (Pasien $pasien) {
+                return [
+                    'id' => $pasien->id,
+                    'nama' => $pasien->nama,
+                    'alamat' => $pasien->alamat,
+                    'no_telp' => $pasien->no_telp,
+                    'tanggal_lahir' => $pasien->tanggal_lahir?->format('Y-m-d'),
+                    'jenis_kelamin' => $pasien->jenis_kelamin,
+                ];
+            });
+
         return response()->json($pasien);
     }
 

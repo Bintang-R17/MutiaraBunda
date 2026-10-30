@@ -13,9 +13,9 @@
             <div>
                 <h4 class="font-bold text-white mb-4 uppercase text-xs tracking-wider">Tautan Cepat</h4>
                 <ul class="space-y-2">
-                    <li><a href="#layanan" class="text-clinic-100/80 hover:text-clinic-orange transition-colors text-sm">Layanan Kami</a></li>
-                    <li><a href="#fasilitas" class="text-clinic-100/80 hover:text-clinic-orange transition-colors text-sm">Fasilitas Klinik</a></li>
-                    <li><a href="#bidan" class="text-clinic-100/80 hover:text-clinic-orange transition-colors text-sm">Dokter & Bidan</a></li>
+                    <li><a href="{{ route('home') }}#layanan" class="text-clinic-100/80 hover:text-clinic-orange transition-colors text-sm">Layanan Kami</a></li>
+                    <li><a href="{{ route('home') }}#fasilitas" class="text-clinic-100/80 hover:text-clinic-orange transition-colors text-sm">Fasilitas Klinik</a></li>
+                    <li><a href="{{ route('home') }}#bidan" class="text-clinic-100/80 hover:text-clinic-orange transition-colors text-sm">Dokter & Bidan</a></li>
                 </ul>
             </div>
             

@@ -12,12 +12,12 @@ class ServiceController extends Controller
     public function index()
     {
         $services = Service::orderBy('display_order')->paginate(10);
-        return view('admin.marketing.services.index', compact('services'));
+        return view('Admin.marketing.services.index', compact('services'));
     }
 
     public function create()
     {
-        return view('admin.marketing.services.create');
+        return view('Admin.marketing.services.create');
     }
 
     public function store(Request $request)
@@ -40,12 +40,12 @@ class ServiceController extends Controller
 
     public function show(Service $service)
     {
-        return view('admin.marketing.services.show', compact('service'));
+        return view('Admin.marketing.services.show', compact('service'));
     }
 
     public function edit(Service $service)
     {
-        return view('admin.marketing.services.edit', compact('service'));
+        return view('Admin.marketing.services.edit', compact('service'));
     }
 
     public function update(Request $request, Service $service)

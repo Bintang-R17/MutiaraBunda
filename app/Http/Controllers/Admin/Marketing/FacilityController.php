@@ -12,12 +12,12 @@ class FacilityController extends Controller
     public function index()
     {
         $facilities = Facility::orderBy('display_order')->orderBy('id')->paginate(10);
-        return view('admin.marketing.facilities.index', compact('facilities'));
+        return view('Admin.marketing.facilities.index', compact('facilities'));
     }
 
     public function create()
     {
-        return view('admin.marketing.facilities.create');
+        return view('Admin.marketing.facilities.create');
     }
 
     public function store(Request $request)
@@ -41,12 +41,12 @@ class FacilityController extends Controller
 
     public function show(Facility $facility)
     {
-        return view('admin.marketing.facilities.show', compact('facility'));
+        return view('Admin.marketing.facilities.show', compact('facility'));
     }
 
     public function edit(Facility $facility)
     {
-        return view('admin.marketing.facilities.edit', compact('facility'));
+        return view('Admin.marketing.facilities.edit', compact('facility'));
     }
 
     public function update(Request $request, Facility $facility)

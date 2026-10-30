@@ -110,10 +110,9 @@
             </div>
             @if($registration->isPending())
             <div class="card-footer">
-                <a href="{{ route('administrasi.imunisasi.proses', $registration->id) }}" 
-                   class="btn btn-success btn-block">
-                    <i class="fas fa-syringe"></i> Proses Vaksinasi
-                </a>
+                <div class="alert alert-light border mb-0 small">
+                    <i class="fas fa-info-circle"></i> Data arsip. Proses vaksinasi baru dilakukan melalui menu Pemeriksaan.
+                </div>
             </div>
             @endif
         </div>

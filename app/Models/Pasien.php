@@ -8,8 +8,11 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * @property int $id
+ * @property int|null $legacy_baby_id
  * @property string|null $nama
  * @property string|null $nama_kk
+ * @property string|null $nama_ibu
+ * @property string|null $nama_ayah
  * @property string|null $nik
  * @property string|null $nik_hash
  * @property string|null $nik_last4
@@ -33,8 +36,11 @@ class Pasien extends Model
     public $timestamps = true; // Enable timestamps untuk audit
 
     protected $fillable = [
+        'legacy_baby_id',
         'nama',
         'nama_kk',
+        'nama_ibu',
+        'nama_ayah',
         'nik',
         'alamat',
         'dukuh',
@@ -52,6 +58,7 @@ class Pasien extends Model
      * Atribut yang akan di-cast
      */
     protected $casts = [
+        'legacy_baby_id' => 'integer',
         'tanggal_lahir' => 'date',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
@@ -207,7 +214,23 @@ class Pasien extends Model
      */
     public function getUmurAttribute(): int
     {
+        if (empty($this->tanggal_lahir)) {
+            return 0;
+        }
+
         return \Carbon\Carbon::parse($this->tanggal_lahir)->age;
+    }
+
+    /**
+     * Pasien boleh menerima imunisasi sampai usia 5 tahun (inklusif).
+     */
+    public function isEligibleForImmunization(): bool
+    {
+        if (empty($this->tanggal_lahir)) {
+            return false;
+        }
+
+        return \Carbon\Carbon::parse($this->tanggal_lahir)->age <= 5;
     }
 
     /**

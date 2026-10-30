@@ -16,7 +16,7 @@ class AboutSectionController extends Controller
     public function index()
     {
         $aboutSections = AboutSection::latest()->paginate(10);
-        return view('admin.marketing.about.index', compact('aboutSections'));
+        return view('Admin.marketing.about.index', compact('aboutSections'));
     }
 
     /**
@@ -24,7 +24,7 @@ class AboutSectionController extends Controller
      */
     public function create()
     {
-        return view('admin.marketing.about.create');
+        return view('Admin.marketing.about.create');
     }
 
     /**
@@ -76,7 +76,7 @@ class AboutSectionController extends Controller
      */
     public function show(AboutSection $about)
     {
-        return view('admin.marketing.about.show', compact('about'));
+        return view('Admin.marketing.about.show', compact('about'));
     }
 
     /**
@@ -84,7 +84,7 @@ class AboutSectionController extends Controller
      */
     public function edit(AboutSection $about)
     {
-        return view('admin.marketing.about.edit', compact('about'));
+        return view('Admin.marketing.about.edit', compact('about'));
     }
 
     /**

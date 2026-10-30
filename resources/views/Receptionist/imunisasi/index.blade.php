@@ -5,12 +5,9 @@
 @section('content_header')
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Manajemen Imunisasi</h1>
-        <p class="text-muted mb-0 small">Daftar registrasi dan proses vaksinasi</p>
+        <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Arsip Imunisasi</h1>
+        <p class="text-muted mb-0 small">Data historis; input baru melalui Pemeriksaan</p>
     </div>
-    <a href="{{ route('administrasi.imunisasi.create') }}" class="btn btn-theme-primary btn-sm">
-        <i class="fas fa-plus"></i> Registrasi Vaksinasi
-    </a>
 </div>
 @stop
 
@@ -115,28 +112,10 @@
                         @endif
                     </td>
                     <td>
-                        <div class="btn-group" role="group">
-                            <a href="{{ route('administrasi.imunisasi.show', $registration->id) }}" 
-                               class="btn btn-sm btn-info" title="Detail">
-                                <i class="fas fa-eye"></i>
-                            </a>
-                            @if($registration->isPending())
-                            <a href="{{ route('administrasi.imunisasi.proses', $registration->id) }}" 
-                               class="btn btn-sm btn-success" title="Proses Vaksinasi">
-                                <i class="fas fa-syringe"></i>
-                            </a>
-                            <form action="{{ route('administrasi.imunisasi.destroy', $registration->id) }}" 
-                                  method="POST" 
-                                  onsubmit="return confirm('Yakin ingin menghapus registrasi ini?')" 
-                                  style="display: inline;">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-danger" title="Hapus">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </form>
-                            @endif
-                        </div>
+                        <a href="{{ route('administrasi.imunisasi.show', $registration->id) }}" 
+                           class="btn btn-sm btn-info" title="Detail">
+                            <i class="fas fa-eye"></i>
+                        </a>
                     </td>
                 </tr>
                 @empty

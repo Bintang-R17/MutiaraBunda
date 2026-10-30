@@ -12,12 +12,12 @@ class ContactSectionController extends Controller
     public function index()
     {
         $contactSections = ContactSection::latest()->paginate(10);
-        return view('admin.marketing.contact.index', compact('contactSections'));
+        return view('Admin.marketing.contact.index', compact('contactSections'));
     }
 
     public function create()
     {
-        return view('admin.marketing.contact.create');
+        return view('Admin.marketing.contact.create');
     }
 
     public function store(Request $request)
@@ -65,12 +65,12 @@ class ContactSectionController extends Controller
 
     public function show(ContactSection $contact)
     {
-        return view('admin.marketing.contact.show', compact('contact'));
+        return view('Admin.marketing.contact.show', compact('contact'));
     }
 
     public function edit(ContactSection $contact)
     {
-        return view('admin.marketing.contact.edit', compact('contact'));
+        return view('Admin.marketing.contact.edit', compact('contact'));
     }
 
     public function update(Request $request, ContactSection $contact)

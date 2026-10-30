@@ -28,11 +28,6 @@
         <div class="card">
             <div class="card-header bg-theme-primary">
                 <h3 class="card-title text-white"><i class="fas fa-baby"></i> Data Bayi</h3>
-                <div class="card-tools">
-                    <a href="{{ route('administrasi.bayi.edit', $baby->id) }}" class="btn btn-sm btn-warning">
-                        <i class="fas fa-edit"></i> Edit
-                    </a>
-                </div>
             </div>
             <div class="card-body">
                 <table class="table table-borderless">
@@ -123,9 +118,9 @@
                         <i class="fas fa-info-circle"></i> Belum ada riwayat imunisasi
                     </div>
                 @endif
-                <a href="{{ route('administrasi.imunisasi.create') }}" class="btn btn-sm btn-theme-primary btn-block mt-2">
-                    <i class="fas fa-plus"></i> Registrasi Imunisasi
-                </a>
+                <div class="alert alert-light border mb-0 mt-2 small">
+                    <i class="fas fa-info-circle"></i> Data arsip. Registrasi imunisasi baru dilakukan melalui menu Pemeriksaan.
+                </div>
             </div>
         </div>
     </div>

@@ -13,81 +13,27 @@ class AdvancedReportService
 {
     public function buildAdvancedView(Request $request): array
     {
-        $jenisFilter = $request->input('jenis_kunjungan');
-        $isImunisasiOnly = $jenisFilter === 'imunisasi';
-        $isIncludeImunisasi = $this->shouldIncludeImmunization($request);
-
-        // Fetch imunisasi pseudo for merge
-        $imunisasiPseudo = $isIncludeImunisasi ? $this->fetchImmunizationForAdvanced($request) : collect();
-        $imunisasiForStats = $imunisasiPseudo; // already filtered
-
-        // Build pemeriksaan query (exclude imunisasi if imunisasi only)
         $query = $this->buildAdvancedQuery($request);
-        if ($isImunisasiOnly) {
-            $query->whereRaw('1=0');
-        }
 
         $groupBy = $request->get('group_by', null);
         $statistics = $this->buildAdvancedStatistics($request, $groupBy);
 
-        // Merge statistics for jenis group to include imunisasi
-        if ($groupBy === 'jenis' && $isIncludeImunisasi) {
-            $imunCount = $imunisasiForStats->count();
-            $imunTotal = $imunisasiForStats->sum(fn($i)=> (float) data_get($i,'total_harga'));
-            if ($imunCount > 0) {
-                $existing = $statistics->firstWhere('jenis_kunjungan','imunisasi');
-                if ($existing) {
-                    $existing->jumlah += $imunCount;
-                    $existing->total += $imunTotal;
-                } else {
-                    $statistics->push((object)['jenis_kunjungan'=>'imunisasi','jumlah'=>$imunCount,'total'=>$imunTotal]);
-                }
-            }
-        }
-
-        $pemeriksaanCount = (clone $query)->count();
-        $pemeriksaanTotal = (clone $query)->sum('total_harga');
-
-        $imunCount = $imunisasiPseudo->count();
-        $imunTotal = $imunisasiPseudo->sum(fn($i)=>(float)data_get($i,'total_harga'));
-
-        if ($isImunisasiOnly) {
-            $totalRecords = $imunCount;
-            $totalPendapatan = $imunTotal;
-        } elseif ($isIncludeImunisasi && empty($jenisFilter)) {
-            $totalRecords = $pemeriksaanCount + $imunCount;
-            $totalPendapatan = $pemeriksaanTotal + $imunTotal;
-        } else {
-            $totalRecords = $pemeriksaanCount;
-            $totalPendapatan = $pemeriksaanTotal;
-        }
+        $totalRecords = (clone $query)->count();
+        $totalPendapatan = (clone $query)->sum('total_harga');
         $rataRata = $totalRecords > 0 ? $totalPendapatan / $totalRecords : 0;
 
-        // Distinct counts (approx for imunisasi)
         $totalPatients = (clone $query)->distinct('id_pasien')->count('id_pasien');
         $totalVisits = (clone $query)->distinct('visit_id')->count('visit_id');
-        if ($isIncludeImunisasi && empty($jenisFilter)) {
-            $imunPatients = $imunisasiPseudo->pluck('pasien_id')->unique()->count();
-            // merge distinct approx: sum but may double count rare overlap
-            $totalPatients += $imunPatients;
-            $totalVisits += $imunCount;
-        } elseif ($isImunisasiOnly) {
-            $totalPatients = $imunisasiPseudo->pluck('pasien_id')->unique()->count();
-            $totalVisits = $imunCount;
-        }
         $averagePerPatient = $totalPatients > 0 ? $totalPendapatan / $totalPatients : 0;
 
         $perPage = (int) $request->get('per_page', 10);
-        $data = $this->buildUnifiedAdvancedPaginator($request, $query, $imunisasiPseudo, $perPage);
+        $data = $this->buildUnifiedAdvancedPaginator($request, $query, collect(), $perPage);
 
         $daftarPemeriksa = Pemeriksaan::select('nama_pemeriksa')
             ->distinct()
             ->whereNotNull('nama_pemeriksa')
             ->orderBy('nama_pemeriksa')
             ->pluck('nama_pemeriksa');
-        // Add petugas vaksinasi
-        $vaksinPetugas = ImmunizationRegistration::with('petugasVaksinasi')->where('status','completed')->get()->pluck('petugasVaksinasi.username')->filter()->unique();
-        $daftarPemeriksa = $daftarPemeriksa->concat($vaksinPetugas)->unique()->sort()->values();
 
         $topPatients = Pemeriksaan::select(
                 'id_pasien',
@@ -155,19 +101,7 @@ class AdvancedReportService
 
     public function buildAdvancedExport(Request $request): array
     {
-        $jenisFilter = $request->input('jenis_kunjungan');
-        $isImunisasiOnly = $jenisFilter === 'imunisasi';
-        $isIncludeImunisasi = $this->shouldIncludeImmunization($request);
-
-        if ($isImunisasiOnly) {
-            $data = $this->fetchImmunizationForAdvanced($request);
-        } else {
-            $data = $this->buildAdvancedQuery($request)->get();
-            if ($isIncludeImunisasi && empty($jenisFilter)) {
-                $imun = $this->fetchImmunizationForAdvanced($request);
-                $data = $data->concat($imun)->sortByDesc(fn($i)=> Carbon::parse(data_get($i,'tanggal_periksa'))->timestamp)->values();
-            }
-        }
+        $data = $this->buildAdvancedQuery($request)->get();
         $filename = 'Laporan_Advanced_' . date('Y-m-d_His') . '.xls';
 
         return compact('data', 'filename');
@@ -176,31 +110,8 @@ class AdvancedReportService
     public function buildComprehensiveView(Request $request): array
     {
         $perPage = (int) $request->get('per_page', 25);
-        $jenisFilter = $request->input('jenis_kunjungan');
-        $isImunisasiOnly = $jenisFilter === 'imunisasi';
-        $isIncludeImunisasi = $this->shouldIncludeImmunization($request);
 
-        if ($isImunisasiOnly) {
-            // Only imunisasi
-            $imunPseudo = $this->fetchImmunizationForComprehensive($request);
-            $data = $this->paginateCollection($imunPseudo->sortBy(fn($i)=> data_get($i,'id_pasien')), $perPage, $request);
-            return compact('data');
-        }
-
-        $query = $this->buildComprehensiveQuery($request);
-        // If filter is imunisasi, query already empty, but we handled above
-        // For comprehensive, we need unified pagination when no filter or imunisasi included
-        if ($isIncludeImunisasi && empty($jenisFilter)) {
-            // Need to merge pemeriksaan + imunisasi and paginate manually
-            $pemeriksaanData = $query->orderBy('id_pasien')->orderBy('tanggal_periksa','asc')->get();
-            $imunPseudo = $this->fetchImmunizationForComprehensive($request);
-            $merged = $pemeriksaanData->concat($imunPseudo)
-                ->sortBy([['id_pasien','asc'],['tanggal_periksa','asc']])->values();
-            $data = $this->paginateCollection($merged, $perPage, $request);
-            return compact('data');
-        }
-
-        $data = $query
+        $data = $this->buildComprehensiveQuery($request)
             ->orderBy('id_pasien')
             ->orderBy('tanggal_periksa', 'asc')
             ->paginate($perPage)
@@ -211,38 +122,15 @@ class AdvancedReportService
 
     public function buildComprehensiveExport(Request $request): array
     {
-        $jenisFilter = $request->input('jenis_kunjungan');
-        $isImunisasiOnly = $jenisFilter === 'imunisasi';
-        $isIncludeImunisasi = $this->shouldIncludeImmunization($request);
-
         $rows = [];
         $no = 1;
-
-        if ($isImunisasiOnly) {
-            $imunData = $this->fetchImmunizationForComprehensive($request)->sortBy(fn($i)=> data_get($i,'tanggal_periksa'));
-            foreach ($imunData as $item) {
-                $rows[] = $this->mapComprehensiveRow($item, $no++);
-            }
-            $filename = 'Laporan_Pemeriksaan_' . date('Y-m-d_His') . '.xlsx';
-            return compact('rows', 'filename');
-        }
 
         $data = $this->buildComprehensiveQuery($request)
             ->orderBy('id_pasien')
             ->orderBy('tanggal_periksa', 'asc')
             ->get();
 
-        if ($isIncludeImunisasi && empty($jenisFilter)) {
-            $imunData = $this->fetchImmunizationForComprehensive($request);
-            $data = $data->concat($imunData)->sortBy([['id_pasien','asc'],['tanggal_periksa','asc']])->values();
-        }
-
         foreach ($data as $item) {
-            // Handle both Pemeriksaan and pseudo imunisasi
-            if (data_get($item,'is_imunisasi')) {
-                $rows[] = $this->mapComprehensiveRow($item, $no++);
-                continue;
-            }
             $visit = $item->visit;
             $jenis = $visit->jenis_kunjungan ?? 'N/A';
 
@@ -255,9 +143,10 @@ class AdvancedReportService
                 $detailKhusus = 'LILA: ' . ($rec->lila ?? '-') . 'cm; TFU: ' . ($rec->tinggi_fundus ?? '-') . 'cm';
                 $hpht = $rec->hpht ? Carbon::parse($rec->hpht)->format('d/m/Y') : '-';
                 $usiaHamil = $rec->usia_kehamilan ?? '-';
-            } elseif ($visit && $jenis === 'imunisasi' && $visit->immunizationRecord) {
-                $detailKhusus = 'Vaksin: ' . ($visit->immunizationRecord->jenis_imunisasi ?? '-')
-                    . '; Dosis: ' . ($visit->immunizationRecord->dosis_ke ?? '-');
+            } elseif ($visit && $jenis === 'imunisasi') {
+                $detailKhusus = $visit->immunizationRecords
+                    ->map(fn ($record) => 'Vaksin: ' . ($record->jenis_imunisasi ?? '-') . ' (Ke-' . ($record->dosis_ke ?? '-') . ')')
+                    ->implode('; ') ?: '-';
             } elseif ($visit && $jenis === 'kb' && $visit->kbRecord) {
                 $detailKhusus = 'Metode: ' . ($visit->kbRecord->metode_kb ?? '-')
                     . '; Detail: ' . ($visit->kbRecord->jenis_detail ?? '-');
@@ -360,14 +249,9 @@ class AdvancedReportService
         }
 
         if ($request->filled('jenis_kunjungan')) {
-            // Jika filter imunisasi, biarkan query tetap tapi akan di-override di buildAdvancedView
-            if ($request->input('jenis_kunjungan') === 'imunisasi') {
-                $query->whereRaw('1=0');
-            } else {
-                $query->whereHas('visit', function ($q) use ($request) {
-                    $q->where('jenis_kunjungan', $request->input('jenis_kunjungan'));
-                });
-            }
+            $query->whereHas('visit', function ($q) use ($request) {
+                $q->where('jenis_kunjungan', $request->input('jenis_kunjungan'));
+            });
         }
 
         if ($request->filled('status')) {
@@ -418,6 +302,9 @@ class AdvancedReportService
                 ->when($request->filled('status'), function ($q) use ($request) {
                     return $q->where('status', $request->input('status'));
                 })
+                ->when($request->filled('jenis_kunjungan'), function ($q) use ($request) {
+                    return $q->whereHas('visit', fn ($visitQ) => $visitQ->where('jenis_kunjungan', $request->input('jenis_kunjungan')));
+                })
                 ->groupBy('tanggal')
                 ->orderBy('tanggal', 'asc')
                 ->get();
@@ -434,6 +321,9 @@ class AdvancedReportService
                 ->when($request->filled('status'), function ($q) use ($request) {
                     return $q->where('status', $request->input('status'));
                 })
+                ->when($request->filled('jenis_kunjungan'), function ($q) use ($request) {
+                    return $q->whereHas('visit', fn ($visitQ) => $visitQ->where('jenis_kunjungan', $request->input('jenis_kunjungan')));
+                })
                 ->groupBy('minggu')
                 ->orderBy('minggu', 'asc')
                 ->get();
@@ -449,6 +339,9 @@ class AdvancedReportService
                 })
                 ->when($request->filled('status'), function ($q) use ($request) {
                     return $q->where('status', $request->input('status'));
+                })
+                ->when($request->filled('jenis_kunjungan'), function ($q) use ($request) {
+                    return $q->whereHas('visit', fn ($visitQ) => $visitQ->where('jenis_kunjungan', $request->input('jenis_kunjungan')));
                 })
                 ->groupBy('bulan')
                 ->orderBy('bulan', 'asc')
@@ -468,6 +361,9 @@ class AdvancedReportService
                 ->when($request->filled('status'), function ($q) use ($request) {
                     return $q->where('tambah_data.status', $request->input('status'));
                 })
+                ->when($request->filled('jenis_kunjungan'), function ($q) use ($request) {
+                    return $q->where('visits.jenis_kunjungan', $request->input('jenis_kunjungan'));
+                })
                 ->groupBy('visits.jenis_kunjungan')
                 ->get();
         }
@@ -483,7 +379,7 @@ class AdvancedReportService
             'obatPemeriksaan.obat',
             'visit.pregnancyRecord',
             'visit.childRecord',
-            'visit.immunizationRecord',
+            'visit.immunizationRecords',
             'visit.kbRecord',
             'visit.generalRecord',
         ]);
@@ -497,13 +393,9 @@ class AdvancedReportService
         }
 
         if ($request->filled('jenis_kunjungan')) {
-            if ($request->input('jenis_kunjungan') === 'imunisasi') {
-                $query->whereRaw('1=0');
-            } else {
-                $query->whereHas('visit', function ($q) use ($request) {
-                    $q->where('jenis_kunjungan', $request->input('jenis_kunjungan'));
-                });
-            }
+            $query->whereHas('visit', function ($q) use ($request) {
+                $q->where('jenis_kunjungan', $request->input('jenis_kunjungan'));
+            });
         }
 
         return $query;
@@ -678,24 +570,6 @@ class AdvancedReportService
 
     private function buildUnifiedAdvancedPaginator(Request $request, $query, $imunisasiPseudo, int $perPage): LengthAwarePaginator
     {
-        $jenisFilter = $request->input('jenis_kunjungan');
-        $isImunisasiOnly = $jenisFilter === 'imunisasi';
-        $isIncludeImunisasi = $this->shouldIncludeImmunization($request);
-
-        if ($isImunisasiOnly) {
-            $merged = $imunisasiPseudo->sortByDesc(fn($i)=> Carbon::parse(data_get($i,'tanggal_periksa'))->timestamp)->values();
-            return $this->paginateCollection($merged, $perPage, $request);
-        }
-
-        if ($isIncludeImunisasi && empty($jenisFilter)) {
-            $pemeriksaanData = $query->get();
-            $merged = $pemeriksaanData->concat($imunisasiPseudo);
-            $sortBy = $request->get('sort_by','tanggal_periksa');
-            $sortOrder = $request->get('sort_order','desc');
-            $merged = $merged->sortBy(fn($i)=> data_get($i,$sortBy) ?? data_get($i,'tanggal_periksa'), SORT_REGULAR, $sortOrder==='desc')->values();
-            return $this->paginateCollection($merged, $perPage, $request);
-        }
-
         return $query->paginate($perPage)->appends($request->all());
     }
 
@@ -713,8 +587,9 @@ class AdvancedReportService
         if ($jk==='L') $jk='Laki-laki'; elseif($jk==='P') $jk='Perempuan';
         $usia = !empty($item->pasien?->tanggal_lahir) ? Carbon::parse($item->pasien->tanggal_lahir)->age.' th' : '-';
         $alamatLengkap = collect([$item->pasien->alamat ?? null, (!empty($item->pasien?->dukuh) ? 'Dukuh '.$item->pasien->dukuh : null), (!empty($item->pasien?->rt) || !empty($item->pasien?->rw) ? 'RT '.($item->pasien->rt ?? '-').'/RW '.($item->pasien->rw ?? '-') : null)])->filter()->implode(', ') ?: '-';
-        $vaksin = $item->visit->immunizationRecord->jenis_imunisasi ?? '-';
-        $dosis = $item->visit->immunizationRecord->dosis_ke ?? '-';
+        $vaksin = $item->visit?->immunizationRecords
+            ?->map(fn ($record) => $record->jenis_imunisasi . ' (Ke-' . $record->dosis_ke . ')')
+            ->implode('; ') ?: '-';
         return [
             'values'=>[
                 $no,
@@ -732,7 +607,7 @@ class AdvancedReportService
                 Carbon::parse($item->tanggal_periksa)->format('d/m/Y H:i'),
                 'Imunisasi',
                 $item->diagnosa ?? '-',
-                'Vaksin: '.$vaksin.' (Ke-'.$dosis.')',
+                $vaksin === '-' ? '-' : $vaksin,
                 '-',
                 '-',
                 $item->nama_pemeriksa ?? '-',

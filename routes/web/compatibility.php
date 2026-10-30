@@ -7,5 +7,5 @@ Route::get('/dashboard', function () {
 });
 
 Route::get('/analytics', function () {
-    return redirect()->route('management.analytics');
+    return redirect()->route('management.dashboard');
 });
