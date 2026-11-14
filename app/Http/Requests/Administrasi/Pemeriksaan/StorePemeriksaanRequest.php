@@ -36,17 +36,6 @@ class StorePemeriksaanRequest extends FormRequest
 
             'keluhan_anak' => 'nullable|string',
 
-            'vaccines' => 'required_if:jenis_kunjungan,imunisasi|nullable|array|min:1',
-            'vaccines.*.jenis_imunisasi' => 'required|string|max:100',
-            'vaccines.*.dosis_ke' => 'required|integer|min:1',
-            'vaccines.*.lokasi_suntik' => 'nullable|string|max:50',
-            'vaccines.*.catatan_reaksi' => 'nullable|string',
-
-            'jenis_imunisasi' => 'nullable|string|max:100',
-            'dosis_ke' => 'nullable|integer|min:1',
-            'lokasi_suntik' => 'nullable|string|max:50',
-            'catatan_reaksi' => 'nullable|string',
-
             'metode_kb' => 'required_if:jenis_kunjungan,kb|nullable|string',
             'jumlah_anak_laki' => 'required_if:jenis_kunjungan,kb|nullable|integer|min:0',
             'jumlah_anak_perempuan' => 'required_if:jenis_kunjungan,kb|nullable|integer|min:0',
@@ -94,9 +83,6 @@ class StorePemeriksaanRequest extends FormRequest
             'usia_kehamilan.regex' => 'Usia kehamilan hanya boleh angka atau tanda -',
             'lila.regex' => 'LILA hanya boleh angka atau tanda -',
             'tinggi_fundus.regex' => 'TFU hanya boleh angka atau tanda -',
-            'vaccines.required_if' => 'Minimal satu vaksin wajib dipilih untuk imunisasi',
-            'vaccines.*.jenis_imunisasi.required' => 'Jenis vaksin wajib dipilih',
-            'vaccines.*.dosis_ke.required' => 'Dosis ke- wajib diisi',
         ];
     }
 }

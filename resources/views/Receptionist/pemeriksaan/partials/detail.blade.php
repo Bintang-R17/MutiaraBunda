@@ -252,7 +252,6 @@
                                 <th width="90">Dosis</th>
                                 <th>Lokasi Suntik</th>
                                 <th>Catatan & Reaksi</th>
-                                <th width="130" class="text-right">Harga</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -263,16 +262,9 @@
                                     <td>Ke-{{ $record->dosis_ke ?: '-' }}</td>
                                     <td>{{ $record->lokasi_suntik ?: '-' }}</td>
                                     <td>{{ $record->catatan_reaksi ?: '-' }}</td>
-                                    <td class="text-right">Rp {{ number_format((float) ($record->harga ?? 0), 0, ',', '.') }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
-                        <tfoot>
-                            <tr>
-                                <th colspan="5" class="text-right">Total Vaksin</th>
-                                <th class="text-right">Rp {{ number_format((float) $immunizationRecords->sum('harga'), 0, ',', '.') }}</th>
-                            </tr>
-                        </tfoot>
                     </table>
                 </div>
             </div>

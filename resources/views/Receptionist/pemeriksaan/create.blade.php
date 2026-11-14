@@ -295,24 +295,6 @@
                 </div>
             </div>
 
-            {{-- SECTION IMUNISASI --}}
-            <div id="section-imunisasi" class="dynamic-section" style="display: none;">
-                <hr class="my-4">
-                <h5 class="mb-3 text-success">
-                    <x-heroicon type="bold" name="shield-check" class="w-5 h-5 inline-block" /> Data Vaksin Imunisasi
-                </h5>
-
-                <div class="alert alert-light border">
-                    Pilih vaksin dan dosis yang diberikan. Harga per vaksin diisi pada tahap <strong>Lengkapi Pemeriksaan</strong>.
-                </div>
-
-                <div id="vaccine-container"></div>
-
-                <button type="button" class="btn btn-sm border-0 btn-tonal-neutral mt-2" id="add-vaccine">
-                    <i class="fas fa-plus"></i> Tambah Vaksin
-                </button>
-            </div>
-
         </div>
 
         <div class="card-footer" style="background-color: var(--mb-gray-50, #f9fafb);">
@@ -395,51 +377,6 @@
 
 <script>
 $(document).ready(function() {
-    const vaccineOptions = @json($vaccineOptions ?? []);
-    let vaccineIndex = 0;
-
-    function vaccineOptionsHtml() {
-        return Object.entries(vaccineOptions)
-            .map(([value, label]) => `<option value="${value}">${label}</option>`)
-            .join('');
-    }
-
-    function addVaccineRow() {
-        const index = vaccineIndex++;
-        const row = `
-            <div class="vaccine-item mb-3">
-                <div class="row align-items-end">
-                    <div class="col-md-4 mb-2 mb-md-0">
-                        <label class="small font-weight-bold mb-1">Jenis Vaksin</label>
-                        <select name="vaccines[${index}][jenis_imunisasi]" class="form-control vaccine-field" required>
-                            <option value="">-- Pilih Vaksin --</option>
-                            ${vaccineOptionsHtml()}
-                        </select>
-                    </div>
-                    <div class="col-md-2 mb-2 mb-md-0">
-                        <label class="small font-weight-bold mb-1">Dosis Ke-</label>
-                        <input type="number" name="vaccines[${index}][dosis_ke]" class="form-control vaccine-field" min="1" value="1" required>
-                    </div>
-                    <div class="col-md-3 mb-2 mb-md-0">
-                        <label class="small font-weight-bold mb-1">Lokasi Suntik</label>
-                        <input type="text" name="vaccines[${index}][lokasi_suntik]" class="form-control" placeholder="Contoh: paha kanan">
-                    </div>
-                    <div class="col-md-2 mb-2 mb-md-0">
-                        <label class="small font-weight-bold mb-1">Catatan Reaksi</label>
-                        <input type="text" name="vaccines[${index}][catatan_reaksi]" class="form-control" placeholder="Opsional">
-                    </div>
-                    <div class="col-md-1 d-flex align-items-center justify-content-center">
-                        <button type="button" class="btn btn-sm border-0 btn-tonal-danger remove-vaccine" title="Hapus vaksin">
-                            <i class="fas fa-trash"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        `;
-
-        $('#vaccine-container').append(row);
-    }
-
     function updateImunisasiEligibility(eligible, hasDob) {
         const option = $('#option-imunisasi');
         option.prop('disabled', !eligible);
@@ -504,19 +441,6 @@ $(document).ready(function() {
             $('#jumlah_anak_laki').prop('required', true);
             $('#jumlah_anak_perempuan').prop('required', true);
         }
-        if (jenis === 'imunisasi') {
-            $('#section-imunisasi').show();
-            if ($('#vaccine-container .vaccine-item').length === 0) {
-                addVaccineRow();
-            }
-            $('#vaccine-container .vaccine-field').prop('required', true);
-        }
-    });
-
-    $('#add-vaccine').on('click', addVaccineRow);
-
-    $(document).on('click', '.remove-vaccine', function() {
-        $(this).closest('.vaccine-item').remove();
     });
 
     // Dynamic detail KB
@@ -600,9 +524,8 @@ $(document).ready(function() {
 
         updateImunisasiEligibility(eligible, !!data.tanggal_lahir);
 
-        // Auto-select jenis pemeriksaan berdasarkan umur
-        if (umurTahun !== null && umurTahun <= 5) {
-            $('#jenis_kunjungan').val('anak').trigger('change');
+        if (!eligible && $('#jenis_kunjungan').val() === 'imunisasi') {
+            $('#jenis_kunjungan').val('').trigger('change');
         }
     });
 

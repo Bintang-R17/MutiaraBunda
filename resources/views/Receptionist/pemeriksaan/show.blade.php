@@ -13,7 +13,7 @@
             <i class="fas fa-arrow-left"></i> Kembali
         </a>
         @if($pemeriksaan->status === 'pending')
-            <a href="{{ route('administrasi.pemeriksaan.edit', $pemeriksaan->id_pemeriksaan) }}" class="btn btn-flat btn-flat-primary btn-sm">
+            <a href="{{ route('administrasi.pemeriksaan.complete', $pemeriksaan->id_pemeriksaan) }}" class="btn btn-flat btn-flat-primary btn-sm">
                 <i class="fas fa-edit"></i> Lengkapi Data
             </a>
         @endif

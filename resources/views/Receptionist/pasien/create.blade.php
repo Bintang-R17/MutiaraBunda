@@ -107,15 +107,6 @@
                 <i class="fas fa-map-marker-alt"></i> Alamat Lengkap
             </h5>
 
-            <div class="form-group">
-                <label for="alamat">Alamat <span class="text-danger">*</span></label>
-                <input type="text" name="alamat" id="alamat" class="form-control @error('alamat') is-invalid @enderror" 
-                       placeholder="Jalan, Nomor Rumah, Kelurahan/Desa" value="{{ old('alamat') }}" required>
-                @error('alamat')
-                    <span class="invalid-feedback">{{ $message }}</span>
-                @enderror
-            </div>
-
             <div class="row">
                 <div class="col-md-6">
                     <div class="form-group">

@@ -25,7 +25,6 @@ class UpdatePemeriksaanRequest extends FormRequest
             'vaccines.*.dosis_ke' => 'required|integer|min:1',
             'vaccines.*.lokasi_suntik' => 'nullable|string|max:50',
             'vaccines.*.catatan_reaksi' => 'nullable|string',
-            'vaccines.*.harga' => 'required|numeric|min:0',
         ];
     }
 }

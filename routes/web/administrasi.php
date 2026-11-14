@@ -32,6 +32,8 @@ Route::prefix('administrasi')->name('administrasi.')->middleware('auth')->group(
     Route::resource('pemeriksaan', PemeriksaanController::class);
     Route::get('pemeriksaan/{pemeriksaan}/print', [PemeriksaanController::class, 'print'])
         ->name('pemeriksaan.print');
+    Route::get('pemeriksaan/{pemeriksaan}/pdf', [PemeriksaanController::class, 'printPdf'])
+        ->name('pemeriksaan.pdf');
     Route::get('pemeriksaan/{pemeriksaan}/complete', [PemeriksaanController::class, 'completeForm'])
         ->name('pemeriksaan.complete');
     Route::put('pemeriksaan/{pemeriksaan}/complete', [PemeriksaanController::class, 'updateComplete'])

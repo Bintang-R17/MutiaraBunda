@@ -98,8 +98,7 @@ class PemeriksaanWorkflowService
             $visit = $pemeriksaan->visit;
 
             if ($visit && $visit->jenis_kunjungan === 'imunisasi' && array_key_exists('vaccines', $validated)) {
-                $total = $this->syncImmunizationRecords($visit, $this->normalizeVaccines($validated));
-                $pemeriksaan->update(['total_harga' => $total]);
+                $this->syncImmunizationRecords($visit, $this->normalizeVaccines($validated));
             }
 
             if ($visit) {
@@ -141,8 +140,7 @@ class PemeriksaanWorkflowService
             }
 
             if ($visit && $visit->jenis_kunjungan === 'imunisasi' && array_key_exists('vaccines', $validated)) {
-                $total = $this->syncImmunizationRecords($visit, $this->normalizeVaccines($validated));
-                $pemeriksaan->update(['total_harga' => $total]);
+                $this->syncImmunizationRecords($visit, $this->normalizeVaccines($validated));
             }
 
             if ($visit) {
@@ -271,16 +269,6 @@ class PemeriksaanWorkflowService
                 break;
 
             case 'imunisasi':
-                foreach ($this->normalizeVaccines($data) as $vaccine) {
-                    ImmunizationRecord::create([
-                        'visit_id' => $visit->id,
-                        'jenis_imunisasi' => $vaccine['jenis_imunisasi'],
-                        'dosis_ke' => (int) $vaccine['dosis_ke'],
-                        'lokasi_suntik' => $vaccine['lokasi_suntik'] ?? null,
-                        'catatan_reaksi' => $vaccine['catatan_reaksi'] ?? null,
-                        'harga' => $vaccine['harga'] ?? null,
-                    ]);
-                }
                 break;
 
             case 'umum':
@@ -465,7 +453,6 @@ class PemeriksaanWorkflowService
                 'dosis_ke' => $data['dosis_ke'] ?? 1,
                 'lokasi_suntik' => $data['lokasi_suntik'] ?? null,
                 'catatan_reaksi' => $data['catatan_reaksi'] ?? null,
-                'harga' => $data['harga'] ?? null,
             ]];
         }
 
@@ -477,15 +464,11 @@ class PemeriksaanWorkflowService
     /**
      * Sinkronisasi record vaksin untuk satu kunjungan imunisasi.
      */
-    private function syncImmunizationRecords(Visit $visit, array $vaccines): float
+    private function syncImmunizationRecords(Visit $visit, array $vaccines): void
     {
         $keptIds = [];
-        $total = 0.0;
 
         foreach ($vaccines as $vaccine) {
-            $harga = (float) ($vaccine['harga'] ?? 0);
-            $total += $harga;
-
             $record = null;
             if (!empty($vaccine['id'])) {
                 $record = ImmunizationRecord::where('visit_id', $visit->id)
@@ -498,7 +481,6 @@ class PemeriksaanWorkflowService
                 'dosis_ke' => (int) ($vaccine['dosis_ke'] ?? 1),
                 'lokasi_suntik' => $vaccine['lokasi_suntik'] ?? null,
                 'catatan_reaksi' => $vaccine['catatan_reaksi'] ?? null,
-                'harga' => $harga,
             ];
 
             if ($record) {
@@ -515,8 +497,6 @@ class PemeriksaanWorkflowService
             $deleteQuery->whereNotIn('id', $keptIds);
         }
         $deleteQuery->delete();
-
-        return $total;
     }
 
     /**

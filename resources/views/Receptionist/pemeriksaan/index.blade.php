@@ -202,14 +202,13 @@
                                 </a>
                             @endif
                             
-                            <button type="button"
-                            onclick="cetakThermal('{{ route('administrasi.pemeriksaan.print', $item->id_pemeriksaan) }}')"
-                            class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
-                            style="background-color: rgba(59, 130, 246, 0.12); color: #3b82f6; width: 32px; height: 32px; padding: 0;"
-                            data-toggle="tooltip"
-                            title="Print Thermal">
+                            <a href="{{ route('administrasi.pemeriksaan.print', $item->id_pemeriksaan) }}"
+                               class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
+                               style="background-color: rgba(59, 130, 246, 0.12); color: #3b82f6; width: 32px; height: 32px; padding: 0;"
+                               data-toggle="tooltip"
+                               title="Preview Struk">
                                 <i class="fas fa-print"></i>
-                            </button>
+                            </a>
                         </div>
                     </td>
                 </tr>
@@ -302,25 +301,5 @@
         $('.alert').fadeOut('slow');
     }, 3000);
 
-    // FUNGSI UNTUK PRINT THERMAL TANPA PINDAH HALAMAN
-    function cetakThermal(url) {
-        // Hapus iframe lama jika sudah pernah klik sebelumnya
-        $('#print-iframe').remove();
-        
-        // Buat iframe tersembunyi
-        let iframe = $('<iframe id="print-iframe" style="display:none;" src="' + url + '"></iframe>');
-        $('body').append(iframe);
-        
-        // Ketika iframe selesai memuat halaman print, otomatis panggil dialog print
-        iframe.on('load', function() {
-            try {
-                this.contentWindow.focus();
-                this.contentWindow.print();
-            } catch (e) {
-                console.error('Gagal mencetak: ', e);
-                alert('Browser memblokir fitur auto-print. Silakan izinkan popup.');
-            }
-        });
-    }
 </script>
 @endpush

@@ -147,7 +147,6 @@ class MigrateLegacyImmunization extends Command
                         'dosis_ke' => (int) ($vaccine->dosis_ke ?? 1),
                         'lokasi_suntik' => $vaccine->lokasi_suntik,
                         'catatan_reaksi' => $vaccine->catatan,
-                        'harga' => $vaccine->harga,
                     ]);
                 }
 

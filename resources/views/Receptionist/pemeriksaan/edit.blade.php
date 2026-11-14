@@ -45,6 +45,8 @@
         $existingObat = [['id_obat' => '', 'jumlah' => 1]];
     }
 
+    $jenisVisit = $pemeriksaan->visit?->jenis_kunjungan ?? $pemeriksaan->jenis_kunjungan ?? 'umum';
+
     $existingVaccines = old('vaccines');
 
     if ($existingVaccines === null) {
@@ -55,12 +57,19 @@
                 'dosis_ke' => $item->dosis_ke,
                 'lokasi_suntik' => $item->lokasi_suntik,
                 'catatan_reaksi' => $item->catatan_reaksi,
-                'harga' => $item->harga,
             ];
         })->toArray();
     }
 
-    $jenisVisit = $pemeriksaan->visit?->jenis_kunjungan ?? $pemeriksaan->jenis_kunjungan ?? 'umum';
+    if ($jenisVisit === 'imunisasi' && empty($existingVaccines)) {
+        $existingVaccines = [[
+            'id' => '',
+            'jenis_imunisasi' => '',
+            'dosis_ke' => 1,
+            'lokasi_suntik' => '',
+            'catatan_reaksi' => '',
+        ]];
+    }
 @endphp
 
 @if($errors->any())
@@ -150,7 +159,6 @@
                             class="form-control @error('total_harga') is-invalid @enderror"
                             required
                             min="0"
-                            {{ $jenisVisit === 'imunisasi' ? 'readonly' : '' }}
                             value="{{ old('total_harga', $pemeriksaan->total_harga) }}">
                         @error('total_harga')
                             <span class="invalid-feedback">{{ $message }}</span>
@@ -192,55 +200,56 @@
             </div>
         </div>
 
-        @if($jenisVisit === 'imunisasi' && !empty($existingVaccines))
+        @if($jenisVisit === 'imunisasi')
             <div class="card border-0 shadow-sm mb-4">
                 <div class="card-header bg-white border-bottom">
                     <h3 class="card-title font-weight-semibold mb-0">
-                        <x-heroicon type="bold" name="shield-check" class="w-5 h-5 inline-block text-gray-400" /> Vaksin & Harga
+                        <x-heroicon type="bold" name="shield-check" class="w-5 h-5 inline-block text-gray-400" /> Data Vaksin
                     </h3>
                 </div>
                 <div class="card-body">
-                    <div class="table-responsive">
-                        <table class="table table-sm mb-0">
-                            <thead>
-                                <tr>
-                                    <th>Vaksin</th>
-                                    <th width="90">Dosis</th>
-                                    <th width="170">Harga</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($existingVaccines as $i => $vaccine)
-                                    <tr>
-                                        <td>
-                                            <input type="hidden" name="vaccines[{{ $i }}][id]" value="{{ $vaccine['id'] ?? '' }}">
-                                            <input type="hidden" name="vaccines[{{ $i }}][jenis_imunisasi]" value="{{ $vaccine['jenis_imunisasi'] ?? '' }}">
-                                            <input type="hidden" name="vaccines[{{ $i }}][dosis_ke]" value="{{ $vaccine['dosis_ke'] ?? 1 }}">
-                                            <input type="hidden" name="vaccines[{{ $i }}][lokasi_suntik]" value="{{ $vaccine['lokasi_suntik'] ?? '' }}">
-                                            <input type="hidden" name="vaccines[{{ $i }}][catatan_reaksi]" value="{{ $vaccine['catatan_reaksi'] ?? '' }}">
-                                            <span class="font-weight-semibold">{{ $vaccine['jenis_imunisasi'] ?? '-' }}</span>
-                                        </td>
-                                        <td>Ke-{{ $vaccine['dosis_ke'] ?? 1 }}</td>
-                                        <td>
-                                            <div class="input-group input-group-sm">
-                                                <div class="input-group-prepend">
-                                                    <span class="input-group-text">Rp</span>
-                                                </div>
-                                                <input
-                                                    type="number"
-                                                    name="vaccines[{{ $i }}][harga]"
-                                                    class="form-control vaccine-price @error('vaccines.'.$i.'.harga') is-invalid @enderror"
-                                                    min="0"
-                                                    step="1000"
-                                                    value="{{ old('vaccines.'.$i.'.harga', $vaccine['harga'] ?? 0) }}"
-                                                    required>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                    <div id="vaccine-container">
+                        @foreach($existingVaccines as $i => $vaccine)
+                            <div class="vaccine-item mb-3">
+                                <div class="row align-items-end">
+                                    <div class="col-md-4 mb-2 mb-md-0">
+                                        <label class="small font-weight-bold mb-1">Jenis Vaksin</label>
+                                        <input type="hidden" name="vaccines[{{ $i }}][id]" value="{{ $vaccine['id'] ?? '' }}">
+                                        <select name="vaccines[{{ $i }}][jenis_imunisasi]" class="form-control @error('vaccines.'.$i.'.jenis_imunisasi') is-invalid @enderror" required>
+                                            <option value="">-- Pilih Vaksin --</option>
+                                            @foreach($vaccineOptions as $value => $label)
+                                                <option value="{{ $value }}" {{ ($vaccine['jenis_imunisasi'] ?? '') === $value ? 'selected' : '' }}>{{ $label }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('vaccines.'.$i.'.jenis_imunisasi')
+                                            <span class="invalid-feedback">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                    <div class="col-md-2 mb-2 mb-md-0">
+                                        <label class="small font-weight-bold mb-1">Dosis</label>
+                                        <input type="number" name="vaccines[{{ $i }}][dosis_ke]" class="form-control @error('vaccines.'.$i.'.dosis_ke') is-invalid @enderror" min="1" value="{{ $vaccine['dosis_ke'] ?? 1 }}" required>
+                                    </div>
+                                    <div class="col-md-3 mb-2 mb-md-0">
+                                        <label class="small font-weight-bold mb-1">Lokasi</label>
+                                        <input type="text" name="vaccines[{{ $i }}][lokasi_suntik]" class="form-control" value="{{ $vaccine['lokasi_suntik'] ?? '' }}" placeholder="Paha kanan">
+                                    </div>
+                                    <div class="col-md-2 mb-2 mb-md-0">
+                                        <label class="small font-weight-bold mb-1">Reaksi</label>
+                                        <input type="text" name="vaccines[{{ $i }}][catatan_reaksi]" class="form-control" value="{{ $vaccine['catatan_reaksi'] ?? '' }}" placeholder="Opsional">
+                                    </div>
+                                    <div class="col-md-1 d-flex align-items-center justify-content-center">
+                                        <button type="button" class="btn btn-sm border-0 btn-tonal-danger remove-vaccine" title="Hapus vaksin">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
+
+                    <button type="button" class="btn btn-sm border-0 btn-tonal-neutral mt-2" id="add-vaccine">
+                        <i class="fas fa-plus"></i> Tambah Vaksin
+                    </button>
                 </div>
             </div>
         @endif
@@ -504,22 +513,64 @@
 <script>
 $(function () {
     const jenisVisit = @json($jenisVisit);
+    const vaccineOptions = @json($vaccineOptions ?? []);
+    let vaccineIndex = {{ count($existingVaccines) }};
 
-    function updateImmunizationTotal() {
-        if (jenisVisit !== 'imunisasi') {
+    function vaccineOptionsHtml() {
+        return Object.entries(vaccineOptions)
+            .map(([value, label]) => `<option value="${value}">${label}</option>`)
+            .join('');
+    }
+
+    function addVaccineRow() {
+        const vaccineRowIndex = vaccineIndex++;
+
+        $('#vaccine-container').append(`
+            <div class="vaccine-item mb-3">
+                <div class="row align-items-end">
+                    <div class="col-md-4 mb-2 mb-md-0">
+                        <label class="small font-weight-bold mb-1">Jenis Vaksin</label>
+                        <input type="hidden" name="vaccines[${vaccineRowIndex}][id]" value="">
+                        <select name="vaccines[${vaccineRowIndex}][jenis_imunisasi]" class="form-control" required>
+                            <option value="">-- Pilih Vaksin --</option>
+                            ${vaccineOptionsHtml()}
+                        </select>
+                    </div>
+                    <div class="col-md-2 mb-2 mb-md-0">
+                        <label class="small font-weight-bold mb-1">Dosis</label>
+                        <input type="number" name="vaccines[${vaccineRowIndex}][dosis_ke]" class="form-control" min="1" value="1" required>
+                    </div>
+                    <div class="col-md-3 mb-2 mb-md-0">
+                        <label class="small font-weight-bold mb-1">Lokasi</label>
+                        <input type="text" name="vaccines[${vaccineRowIndex}][lokasi_suntik]" class="form-control" placeholder="Paha kanan">
+                    </div>
+                    <div class="col-md-2 mb-2 mb-md-0">
+                        <label class="small font-weight-bold mb-1">Reaksi</label>
+                        <input type="text" name="vaccines[${vaccineRowIndex}][catatan_reaksi]" class="form-control" placeholder="Opsional">
+                    </div>
+                    <div class="col-md-1 d-flex align-items-center justify-content-center">
+                        <button type="button" class="btn btn-sm border-0 btn-tonal-danger remove-vaccine" title="Hapus vaksin">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `);
+    }
+
+    $('#add-vaccine').on('click', addVaccineRow);
+
+    $(document).on('click', '.remove-vaccine', function () {
+        if ($('.vaccine-item').length <= 1) {
+            const item = $(this).closest('.vaccine-item');
+            item.find('select').val('');
+            item.find('input[type="number"]').val(1);
+            item.find('input[type="text"]').val('');
             return;
         }
 
-        let total = 0;
-        $('.vaccine-price').each(function () {
-            total += parseFloat($(this).val()) || 0;
-        });
-
-        $('input[name="total_harga"]').val(total);
-    }
-
-    $('.vaccine-price').on('input change', updateImmunizationTotal);
-    updateImmunizationTotal();
+        $(this).closest('.vaccine-item').remove();
+    });
 
     let index = {{ count($existingObat) }};
 

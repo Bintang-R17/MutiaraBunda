@@ -11,6 +11,7 @@ use App\Services\Pemeriksaan\PemeriksaanWorkflowService;
 use App\Http\Requests\Administrasi\Pemeriksaan\StorePemeriksaanRequest;
 use App\Http\Requests\Administrasi\Pemeriksaan\UpdatePemeriksaanRequest;
 use App\Http\Requests\Administrasi\Pemeriksaan\CompletePemeriksaanRequest;
+use Barryvdh\Snappy\PdfWrapper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Database\QueryException;
@@ -19,7 +20,8 @@ use App\Models\PregnancyRecord;
 class PemeriksaanController extends Controller
 {
     public function __construct(
-        private readonly PemeriksaanWorkflowService $workflowService
+        private readonly PemeriksaanWorkflowService $workflowService,
+        private readonly PdfWrapper $pdf
     ) {
     }
 
@@ -70,9 +72,7 @@ class PemeriksaanController extends Controller
     // Form pendaftaran pemeriksaan
     public function create()
     {
-        $vaccineOptions = ImmunizationVaccine::jenisVaksinList();
-
-        return view('Receptionist.pemeriksaan.create', compact('vaccineOptions'));
+        return view('Receptionist.pemeriksaan.create');
     }
 
     // Proses simpan pendaftaran pemeriksaan
@@ -138,7 +138,9 @@ class PemeriksaanController extends Controller
     {
         $pemeriksaan->load(['pasien', 'visit.immunizationRecords']);
 
-        return view('Receptionist.pemeriksaan.edit', compact('pemeriksaan'));
+        $vaccineOptions = ImmunizationVaccine::jenisVaksinList();
+
+        return view('Receptionist.pemeriksaan.edit', compact('pemeriksaan', 'vaccineOptions'));
     }
 
     // Proses update hasil pemeriksaan
@@ -160,8 +162,34 @@ class PemeriksaanController extends Controller
                          ->with('success', 'Pemeriksaan berhasil dihapus.');
     }
 
-    // Print PDF pemeriksaan
+    // Preview struk pemeriksaan
     public function print($id)
+    {
+        return view('Receptionist.pemeriksaan.print', $this->loadPrintData($id));
+    }
+
+    // Cetak PDF struk pemeriksaan
+    public function printPdf($id)
+    {
+        $data = $this->loadPrintData($id);
+
+        try {
+            return $this->pdf
+                ->loadView('Receptionist.pemeriksaan.pdf', $data)
+                ->setPaper('a4')
+                ->inline('pemeriksaan-' . $id . '.pdf');
+        } catch (\Throwable $e) {
+            Log::error('Gagal membuat PDF pemeriksaan: ' . $e->getMessage(), [
+                'id_pemeriksaan' => $id,
+            ]);
+
+            return redirect()
+                ->route('administrasi.pemeriksaan.print', $id)
+                ->with('error', 'Gagal membuat PDF. Silakan coba lagi.');
+        }
+    }
+
+    private function loadPrintData(string $id): array
     {
         $pemeriksaan = Pemeriksaan::with([
             'visit.pregnancyRecord',
@@ -169,6 +197,7 @@ class PemeriksaanController extends Controller
             'visit.immunizationRecords',
             'visit.generalRecord',
             'visit.kbRecord',
+            'obatPemeriksaan.obat',
             'pasien'
         ])->where('id_pemeriksaan', $id)->firstOrFail();
 
@@ -181,22 +210,21 @@ class PemeriksaanController extends Controller
         $jenisKunjungan = $visit->jenis_kunjungan;
         $immunizationRecords = $visit->immunizationRecords;
 
-        // Ambil record spesifik berdasarkan jenis
         $visitRecord = match ($jenisKunjungan) {
-            'hamil'      => $visit->pregnancyRecord,
-            'anak'       => $visit->childRecord,
-            'imunisasi'  => $immunizationRecords->first(),
-            'umum'       => $visit->generalRecord,
-            'kb'         => $visit->kbRecord,
-            default      => null,
+            'hamil' => $visit->pregnancyRecord,
+            'anak' => $visit->childRecord,
+            'imunisasi' => $immunizationRecords->first(),
+            'umum' => $visit->generalRecord,
+            'kb' => $visit->kbRecord,
+            default => null,
         };
 
-        return view('Receptionist.pemeriksaan.print', [
-            'pemeriksaan'   => $pemeriksaan,
-            'visitRecord'   => $visitRecord,
+        return [
+            'pemeriksaan' => $pemeriksaan,
+            'visitRecord' => $visitRecord,
             'immunizationRecords' => $immunizationRecords,
-            'jenisKunjungan'=> $jenisKunjungan,
-        ]);
+            'jenisKunjungan' => $jenisKunjungan,
+        ];
     }
 
     // Form untuk lengkapi data post-pemeriksaan fisik
@@ -229,7 +257,9 @@ class PemeriksaanController extends Controller
                 ->get();
         }
         
-        return view('Receptionist.pemeriksaan.complete', compact('pemeriksaan', 'visit', 'ancHistory'));
+        $vaccineOptions = ImmunizationVaccine::jenisVaksinList();
+
+        return view('Receptionist.pemeriksaan.complete', compact('pemeriksaan', 'visit', 'ancHistory', 'vaccineOptions'));
     }
 
     // Proses update data post-pemeriksaan fisik

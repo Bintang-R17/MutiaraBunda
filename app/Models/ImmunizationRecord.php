@@ -13,12 +13,10 @@ class ImmunizationRecord extends Model
         'dosis_ke',
         'lokasi_suntik',
         'catatan_reaksi',
-        'harga',
     ];
 
     protected $casts = [
         'dosis_ke' => 'integer',
-        'harga' => 'decimal:2',
     ];
 
     /**
