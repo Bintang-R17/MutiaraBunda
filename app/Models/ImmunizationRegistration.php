@@ -92,28 +92,6 @@ class ImmunizationRegistration extends Model
     }
 
     /**
-     * Static Method: Generate nomor antrian
-     */
-    public static function generateNomorAntrian()
-    {
-        $date = Carbon::today()->format('Ymd');
-        $prefix = "IMU-{$date}-";
-        
-        $lastNumber = static::where('nomor_antrian', 'like', "{$prefix}%")
-            ->orderBy('nomor_antrian', 'desc')
-            ->first();
-
-        if ($lastNumber) {
-            $lastNum = (int) substr($lastNumber->nomor_antrian, -3);
-            $newNum = str_pad($lastNum + 1, 3, '0', STR_PAD_LEFT);
-        } else {
-            $newNum = '001';
-        }
-
-        return $prefix . $newNum;
-    }
-
-    /**
      * Check if completed
      */
     public function isCompleted()

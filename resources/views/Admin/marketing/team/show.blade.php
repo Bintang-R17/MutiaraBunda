@@ -6,10 +6,10 @@
     <div class="d-flex justify-content-between align-items-center">
         <h1 class="m-0">Detail Tim Bidan</h1>
         <div>
-            <a href="{{ route('management.marketing.team.edit', $team) }}" class="btn btn-warning">
+            <a href="{{ route('management.marketing.team.edit', $team) }}" class="btn btn-flat btn-flat-amber">
                 <i class="fas fa-edit"></i> Edit
             </a>
-            <a href="{{ route('management.marketing.team.index') }}" class="btn btn-secondary">
+            <a href="{{ route('management.marketing.team.index') }}" class="btn btn-theme-outline">
                 <i class="fas fa-arrow-left"></i> Kembali
             </a>
         </div>
@@ -22,7 +22,7 @@
             <div class="card">
                 <div class="card-body text-center">
                     @if($team->photo)
-                        <img src="{{ asset('storage/' . $team->photo) }}" 
+                        <img src="{{ \App\Support\Media::url($team->photo) }}" 
                              alt="{{ $team->name }}" 
                              class="img-fluid rounded mb-3"
                              style="max-width: 100%;">
@@ -119,18 +119,18 @@
                 <div class="card-footer">
                     <form action="{{ route('management.marketing.team.destroy', $team) }}" 
                           method="POST" 
-                          onsubmit="return confirm('Yakin ingin menghapus data ini?')"
+                          data-confirm="Yakin ingin menghapus data ini?" data-loading
                           class="d-inline">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn btn-danger">
+                        <button type="submit" class="btn btn-flat btn-flat-danger">
                             <i class="fas fa-trash"></i> Hapus Tim Bidan
                         </button>
                     </form>
-                    <a href="{{ route('management.marketing.team.edit', $team) }}" class="btn btn-warning">
+                    <a href="{{ route('management.marketing.team.edit', $team) }}" class="btn btn-flat btn-flat-amber">
                         <i class="fas fa-edit"></i> Edit
                     </a>
-                    <a href="{{ route('management.marketing.team.index') }}" class="btn btn-secondary">
+                    <a href="{{ route('management.marketing.team.index') }}" class="btn btn-theme-outline">
                         <i class="fas fa-arrow-left"></i> Kembali
                     </a>
                 </div>

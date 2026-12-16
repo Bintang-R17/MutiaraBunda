@@ -3,11 +3,9 @@
 @section('title', 'Data Bayi')
 
 @section('content_header')
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Arsip Data Bayi</h1>
-        <p class="text-muted mb-0 small">Data historis; input baru melalui Pemeriksaan</p>
-    </div>
+<div class="admin-page-heading">
+    <h1>Arsip Data Bayi</h1>
+    <p>Data historis; input baru melalui Pemeriksaan.</p>
 </div>
 @stop
 
@@ -15,9 +13,9 @@
 
 {{-- SUCCESS MESSAGE --}}
 @if(session('success'))
-<div class="alert alert-success alert-dismissible fade show" role="alert">
+<div class="alert alert-success alert-dismissible fade show" role="status" data-auto-dismiss="6000">
     <i class="fas fa-check-circle"></i> {{ session('success') }}
-    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    <button type="button" class="close" data-dismiss="alert" aria-label="Tutup">
         <span aria-hidden="true">&times;</span>
     </button>
 </div>
@@ -25,9 +23,9 @@
 
 {{-- ERROR MESSAGE --}}
 @if(session('error'))
-<div class="alert alert-danger alert-dismissible fade show" role="alert">
+<div class="alert alert-danger alert-dismissible fade show" role="alert" data-auto-dismiss="6000">
     <i class="fas fa-exclamation-circle"></i> {{ session('error') }}
-    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    <button type="button" class="close" data-dismiss="alert" aria-label="Tutup">
         <span aria-hidden="true">&times;</span>
     </button>
 </div>
@@ -50,7 +48,7 @@
                 </div>
             </div>
             @if(request('search'))
-            <a href="{{ route('administrasi.bayi.index') }}" class="btn btn-secondary ml-2">
+            <a href="{{ route('administrasi.bayi.index') }}" class="btn btn-theme-outline ml-2">
                 <i class="fas fa-redo"></i> Reset
             </a>
             @endif
@@ -67,14 +65,14 @@
         <table class="table table-hover text-nowrap">
             <thead>
                 <tr>
-                    <th width="5%">No</th>
-                    <th width="20%">Nama Bayi</th>
-                    <th width="10%">Jenis Kelamin</th>
-                    <th width="15%">Tanggal Lahir</th>
-                    <th width="10%">Usia</th>
-                    <th width="20%">Nama Ibu</th>
-                    <th width="10%">No. Telp</th>
-                    <th width="10%">Aksi</th>
+                    <th scope="col" width="5%">No</th>
+                    <th scope="col" width="20%">Nama Bayi</th>
+                    <th scope="col" width="10%">Jenis Kelamin</th>
+                    <th scope="col" width="15%">Tanggal Lahir</th>
+                    <th scope="col" width="10%">Usia</th>
+                    <th scope="col" width="20%">Nama Ibu</th>
+                    <th scope="col" width="10%">No. Telp</th>
+                    <th scope="col" width="10%">Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -85,11 +83,7 @@
                         <strong>{{ $baby->nama_bayi }}</strong>
                     </td>
                     <td>
-                        @if($baby->jenis_kelamin === 'L')
-                            <span class="badge badge-info">Laki-laki</span>
-                        @else
-                            <span class="badge badge-pink">Perempuan</span>
-                        @endif
+                        <span class="badge badge-theme-soft">{{ $baby->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}</span>
                     </td>
                     <td>{{ $baby->tanggal_lahir->format('d M Y') }}</td>
                     <td>
@@ -99,7 +93,7 @@
                     <td>{{ $baby->no_telp }}</td>
                     <td>
                         <a href="{{ route('administrasi.bayi.show', $baby->id) }}" 
-                           class="btn btn-sm btn-info" 
+                           class="btn btn-sm btn-flat btn-flat-primary btn-flat-icon"
                            title="Detail">
                             <i class="fas fa-eye"></i>
                         </a>
@@ -107,9 +101,8 @@
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="8" class="text-center text-muted py-4">
-                        <i class="fas fa-baby fa-3x mb-3"></i>
-                        <p>Belum ada data bayi</p>
+                    <td colspan="8">
+                        <x-admin-empty-state title="Belum ada data bayi" description="Data bayi akan muncul setelah pemeriksaan dicatat." icon="baby" />
                     </td>
                 </tr>
                 @endforelse
@@ -124,11 +117,3 @@
 </div>
 
 @stop
-
-@push('css')
-<style>
-    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
-    .font-weight-bold { font-weight: 700; }
-    .badge-pink { background-color: #ec4899; color: white; }
-</style>
-@endpush

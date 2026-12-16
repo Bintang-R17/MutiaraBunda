@@ -11,7 +11,7 @@
     <div class="card-header">
         <h3 class="card-title">Form Tambah Site Setting</h3>
         <div class="card-tools">
-            <a href="{{ route('management.site-settings.index') }}" class="btn btn-secondary btn-sm">
+            <a href="{{ route('management.site-settings.index') }}" class="btn btn-theme-outline btn-sm">
                 <i class="fas fa-arrow-left"></i> Kembali
             </a>
         </div>
@@ -94,6 +94,13 @@
                                 @enderror
                                 <div id="faviconPreview" class="mt-2"></div>
                             </div>
+
+                            @include('Admin.marketing._shared.image-field', [
+                                'name' => 'building_photo',
+                                'label' => 'Foto gedung / tampak depan',
+                                'path' => null,
+                                'help' => 'Tampil di bagian "Kontak" landing page agar pengunjung mudah mengenali lokasi. JPG/PNG/WebP maks. 4 MB.',
+                            ])
                         </div>
                     </div>
 
@@ -156,7 +163,7 @@
                             <div class="form-group">
                                 <label for="whatsapp">WhatsApp</label>
                                 <input type="text" class="form-control @error('whatsapp') is-invalid @enderror" 
-                                       id="whatsapp" name="whatsapp" value="{{ old('whatsapp', '+6285725594681') }}" 
+                                       id="whatsapp" name="whatsapp" value="{{ old('whatsapp', 'https://wa.me/6281000000000') }}"
                                        placeholder="+62xxxxxxxxxx">
                                 @error('whatsapp')
                                 <span class="invalid-feedback">{{ $message }}</span>
@@ -342,10 +349,10 @@
         </div>
 
         <div class="card-footer">
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-theme-primary">
                 <i class="fas fa-save"></i> Simpan
             </button>
-            <a href="{{ route('management.site-settings.index') }}" class="btn btn-secondary">
+            <a href="{{ route('management.site-settings.index') }}" class="btn btn-theme-outline">
                 <i class="fas fa-times"></i> Batal
             </a>
         </div>

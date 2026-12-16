@@ -13,10 +13,10 @@
             <div class="card-header">
                 <h3 class="card-title">Informasi Hero Section</h3>
                 <div class="card-tools">
-                    <a href="{{ route('management.hero.edit', $hero->id) }}" class="btn btn-sm btn-warning">
+                    <a href="{{ route('management.hero.edit', $hero->id) }}" class="btn btn-sm btn-flat btn-flat-amber">
                         <i class="fas fa-edit"></i> Edit
                     </a>
-                    <a href="{{ route('management.hero.index') }}" class="btn btn-sm btn-secondary">
+                    <a href="{{ route('management.hero.index') }}" class="btn btn-sm btn-theme-outline">
                         <i class="fas fa-arrow-left"></i> Kembali
                     </a>
                 </div>
@@ -26,7 +26,7 @@
                     <div class="col-md-8">
                         @if($hero->hero_image)
                         <div class="mb-4">
-                            <img src="{{ asset('storage/' . $hero->hero_image) }}" alt="Hero Image" class="img-fluid rounded">
+                            <img src="{{ \App\Support\Media::url($hero->hero_image) }}" alt="Hero Image" class="img-fluid rounded">
                         </div>
                         @endif
 

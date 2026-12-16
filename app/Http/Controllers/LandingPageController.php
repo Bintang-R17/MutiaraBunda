@@ -3,13 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Models\AboutSection;
-use App\Models\Facility;
 use App\Models\ContactSection;
+use App\Models\DoctorVisit;
+use App\Models\Facility;
+use App\Models\Faq;
+use App\Models\GalleryPost;
 use App\Models\HeroSection;
 use App\Models\Service;
 use App\Models\SiteSetting;
-use App\Models\Testimonial;
 use App\Models\Team;
+use App\Models\Testimonial;
+use App\Models\Treatment;
+use App\Support\Media;
+use App\Support\ScheduleParser;
+use App\Support\WhatsApp;
+use Illuminate\Support\Str;
 
 class LandingPageController extends Controller
 {
@@ -18,50 +26,94 @@ class LandingPageController extends Controller
      */
     public function index()
     {
-        $siteSetting = SiteSetting::first();
+        $siteSetting = SiteSetting::getActive() ?? SiteSetting::first();
         $heroSection = HeroSection::getActive();
-        $services = Service::getActive();
         $aboutSection = AboutSection::getActive();
-        $facilities = Facility::getActive();
         $contactSection = ContactSection::getActive();
-        $testimonials = Testimonial::active()->latest()->take(6)->get();
-        $totalTestimonials = Testimonial::active()->count();
-        $averageRating = Testimonial::active()->avg('rating') ?? 5;
+        $services = Service::getActive();
+        $facilities = Facility::getActive()->values();
         $teams = Team::getActive();
-        
-        return view('LandingPage.welcome', compact('siteSetting', 'heroSection', 'services', 'aboutSection', 'facilities', 'contactSection', 'testimonials', 'totalTestimonials', 'averageRating', 'teams'));
+        $testimonials = Testimonial::active()->latest()->take(8)->get();
+        $totalTestimonials = Testimonial::active()->count();
+        $averageRating = (float) (Testimonial::active()->avg('rating') ?? 5);
+        $treatments = Treatment::active()->ordered()->get()->groupBy('category');
+        $faqs = Faq::active()->ordered()->get();
+        $galleryPosts = GalleryPost::active()->latestFirst()->take(12)->get();
+
+        $today = now()->startOfDay();
+        $doctorVisits = DoctorVisit::active()
+            ->betweenDates($today->copy()->startOfMonth(), $today->copy()->addMonthNoOverflow()->endOfMonth())
+            ->orderBy('visit_date')
+            ->orderBy('start_time')
+            ->get();
+        $visitsThisMonth = $doctorVisits->filter(fn ($visit) => $visit->visit_date->isSameMonth($today))->count();
+
+        $whatsapp = WhatsApp::number($contactSection?->whatsapp, $siteSetting?->whatsapp);
+        $openingHours = ScheduleParser::parse($contactSection?->operating_hours ?: 'Setiap hari, 08.00 - 20.00');
+
+        $teamSchedules = $teams->mapWithKeys(fn (Team $team) => [
+            $team->id => ScheduleParser::parse($team->schedule_entries),
+        ]);
+
+        $calendar = [
+            'whatsapp' => $whatsapp,
+            'openDays' => $openingHours['days'],
+            'openHours' => $openingHours['hours'],
+            'visits' => $doctorVisits->map(fn (DoctorVisit $visit) => [
+                'date' => $visit->visit_date->toDateString(),
+                'name' => $visit->doctor_name,
+                'title' => $visit->doctor_title,
+                'services' => $visit->services,
+                'hours' => $visit->hours_label,
+                'note' => $visit->note,
+                'photo' => Media::url($visit->photo),
+            ])->values(),
+            'team' => $teams->map(fn (Team $team) => [
+                'name' => $team->name,
+                'role' => $team->speciality,
+                'initial' => Str::upper(Str::substr(trim(preg_replace('/^(bidan|dr\.?|ns\.?)\s+/i', '', $team->name)), 0, 1)),
+                'photo' => Media::url($team->photo),
+                'hours' => $teamSchedules[$team->id]['hours'],
+            ])->filter(fn ($member) => ! empty($member['hours']))->values(),
+        ];
+
+        return view('LandingPage.welcome', compact(
+            'siteSetting',
+            'heroSection',
+            'aboutSection',
+            'contactSection',
+            'services',
+            'facilities',
+            'teams',
+            'teamSchedules',
+            'testimonials',
+            'totalTestimonials',
+            'averageRating',
+            'treatments',
+            'faqs',
+            'galleryPosts',
+            'visitsThisMonth',
+            'whatsapp',
+            'openingHours',
+            'calendar',
+        ));
     }
 
     /**
-     * Display about page
+     * Halaman lama sekarang menjadi bagian dari landing page satu halaman.
      */
     public function about()
     {
-        $siteSetting = SiteSetting::first();
-        $aboutSection = AboutSection::getActive();
-
-        return view('LandingPage.about', compact('siteSetting', 'aboutSection'));
+        return redirect()->to(route('home') . '#tentang', 301);
     }
 
-    /**
-     * Display services page
-     */
     public function services()
     {
-        $siteSetting = SiteSetting::first();
-        $services = Service::getActive();
-
-        return view('LandingPage.services', compact('siteSetting', 'services'));
+        return redirect()->to(route('home') . '#kehamilan', 301);
     }
 
-    /**
-     * Display contact page
-     */
     public function contact()
     {
-        $siteSetting = SiteSetting::first();
-        $contactSection = ContactSection::getActive();
-
-        return view('LandingPage.contact', compact('siteSetting', 'contactSection'));
+        return redirect()->to(route('home') . '#kontak', 301);
     }
 }

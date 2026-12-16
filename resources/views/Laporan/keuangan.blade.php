@@ -11,7 +11,7 @@
         <p class="text-muted mb-0 small ml-5">Laporan cashflow dan insight keputusan bisnis</p>
     </div>
     <div>
-        <a href="{{ route('administrasi.laporan.index') }}" class="btn btn-outline-secondary btn-sm shadow-sm">
+        <a href="{{ route('administrasi.laporan.index') }}" class="btn btn-theme-outline btn-sm shadow-sm">
             <i class="fas fa-arrow-left mr-1"></i> Pusat Laporan
         </a>
     </div>
@@ -72,7 +72,7 @@
                 <button type="submit" class="btn btn-theme-primary btn-sm px-4 shadow-sm">
                     <i class="fas fa-filter mr-1"></i> Terapkan
                 </button>
-                <a href="{{ route('administrasi.laporan.keuangan.export', ['bulan' => $bulan, 'tahun' => $tahun, 'jenis_pasien' => $jenisPasien]) }}" class="btn btn-success btn-sm px-4 shadow-sm">
+                <a href="{{ route('administrasi.laporan.keuangan.export', ['bulan' => $bulan, 'tahun' => $tahun, 'jenis_pasien' => $jenisPasien]) }}" class="btn btn-theme-outline btn-sm px-4 shadow-sm" data-loading-link>
                     <i class="fas fa-file-excel mr-1"></i> Export Excel
                 </a>
             </div>

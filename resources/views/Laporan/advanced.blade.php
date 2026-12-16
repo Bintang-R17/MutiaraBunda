@@ -10,7 +10,7 @@
         </h1>
         <p class="text-muted mb-0 small">Query Builder UI - Filter lengkap seperti SQL</p>
     </div>
-    <a href="{{ route('administrasi.laporan.index') }}" class="btn btn-outline-secondary btn-sm">
+    <a href="{{ route('administrasi.laporan.index') }}" class="btn btn-theme-outline btn-sm">
         <i class="fas fa-arrow-left"></i> Kembali
     </a>
 </div>
@@ -32,7 +32,7 @@
                     @endif
                 </button>
                 @if(request()->hasAny(['tanggal_mulai', 'tanggal_selesai', 'jenis_kunjungan', 'status']))
-                    <a href="{{ route('administrasi.laporan.advanced') }}" class="btn btn-outline-secondary">
+                    <a href="{{ route('administrasi.laporan.advanced') }}" class="btn btn-theme-outline">
                         <i class="fas fa-redo"></i> Reset
                     </a>
                 @endif
@@ -40,11 +40,11 @@
             <div class="col-md-6 text-right">
                 @if(request()->hasAny(['tanggal_mulai', 'tanggal_selesai', 'jenis_kunjungan', 'status']))
                     <a href="{{ route('administrasi.laporan.advanced.export') . '?' . http_build_query(request()->all()) }}" 
-                       class="btn btn-success">
-                        <i class="fas fa-file-excel"></i> Export
+                       class="btn btn-theme-outline" data-loading-link>
+                        <i class="fas fa-file-excel" aria-hidden="true"></i> Export
                     </a>
                 @endif
-                <button type="button" class="btn btn-info" onclick="window.print()">
+                <button type="button" class="btn btn-theme-outline" onclick="window.print()">
                     <i class="fas fa-print"></i> Print
                 </button>
                 <span class="ml-2 text-muted">
@@ -246,10 +246,10 @@
                     <button type="submit" class="btn btn-theme-primary btn-lg">
                         <i class="fas fa-search"></i> Terapkan Filter
                     </button>
-                    <a href="{{ route('administrasi.laporan.advanced') }}" class="btn btn-secondary btn-lg">
+                    <a href="{{ route('administrasi.laporan.advanced') }}" class="btn btn-theme-outline btn-lg">
                         <i class="fas fa-redo"></i> Reset
                     </a>
-                    <button type="button" class="btn btn-outline-secondary btn-lg" data-dismiss="modal">
+                    <button type="button" class="btn btn-theme-outline btn-lg" data-dismiss="modal">
                         <i class="fas fa-times"></i> Batal
                     </button>
                 </div>
@@ -430,7 +430,7 @@
                             </td>
                             <td>
                                 <a href="{{ route('administrasi.pemeriksaan.show', $item->id_pemeriksaan) }}" 
-                                   class="btn btn-sm btn-info" title="Detail">
+                                   class="btn btn-sm btn-flat btn-flat-blue" title="Detail">
                                     <i class="fas fa-eye"></i>
                                 </a>
                             </td>

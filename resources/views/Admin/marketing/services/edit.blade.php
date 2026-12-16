@@ -3,7 +3,10 @@
 @section('title', 'Edit Service')
 
 @section('content_header')
-    <h1>Edit Service</h1>
+    <div class="admin-page-heading">
+        <h1>Edit Service</h1>
+        <p>Perbarui detail layanan tanpa mengubah data layanan lain.</p>
+    </div>
 @stop
 
 @section('content')
@@ -13,12 +16,12 @@
             <div class="card-header">
                 <h3 class="card-title">Form Edit Service</h3>
                 <div class="card-tools">
-                    <a href="{{ route('management.services.index') }}" class="btn btn-sm btn-secondary">
+                    <a href="{{ route('management.services.index') }}" class="btn btn-sm btn-theme-outline">
                         <i class="fas fa-arrow-left"></i> Kembali
                     </a>
                 </div>
             </div>
-            <form action="{{ route('management.services.update', $service->id) }}" method="POST">
+            <form action="{{ route('management.services.update', $service->id) }}" method="POST" data-loading>
                 @csrf
                 @method('PUT')
                 <div class="card-body">
@@ -26,6 +29,9 @@
                         <label for="icon">Ikon (Class Bootstrap Icons / Font Awesome) <span class="text-danger">*</span></label>
                         <input type="text" class="form-control @error('icon') is-invalid @enderror" 
                                id="icon" name="icon" value="{{ old('icon', $service->icon) }}" required
+                               data-icon-preview
+                               data-icon-preview-wrapper="icon-preview"
+                               data-icon-preview-target="icon-display"
                                placeholder="Contoh: bi bi-heart-pulse-fill atau fas fa-heartbeat">
                         <small class="form-text text-muted">
                             Lihat ikon di: 
@@ -37,7 +43,7 @@
                         @enderror
                         
                         <div id="icon-preview" class="mt-2 p-3 bg-light text-center">
-                            <i id="icon-display" class="{{ $service->icon }}" style="font-size: 3rem; color: #007bff;"></i>
+                            <i id="icon-display" class="{{ $service->icon }} text-theme-primary" data-icon-preview-base-class="text-theme-primary" style="font-size: 3rem;"></i>
                         </div>
                     </div>
 
@@ -77,10 +83,10 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-theme-primary">
                         <i class="fas fa-save"></i> Update
                     </button>
-                    <a href="{{ route('management.services.index') }}" class="btn btn-secondary">
+                    <a href="{{ route('management.services.index') }}" class="btn btn-theme-outline">
                         <i class="fas fa-times"></i> Batal
                     </a>
                 </div>
@@ -88,19 +94,4 @@
         </div>
     </div>
 </div>
-@stop
-
-@section('js')
-<script>
-// Icon preview
-$('#icon').on('input', function() {
-    var iconClass = $(this).val();
-    if (iconClass) {
-        $('#icon-display').attr('class', iconClass);
-        $('#icon-preview').show();
-    } else {
-        $('#icon-preview').hide();
-    }
-});
-</script>
 @stop

@@ -163,7 +163,7 @@
                         <button type="submit" class="btn btn-theme-primary btn-sm mr-2">
                             <x-heroicon name="magnifying-glass" class="w-4 h-4 inline-block" /> Terapkan Filter
                         </button>
-                        <a href="{{ route('administrasi.pasien.index') }}" class="btn btn-outline-secondary btn-sm">
+                        <a href="{{ route('administrasi.pasien.index') }}" class="btn btn-theme-outline btn-sm" data-loading-link>
                             <x-heroicon name="x-mark" class="w-4 h-4 inline-block" /> Reset
                         </a>
                     </div>
@@ -226,35 +226,35 @@
                         <div class="d-flex justify-content-center align-items-center" style="gap: 0.35rem;">
                             <!-- Detail: Teal Tonal Button -->
                             <a href="{{ route('administrasi.pasien.show', $p->id) }}"
-                               class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
-                               style="background-color: rgba(20, 125, 115, 0.12); color: #147d73; width: 32px; height: 32px; padding: 0;"
+                               class="btn btn-icon-primary btn-sm"
                                data-toggle="tooltip"
+                               aria-label="Lihat detail pasien {{ $p->nama }}"
                                title="Detail">
-                                <i class="fas fa-eye"></i>
+                                <i class="fas fa-eye" aria-hidden="true"></i>
                             </a>
                             
                             <!-- Edit: Amber Tonal Button -->
                             <a href="{{ route('administrasi.pasien.edit', $p->id) }}"
-                               class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
-                               style="background-color: rgba(245, 158, 11, 0.12); color: #d97706; width: 32px; height: 32px; padding: 0;"
+                               class="btn btn-icon-amber btn-sm"
                                data-toggle="tooltip"
+                               aria-label="Ubah pasien {{ $p->nama }}"
                                title="Edit">
-                                <i class="fas fa-edit"></i>
+                                <i class="fas fa-edit" aria-hidden="true"></i>
                             </a>
                             
                             <!-- Delete: Red Tonal Button -->
                             <form action="{{ route('administrasi.pasien.destroy', $p->id) }}"
                                   method="POST"
                                   class="m-0 p-0"
-                                  onsubmit="return confirm('Hapus pasien {{ $p->nama }}?')">
+                                  data-confirm="Hapus pasien {{ $p->nama }}?" data-loading>
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit"
-                                        class="btn btn-sm border-0 d-flex align-items-center justify-content-center shadow-none"
-                                        style="background-color: rgba(239, 68, 68, 0.12); color: #ef4444; width: 32px; height: 32px; padding: 0;"
+                                        class="btn btn-icon-danger btn-sm"
                                         data-toggle="tooltip"
+                                        aria-label="Hapus pasien {{ $p->nama }}"
                                         title="Hapus">
-                                    <i class="fas fa-trash"></i>
+                                    <i class="fas fa-trash" aria-hidden="true"></i>
                                 </button>
                             </form>
                         </div>
@@ -317,7 +317,7 @@
     .font-weight-semibold { font-weight: 600; }
 
     .stat-card {
-        border-left: 4px solid #dbeafe;
+        border-left: 4px solid var(--mb-blue-soft);
     }
     .stat-card-primary {
         border-left-color: var(--mb-primary, #147d73);
@@ -352,8 +352,8 @@
         color: var(--mb-primary-dark, #0f665e);
     }
     .badge-gender-p {
-        background: var(--mb-pink-soft, #fdf2f8);
-        color: var(--mb-pink, #be185d);
+        background: var(--mb-pink-soft);
+        color: var(--mb-pink);
     }
     .age-list {
         font-size: 13px;

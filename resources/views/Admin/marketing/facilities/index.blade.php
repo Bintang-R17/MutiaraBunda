@@ -11,7 +11,7 @@
     <div class="card-header">
         <h3 class="card-title">Daftar Fasilitas</h3>
         <div class="card-tools">
-            <a href="{{ route('management.facilities.create') }}" class="btn btn-primary btn-sm">
+            <a href="{{ route('management.facilities.create') }}" class="btn btn-theme-primary btn-sm">
                 <i class="fas fa-plus"></i> Tambah Fasilitas
             </a>
         </div>
@@ -31,7 +31,7 @@
                 <thead>
                     <tr>
                         <th width="5%">#</th>
-                        <th width="10%">Icon</th>
+                        <th width="10%">Foto</th>
                         <th width="20%">Judul</th>
                         <th width="35%">Deskripsi</th>
                         <th width="5%">Urutan</th>
@@ -44,7 +44,7 @@
                     <tr>
                         <td>{{ $facilities->firstItem() + $index }}</td>
                         <td class="text-center">
-                            <i class="{{ $facility->icon }}" style="font-size: 2rem;"></i>
+                            @include('Admin.marketing._shared.thumb', ['path' => $facility->image, 'alt' => $facility->title, 'size' => 56])
                         </td>
                         <td>{{ $facility->title }}</td>
                         <td>{{ Str::limit($facility->description, 80) }}</td>
@@ -62,22 +62,24 @@
                         </td>
                         <td>
                             <div class="btn-group" role="group">
-                                <a href="{{ route('management.facilities.edit', $facility) }}" class="btn btn-warning btn-sm" title="Edit">
+                                <a href="{{ route('management.facilities.edit', $facility) }}" class="btn btn-flat btn-flat-amber btn-sm" title="Edit">
                                     <i class="fas fa-edit"></i>
                                 </a>
                                 <form action="{{ route('management.facilities.toggle-active', $facility) }}" method="POST" class="d-inline">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="btn btn-{{ $facility->is_active ? 'secondary' : 'success' }} btn-sm" 
+                                    <button type="submit" class="btn btn-toggle btn-sm"
+                                            aria-pressed="{{ $facility->is_active ? 'true' : 'false' }}"
+                                            aria-label="{{ $facility->is_active ? 'Nonaktifkan' : 'Aktifkan' }} fasilitas"
                                             title="{{ $facility->is_active ? 'Nonaktifkan' : 'Aktifkan' }}">
-                                        <i class="fas fa-{{ $facility->is_active ? 'toggle-off' : 'toggle-on' }}"></i>
+                                        <i class="fas fa-{{ $facility->is_active ? 'toggle-off' : 'toggle-on' }}" aria-hidden="true"></i>
                                     </button>
                                 </form>
                                 <form action="{{ route('management.facilities.destroy', $facility) }}" method="POST" class="d-inline" 
-                                      onsubmit="return confirm('Apakah Anda yakin ingin menghapus fasilitas ini?')">
+                                      data-confirm="Apakah Anda yakin ingin menghapus fasilitas ini?" data-loading>
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm" title="Hapus">
+                                    <button type="submit" class="btn btn-flat btn-flat-danger btn-sm" title="Hapus">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </form>

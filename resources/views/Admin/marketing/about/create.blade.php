@@ -11,7 +11,7 @@
     <div class="card-header">
         <h3 class="card-title">Form Tambah Section About</h3>
         <div class="card-tools">
-            <a href="{{ route('management.about.index') }}" class="btn btn-secondary btn-sm">
+            <a href="{{ route('management.about.index') }}" class="btn btn-theme-outline btn-sm">
                 <i class="fas fa-arrow-left"></i> Kembali
             </a>
         </div>
@@ -68,6 +68,28 @@
                         @enderror
                     </div>
 
+                    <!-- Vision -->
+                    <div class="form-group">
+                        <label for="vision">Visi</label>
+                        <textarea class="form-control @error('vision') is-invalid @enderror"
+                                  id="vision" name="vision" rows="3"
+                                  placeholder="Contoh: Menjadi klinik ibu dan anak yang dipercaya keluarga.">{{ old('vision') }}</textarea>
+                        @error('vision')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <!-- Mission -->
+                    <div class="form-group">
+                        <label for="mission">Misi</label>
+                        <textarea class="form-control @error('mission') is-invalid @enderror"
+                                  id="mission" name="mission" rows="3"
+                                  placeholder="Contoh: Mendampingi kesehatan ibu dan anak melalui pelayanan yang ramah.">{{ old('mission') }}</textarea>
+                        @error('mission')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+
                     <!-- Image Upload -->
                     <div class="form-group">
                         <label for="image">Gambar</label>
@@ -97,7 +119,7 @@
                                 <label for="patients_count">Jumlah Pasien <span class="text-danger">*</span></label>
                                 <input type="number" class="form-control @error('patients_count') is-invalid @enderror" 
                                        id="patients_count" name="patients_count" 
-                                       value="{{ old('patients_count', 1000) }}" min="0" required>
+                                       value="{{ old('patients_count', 5000) }}" min="0" required>
                                 @error('patients_count')
                                 <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
@@ -107,7 +129,7 @@
                                 <label for="doctors_count">Jumlah Bidan <span class="text-danger">*</span></label>
                                 <input type="number" class="form-control @error('doctors_count') is-invalid @enderror" 
                                        id="doctors_count" name="doctors_count" 
-                                       value="{{ old('doctors_count', 10) }}" min="0" required>
+                                       value="{{ old('doctors_count', 8) }}" min="0" required>
                                 @error('doctors_count')
                                 <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
@@ -117,7 +139,7 @@
                                 <label for="experience_years">Tahun Pengalaman <span class="text-danger">*</span></label>
                                 <input type="number" class="form-control @error('experience_years') is-invalid @enderror" 
                                        id="experience_years" name="experience_years" 
-                                       value="{{ old('experience_years', 15) }}" min="0" required>
+                                       value="{{ old('experience_years', 14) }}" min="0" required>
                                 @error('experience_years')
                                 <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
@@ -201,10 +223,10 @@
         </div>
 
         <div class="card-footer">
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-theme-primary">
                 <i class="fas fa-save"></i> Simpan
             </button>
-            <a href="{{ route('management.about.index') }}" class="btn btn-secondary">
+            <a href="{{ route('management.about.index') }}" class="btn btn-theme-outline">
                 <i class="fas fa-times"></i> Batal
             </a>
         </div>

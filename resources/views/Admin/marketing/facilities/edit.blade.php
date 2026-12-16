@@ -11,12 +11,12 @@
     <div class="card-header">
         <h3 class="card-title">Form Edit Fasilitas</h3>
         <div class="card-tools">
-            <a href="{{ route('management.facilities.index') }}" class="btn btn-secondary btn-sm">
+            <a href="{{ route('management.facilities.index') }}" class="btn btn-theme-outline btn-sm">
                 <i class="fas fa-arrow-left"></i> Kembali
             </a>
         </div>
     </div>
-    <form action="{{ route('management.facilities.update', $facility) }}" method="POST">
+    <form action="{{ route('management.facilities.update', $facility) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
         <div class="card-body">
@@ -47,10 +47,10 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="icon">Icon Class <span class="text-danger">*</span></label>
+                        <label for="icon">Icon Class <small class="text-muted">(opsional, tampilan lama)</small></label>
                         <input type="text" class="form-control @error('icon') is-invalid @enderror" 
                                id="icon" name="icon" value="{{ old('icon', $facility->icon) }}" 
-                               placeholder="Contoh: bi-tv atau fas fa-hospital" required>
+                               placeholder="Contoh: bi-tv atau fas fa-hospital">
                         <small class="form-text text-muted">
                             Gunakan Bootstrap Icons (bi-*) atau Font Awesome (fas fa-*). 
                             Lihat: <a href="https://icons.getbootstrap.com/" target="_blank">Bootstrap Icons</a> |
@@ -78,6 +78,12 @@
                 </div>
 
                 <div class="col-md-4">
+                    @include('Admin.marketing._shared.image-field', [
+                        'name' => 'image',
+                        'label' => 'Foto fasilitas',
+                        'path' => $facility->image,
+                        'help' => 'Tampil di galeri fasilitas bagian "Tentang". JPG/PNG/WebP maks. 4 MB.',
+                    ])
                     <div class="card card-primary">
                         <div class="card-header">
                             <h3 class="card-title">Pengaturan</h3>
@@ -111,10 +117,10 @@
         </div>
 
         <div class="card-footer">
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-theme-primary">
                 <i class="fas fa-save"></i> Update
             </button>
-            <a href="{{ route('management.facilities.index') }}" class="btn btn-secondary">
+            <a href="{{ route('management.facilities.index') }}" class="btn btn-theme-outline">
                 <i class="fas fa-times"></i> Batal
             </a>
         </div>

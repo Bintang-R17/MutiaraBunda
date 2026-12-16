@@ -14,6 +14,7 @@ class SiteSetting extends Model
         'site_subtitle',
         'logo_path',
         'favicon_path',
+        'building_photo',
         'phone',
         'phone_alt',
         'email',

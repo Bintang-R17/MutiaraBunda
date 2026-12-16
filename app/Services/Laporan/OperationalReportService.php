@@ -96,10 +96,10 @@ class OperationalReportService
 
         $penggunaanObat = ObatPemeriksaan::join('tambah_data', 'obat_pemeriksaan.tambah_data_id', '=', 'tambah_data.id_pemeriksaan')
             ->join('obat', 'obat_pemeriksaan.id_obat', '=', 'obat.id')
-            ->selectRaw('obat.id, obat.nama_obat, obat.jenis_obat, obat.harga, COUNT(*) as frekuensi_penggunaan, SUM(obat_pemeriksaan.jumlah) as total_jumlah, SUM(obat_pemeriksaan.subtotal) as total_pendapatan')
+            ->selectRaw('obat.id, obat.nama as nama_obat, obat.jenis_obat, obat.harga, COUNT(*) as frekuensi_penggunaan, SUM(obat_pemeriksaan.jumlah) as total_jumlah, SUM(obat_pemeriksaan.subtotal) as total_pendapatan')
             ->whereYear('tambah_data.tanggal_periksa', $tahun)
             ->whereMonth('tambah_data.tanggal_periksa', $bulan)
-            ->groupBy('obat.id', 'obat.nama_obat', 'obat.jenis_obat', 'obat.harga')
+            ->groupBy('obat.id', 'obat.nama', 'obat.jenis_obat', 'obat.harga')
             ->orderBy('frekuensi_penggunaan', 'desc')
             ->get();
 

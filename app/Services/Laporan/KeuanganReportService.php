@@ -2,7 +2,6 @@
 
 namespace App\Services\Laporan;
 
-use App\Models\ImmunizationRegistration;
 use App\Models\Pemeriksaan;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -252,104 +251,6 @@ class KeuanganReportService
             })
             ->groupBy('visits.jenis_kunjungan')
             ->get();
-    }
-
-    // === Immunization helpers ===
-
-    private function shouldIncludeImmunization(?string $jenisPasien): bool
-    {
-        return $jenisPasien === null || $jenisPasien === '' || $jenisPasien === 'imunisasi';
-    }
-
-    private function fetchImmunizationForMonth(string $tahun, string $bulan, ?string $jenisPasien): Collection
-    {
-        if ($jenisPasien !== null && $jenisPasien !== '' && $jenisPasien !== 'imunisasi') {
-            return collect();
-        }
-        return ImmunizationRegistration::with(['baby','petugasVaksinasi','vaccines'])
-            ->where('status','completed')
-            ->whereYear('tanggal_registrasi', $tahun)
-            ->whereMonth('tanggal_registrasi', $bulan)
-            ->orderBy('tanggal_registrasi','desc')
-            ->get();
-    }
-
-    private function mapRegistrationToPseudo(ImmunizationRegistration $reg): object
-    {
-        $total = (float) $reg->vaccines->sum('harga');
-        $tanggal = $reg->waktu_selesai ?? $reg->tanggal_registrasi;
-        $vaksinList = $reg->vaccines->pluck('jenis_vaksin')->implode(', ');
-        $petugas = $reg->petugasVaksinasi->username ?? $reg->petugasVaksinasi->name ?? '-';
-
-        // Build pseudo pasien & visit structures compatible with views
-        $pasienProxy = (object)[
-            'nama' => $reg->baby->nama_bayi ?? '-',
-            'tanggal_lahir' => $reg->baby->tanggal_lahir,
-            'umur_lengkap' => $reg->baby->usia_lengkap ?? '-',
-            'jenis_kelamin' => $reg->baby->jenis_kelamin ?? '-',
-            'nama_kk' => $reg->baby->nama_ibu ?? '-',
-            'nik' => $reg->baby->nik ?? '-',
-            'no_telp' => $reg->baby->no_telp ?? '-',
-        ];
-
-        // Obat proxy
-        $obatPemeriksaan = $reg->vaccines->map(function($v){
-            return (object)[
-                'jumlah' => 1,
-                'obat' => (object)['nama_obat'=>$v->jenis_vaksin, 'nama'=>$v->jenis_vaksin],
-                'subtotal' => $v->harga,
-            ];
-        });
-
-        $visitProxy = (object)[
-            'jenis_kunjungan'=>'imunisasi',
-            'generalRecord'=> null,
-        ];
-
-        return (object)[
-            'id_pemeriksaan' => $reg->nomor_antrian,
-            'tanggal_periksa' => Carbon::parse($tanggal),
-            'tanggal_registrasi' => $reg->tanggal_registrasi,
-            'pasien' => $pasienProxy,
-            'baby' => $reg->baby,
-            'visit' => $visitProxy,
-            'nama_pemeriksa' => $petugas,
-            'petugas' => $petugas,
-            'diagnosa' => 'Imunisasi: '.$vaksinList,
-            'tindakan' => 'Vaksinasi: '.$vaksinList,
-            'total_harga' => $total,
-            'totalHarga' => $total,
-            'status' => 'completed',
-            'jenis_kunjungan' => 'imunisasi',
-            'obatPemeriksaan' => $obatPemeriksaan,
-            'is_imunisasi' => true,
-            'vaccines' => $reg->vaccines,
-            'registration' => $reg,
-            // For pagination sorting
-            'sort_date' => Carbon::parse($tanggal),
-        ];
-    }
-
-    private function imunisasiPendapatanHarian(string $tahun, string $bulan): Collection
-    {
-        $rows = ImmunizationRegistration::selectRaw('DATE(tanggal_registrasi) as tanggal, COUNT(*) as jumlah, SUM((SELECT COALESCE(SUM(harga),0) FROM immunization_vaccines WHERE immunization_vaccines.immunization_registration_id = immunization_registrations.id)) as total')
-            ->where('status','completed')
-            ->whereYear('tanggal_registrasi', $tahun)
-            ->whereMonth('tanggal_registrasi', $bulan)
-            ->groupBy('tanggal')
-            ->orderBy('tanggal','asc')
-            ->get();
-        return $rows;
-    }
-
-    private function imunisasiTotalBulanan(string $tahun, string $bulan): float
-    {
-        $regs = ImmunizationRegistration::with('vaccines')
-            ->where('status','completed')
-            ->whereYear('tanggal_registrasi', $tahun)
-            ->whereMonth('tanggal_registrasi', $bulan)
-            ->get();
-        return (float) $regs->sum(fn($r)=> (float)$r->vaccines->sum('harga'));
     }
 
     private function buildUnifiedDetailPaginator(string $tahun, string $bulan, ?string $jenisPasien, int $perPage, Request $request): LengthAwarePaginator

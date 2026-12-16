@@ -24,7 +24,7 @@ Route::prefix('administrasi')->name('administrasi.')->middleware('auth')->group(
             ->name('pasien.printHistory');
     });
 
-    Route::resource('obat', ObatController::class);
+    Route::resource('obat', ObatController::class)->except(['show']);
     Route::resource('bayi', BabyController::class)
         ->only(['index', 'show'])
         ->middleware('check.nik.access');
@@ -70,6 +70,4 @@ Route::prefix('administrasi')->name('administrasi.')->middleware('auth')->group(
 
     Route::get('ajax/pasien-search', [PasienController::class, 'searchAjax'])
         ->name('ajax.pasien-search');
-    Route::get('ajax/bayi-search', [BabyController::class, 'searchAjax'])
-        ->name('ajax.bayi-search');
 });

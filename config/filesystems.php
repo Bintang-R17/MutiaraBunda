@@ -17,6 +17,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Media Disk
+    |--------------------------------------------------------------------------
+    |
+    | Disk untuk foto yang diunggah dari admin dan tampil di landing page.
+    | Pakai 'public' saat development; ganti ke disk Cloudinary lewat .env
+    | (MEDIA_DISK) setelah kredensialnya dipasang.
+    |
+    */
+
+    'media_disk' => env('MEDIA_DISK', 'public'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |

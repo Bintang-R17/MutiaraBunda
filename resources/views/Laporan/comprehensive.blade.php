@@ -11,7 +11,7 @@
         <p class="text-muted mb-0 small ml-5">Pemeriksaan pasien terintegrasi untuk audit medis dan pendataan</p>
     </div>
     <div>
-        <a href="{{ route('administrasi.laporan.index') }}" class="btn btn-outline-secondary btn-sm shadow-sm">
+        <a href="{{ route('administrasi.laporan.index') }}" class="btn btn-theme-outline btn-sm shadow-sm">
             <i class="fas fa-arrow-left mr-1"></i> Pusat Laporan
         </a>
     </div>
@@ -27,21 +27,21 @@
             <h6 class="font-weight-bold text-gray-700 mb-0 mr-3"><i class="fas fa-clock text-muted mr-1"></i> Preset Tanggal:</h6>
             <div class="btn-group shadow-sm">
                 <a href="{{ route('administrasi.laporan.comprehensive', ['tanggal_mulai' => date('Y-m-d'), 'tanggal_selesai' => date('Y-m-d')]) }}" 
-                   class="btn btn-white btn-sm px-3 {{ request('tanggal_mulai') == date('Y-m-d') ? 'active bg-light border-theme-primary' : '' }}">
+                   class="btn btn-theme-outline btn-sm px-3 {{ request('tanggal_mulai') == date('Y-m-d') ? 'active' : '' }}">
                     Hari Ini
                 </a>
                 <a href="{{ route('administrasi.laporan.comprehensive', ['tanggal_mulai' => \Carbon\Carbon::now()->startOfWeek()->format('Y-m-d'), 'tanggal_selesai' => date('Y-m-d')]) }}" 
-                   class="btn btn-white btn-sm px-3 {{ request('tanggal_mulai') == \Carbon\Carbon::now()->startOfWeek()->format('Y-m-d') ? 'active bg-light border-theme-primary' : '' }}">
+                   class="btn btn-theme-outline btn-sm px-3 {{ request('tanggal_mulai') == \Carbon\Carbon::now()->startOfWeek()->format('Y-m-d') ? 'active' : '' }}">
                     Minggu Ini
                 </a>
                 <a href="{{ route('administrasi.laporan.comprehensive', ['tanggal_mulai' => \Carbon\Carbon::now()->startOfMonth()->format('Y-m-d'), 'tanggal_selesai' => date('Y-m-d')]) }}" 
-                   class="btn btn-white btn-sm px-3 {{ request('tanggal_mulai') == \Carbon\Carbon::now()->startOfMonth()->format('Y-m-d') ? 'active bg-light border-theme-primary' : '' }}">
+                   class="btn btn-theme-outline btn-sm px-3 {{ request('tanggal_mulai') == \Carbon\Carbon::now()->startOfMonth()->format('Y-m-d') ? 'active' : '' }}">
                     Bulan Ini
                 </a>
             </div>
             
             <div class="ml-auto">
-                <a href="{{ route('administrasi.laporan.comprehensive.export', request()->all()) }}" class="btn btn-success btn-sm px-4 shadow-sm">
+                <a href="{{ route('administrasi.laporan.comprehensive.export', request()->all()) }}" class="btn btn-theme-outline btn-sm px-4 shadow-sm" data-loading-link>
                     <i class="fas fa-file-excel mr-1"></i> EXPORT EXCEL
                 </a>
             </div>
@@ -328,9 +328,7 @@
     .text-gray-600 { color: #475569 !important; }
     .xsmall { font-size: 0.72rem; }
     
-    .btn-white { background: #fff; color: #475569; border: 1px solid #e2e8f0; }
-    .btn-white:hover { background: #f8fafc; color: #0f172a; }
-    .btn-white.active { border-color: #4f46e5 !important; background: #f5f3ff !important; color: #4f46e5 !important; }
+    .btn-theme-outline.active { border-color: var(--mb-primary, #147d73) !important; background: var(--mb-primary-soft, #e6f4f2) !important; color: var(--mb-primary-ink, #0d5f57) !important; }
     
     .uppercase { text-transform: uppercase; letter-spacing: 0.5px; }
 

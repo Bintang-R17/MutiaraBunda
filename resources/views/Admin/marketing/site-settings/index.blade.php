@@ -11,7 +11,7 @@
     <div class="card-header">
         <h3 class="card-title">Daftar Site Settings</h3>
         <div class="card-tools">
-            <a href="{{ route('management.site-settings.create') }}" class="btn btn-primary btn-sm">
+            <a href="{{ route('management.site-settings.create') }}" class="btn btn-theme-primary btn-sm">
                 <i class="fas fa-plus"></i> Tambah Setting
             </a>
         </div>
@@ -45,7 +45,7 @@
                         <td>{{ $siteSettings->firstItem() + $index }}</td>
                         <td>
                             @if($setting->logo_path)
-                            <img src="{{ asset($setting->logo_path) }}" alt="Logo" class="img-thumbnail" style="max-width: 80px; max-height: 80px;">
+                            <img src="{{ \App\Support\Media::url($setting->logo_path) }}" alt="Logo" class="img-thumbnail" style="max-width: 80px; max-height: 80px;">
                             @else
                             <span class="badge badge-secondary"><i class="fas fa-hospital"></i> No Logo</span>
                             @endif
@@ -78,20 +78,20 @@
                         <td>{{ $setting->updated_at->diffForHumans() }}</td>
                         <td>
                             <div class="btn-group" role="group">
-                                <a href="{{ route('management.site-settings.edit', $setting) }}" class="btn btn-warning btn-sm" title="Edit">
+                                <a href="{{ route('management.site-settings.edit', $setting) }}" class="btn btn-flat btn-flat-amber btn-sm" title="Edit">
                                     <i class="fas fa-edit"></i>
                                 </a>
                                 <form action="{{ route('management.site-settings.toggle-active', $setting) }}" method="POST" class="d-inline">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="btn btn-{{ $setting->is_active ? 'secondary' : 'success' }} btn-sm" title="{{ $setting->is_active ? 'Nonaktifkan' : 'Aktifkan' }}">
-                                        <i class="fas fa-{{ $setting->is_active ? 'toggle-off' : 'toggle-on' }}"></i>
+                                    <button type="submit" class="btn btn-toggle btn-sm" aria-pressed="{{ $setting->is_active ? 'true' : 'false' }}" aria-label="{{ $setting->is_active ? 'Nonaktifkan' : 'Aktifkan' }} pengaturan situs" title="{{ $setting->is_active ? 'Nonaktifkan' : 'Aktifkan' }}">
+                                        <i class="fas fa-{{ $setting->is_active ? 'toggle-off' : 'toggle-on' }}" aria-hidden="true"></i>
                                     </button>
                                 </form>
-                                <form action="{{ route('management.site-settings.destroy', $setting) }}" method="POST" class="d-inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus setting ini?')">
+                                <form action="{{ route('management.site-settings.destroy', $setting) }}" method="POST" class="d-inline" data-confirm="Apakah Anda yakin ingin menghapus setting ini?" data-loading>
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm" title="Hapus">
+                                    <button type="submit" class="btn btn-flat btn-flat-danger btn-sm" title="Hapus">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </form>

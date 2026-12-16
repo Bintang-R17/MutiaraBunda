@@ -3,7 +3,10 @@
 @section('title', 'Detail Service')
 
 @section('content_header')
-    <h1>Detail Service</h1>
+    <div class="admin-page-heading">
+        <h1>Detail Service</h1>
+        <p>Informasi layanan yang tampil pada halaman publik.</p>
+    </div>
 @stop
 
 @section('content')
@@ -13,10 +16,10 @@
             <div class="card-header">
                 <h3 class="card-title">Informasi Service</h3>
                 <div class="card-tools">
-                    <a href="{{ route('management.services.edit', $service->id) }}" class="btn btn-sm btn-warning">
+                    <a href="{{ route('management.services.edit', $service->id) }}" class="btn btn-sm btn-theme-outline">
                         <i class="fas fa-edit"></i> Edit
                     </a>
-                    <a href="{{ route('management.services.index') }}" class="btn btn-sm btn-secondary">
+                    <a href="{{ route('management.services.index') }}" class="btn btn-sm btn-flat-neutral">
                         <i class="fas fa-arrow-left"></i> Kembali
                     </a>
                 </div>
@@ -24,7 +27,7 @@
             <div class="card-body">
                 <div class="row mb-3">
                     <div class="col-md-12 text-center">
-                        <div class="icon-preview" style="font-size: 4rem; color: #007bff;">
+                        <div class="icon-preview text-theme-primary" style="font-size: 4rem;">
                             <i class="{{ $service->icon }}"></i>
                         </div>
                     </div>

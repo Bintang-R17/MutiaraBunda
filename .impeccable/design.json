@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T00:00:00.000Z",
+  "title": "Design System: Klinik Bunda Sejahtera",
+  "seededFrom": {
+    "direction": "Admin Teal Continuity",
+    "seed": "admin-panel-derived",
+    "source": "existing admin panel theme (public/css/adminlte-custom.css)"
+  },
+  "extensions": {
+    "colorMeta": {
+      "admin-ground": { "role": "neutral", "displayName": "Admin Ground", "canonical": "#F4F6F9" },
+      "surface-white": { "role": "neutral", "displayName": "Surface White", "canonical": "#FFFFFF" },
+      "body-ink": { "role": "primary", "displayName": "Body Ink", "canonical": "#212529" },
+      "body-muted": { "role": "neutral", "displayName": "Body Muted", "canonical": "#4B5563" },
+      "primary-teal": { "role": "primary", "displayName": "Primary Teal", "canonical": "#147D73" },
+      "primary-dark": { "role": "primary", "displayName": "Primary Dark", "canonical": "#0F665E" },
+      "primary-deep": { "role": "primary", "displayName": "Primary Deep", "canonical": "#0D5A53" },
+      "soft-teal": { "role": "neutral", "displayName": "Soft Teal", "canonical": "#E6F4F2" },
+      "panel-leaf": { "role": "primary", "displayName": "Panel Leaf", "canonical": "#D9F2EE" },
+      "hairline-rule": { "role": "neutral", "displayName": "Hairline Rule", "canonical": "#E5E7EB" },
+      "accent-orange": { "role": "secondary", "displayName": "Accent Orange", "canonical": "#FF8A1C" },
+      "admin-ink-strong": { "role": "neutral", "displayName": "Admin Ink Strong", "canonical": "#111827" },
+      "admin-muted-strong": { "role": "neutral", "displayName": "Admin Muted Strong", "canonical": "#6B7280" },
+      "admin-placeholder": { "role": "neutral", "displayName": "Admin Placeholder", "canonical": "#9CA3AF" },
+      "admin-border-soft": { "role": "neutral", "displayName": "Admin Border Soft", "canonical": "#D1D5DB" },
+      "admin-danger": { "role": "state", "displayName": "Admin Danger", "canonical": "#DC2626" },
+      "admin-danger-bright": { "role": "state", "displayName": "Admin Danger Bright", "canonical": "#EF4444" },
+      "admin-danger-ink": { "role": "state", "displayName": "Admin Danger Ink", "canonical": "#991B1B" },
+      "admin-danger-soft": { "role": "state", "displayName": "Admin Danger Soft", "canonical": "#FEF2F2" },
+      "admin-danger-border": { "role": "state", "displayName": "Admin Danger Border", "canonical": "#FECACA" },
+      "admin-success-bright": { "role": "state", "displayName": "Admin Success Bright", "canonical": "#10B981" },
+      "admin-sidebar-wash": { "role": "neutral", "displayName": "Admin Sidebar Wash", "canonical": "#F6FFFD" },
+      "admin-flat-blue": { "role": "secondary", "displayName": "Admin Flat Blue", "canonical": "#3B82F6" },
+      "admin-flat-amber": { "role": "secondary", "displayName": "Admin Flat Amber", "canonical": "#D97706" },
+      "admin-focus-ring": { "role": "state", "displayName": "Admin Focus Ring", "canonical": "rgba(20, 125, 115, 0.18)" },
+      "admin-shadow-soft": { "role": "elevation", "displayName": "Admin Shadow Soft", "canonical": "rgba(0, 0, 0, 0.06)" },
+      "admin-shadow-medium": { "role": "elevation", "displayName": "Admin Shadow Medium", "canonical": "rgba(0, 0, 0, 0.1)" },
+      "admin-shadow-strong": { "role": "elevation", "displayName": "Admin Shadow Strong", "canonical": "rgba(0, 0, 0, 0.12)" },
+      "admin-sidebar-line": { "role": "neutral", "displayName": "Admin Sidebar Line", "canonical": "rgba(255, 255, 255, 0.18)" },
+      "admin-sidebar-hover": { "role": "neutral", "displayName": "Admin Sidebar Hover", "canonical": "rgba(240, 255, 252, 0.72)" },
+      "admin-sidebar-active": { "role": "neutral", "displayName": "Admin Sidebar Active", "canonical": "rgba(242, 255, 252, 0.88)" },
+      "admin-neutral-wash": { "role": "neutral", "displayName": "Admin Neutral Wash", "canonical": "rgba(107, 114, 128, 0.12)" },
+      "admin-blue-wash": { "role": "secondary", "displayName": "Admin Blue Wash", "canonical": "rgba(59, 130, 246, 0.12)" },
+      "admin-amber-wash": { "role": "secondary", "displayName": "Admin Amber Wash", "canonical": "rgba(245, 158, 11, 0.12)" },
+      "admin-danger-wash": { "role": "state", "displayName": "Admin Danger Wash", "canonical": "rgba(239, 68, 68, 0.12)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Continuity Display", "purpose": "Hero statement only, capped at 27ch." },
+      "headline": { "displayName": "Continuity Headline", "purpose": "Section openings and footer identity." },
+      "body": { "displayName": "Record Body", "purpose": "Lede and narrative copy with tabular figures." },
+      "label": { "displayName": "Row Label", "purpose": "Metadata inside rows; never above headings." },
+      "admin-body": { "displayName": "Admin Body", "purpose": "Form and table copy in the administration." },
+      "admin-small": { "displayName": "Admin Small", "purpose": "Labels, hints, and compact metadata." },
+      "admin-micro": { "displayName": "Admin Micro", "purpose": "Uppercase column labels and fine print." },
+      "admin-control": { "displayName": "Admin Control", "purpose": "Buttons and form controls." },
+      "admin-title": { "displayName": "Admin Title", "purpose": "Card and login headings." },
+      "admin-heading": { "displayName": "Admin Heading", "purpose": "Page headings." },
+      "admin-value": { "displayName": "Admin Value", "purpose": "KPI figures." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "book", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Default state transition; removed under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main teal action carried over from the clinic's admin theme.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#kontak\">Mulai konsultasi <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border: 1px solid var(--book-leaf, #147d73); border-radius: 0; background: var(--book-leaf, #147d73); color: var(--book-sheet, #ffffff); font: 600 14px/1.2 'Plus Jakarta Sans', sans-serif; text-decoration: none; transition: background-color .2s ease, border-color .2s ease; } .ds-btn-primary:hover { background: var(--book-leaf-dark, #0f665e); border-color: var(--book-leaf-dark, #0f665e); } .ds-btn-primary:focus-visible { outline: 2px solid var(--book-leaf, #147d73); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A restrained next step that never competes with the teal stamp.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#layanan\">Lihat layanan</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 20px; border: 1px solid var(--book-rule, #e5e7eb); border-radius: 0; background: transparent; color: var(--book-ink, #212529); font: 600 14px/1.2 'Plus Jakarta Sans', sans-serif; text-decoration: none; transition: border-color .2s ease, color .2s ease; } .ds-btn-secondary:hover { border-color: var(--book-leaf, #147d73); color: var(--book-leaf, #147d73); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--book-leaf, #147d73); outline-offset: 3px; }"
+    },
+    {
+      "name": "Teal Stamp",
+      "kind": "button",
+      "refersTo": "stamp",
+      "description": "The single teal consultation action on the public record.",
+      "html": "<a class=\"ds-stamp\" href=\"https://wa.me/6281000000000\">Jadwalkan kunjungan</a>",
+      "css": ".ds-stamp { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 20px; border: 2px solid var(--book-stamp, #147d73); border-radius: 0; box-shadow: inset 0 0 0 3px var(--book-sheet, #ffffff), inset 0 0 0 4px var(--book-stamp, #147d73); color: var(--book-stamp, #147d73); font: 700 14px/1.2 'Plus Jakarta Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; transition: background-color .2s ease, color .2s ease; } .ds-stamp:hover { background: var(--book-stamp, #147d73); color: var(--book-sheet, #ffffff); } .ds-stamp:focus-visible { outline: 2px solid var(--book-leaf-dark, #0f665e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ruled Row",
+      "kind": "card",
+      "refersTo": "ruled-row",
+      "description": "A service, facility, team, or testimonial record; not a card.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-check\" aria-hidden=\"true\"></span><div><h3 class=\"ds-row-title\">Pemeriksaan Kehamilan</h3><p class=\"ds-row-copy\">Pantau tumbuh kembang janin dan kesehatan ibu melalui pemeriksaan rutin.</p></div></div>",
+      "css": ".ds-row { display: grid; grid-template-columns: auto 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--book-rule, #e5e7eb); background: var(--book-sheet, #ffffff); } .ds-check { width: 16px; height: 16px; margin-top: 7px; border: 2px solid var(--book-leaf, #147d73); } .ds-row-title { margin: 0; color: var(--book-ink, #212529); font: 600 20px/1.25 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.01em; } .ds-row-copy { margin: 8px 0 0; max-width: 62ch; color: var(--book-muted, #4b5563); font: 400 16px/1.6 'Plus Jakarta Sans', sans-serif; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "button-secondary",
+      "description": "Slim white header with quiet links and a teal WhatsApp text link.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Navigasi utama\"><a class=\"ds-wordmark\" href=\"/\">Klinik Bunda Sejahtera</a><div class=\"ds-nav-links\"><a href=\"#layanan\">Layanan</a><a href=\"#fasilitas\">Fasilitas</a><a href=\"#kontak\">Kontak</a><a class=\"ds-nav-wa\" href=\"https://wa.me/6281000000000\">Chat WhatsApp</a></div></nav>",
+      "css": ".ds-nav { display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 16px; padding: 0 32px; border-bottom: 1px solid var(--book-rule, #e5e7eb); background: var(--book-sheet, #ffffff); } .ds-wordmark { color: var(--book-ink, #212529); font: 700 18px/1.1 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; text-decoration: none; } .ds-nav-links { display: flex; align-items: center; gap: 24px; } .ds-nav-links a { color: var(--book-muted, #4b5563); font: 500 14px/1.2 'Plus Jakarta Sans', sans-serif; text-decoration: none; } .ds-nav-links a:hover { color: var(--book-ink, #212529); } .ds-nav-links .ds-nav-wa { color: var(--book-leaf, #147d73); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }"
+    },
+    {
+      "name": "Consultation Panel",
+      "kind": "card",
+      "refersTo": "button-secondary",
+      "description": "Dark admin-teal page listing WhatsApp templates as ruled choices.",
+      "html": "<section class=\"ds-panel\"><h3 class=\"ds-panel-title\">Konsultasi cepat: pilih topik, kami bantu lanjutkan.</h3><a class=\"ds-template\" href=\"https://wa.me/6281000000000\"><span>Reservasi pemeriksaan</span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></section>",
+      "css": ".ds-panel { padding: 40px; border: 1px solid rgba(255,255,255,.16); border-radius: 0; background: #0f665e; color: var(--book-sheet, #ffffff); } .ds-panel-title { margin: 0; font: 600 30px/1.15 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em; } .ds-template { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.26); color: var(--book-sheet, #ffffff); font: 600 14px/1.4 'Plus Jakarta Sans', sans-serif; text-decoration: none; } .ds-template:hover { border-color: rgba(255,255,255,.6); } .ds-template:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Media Frame",
+      "kind": "card",
+      "refersTo": "ruled-row",
+      "description": "A square-cornered local image with a caption strip below.",
+      "html": "<figure class=\"ds-media\"><div class=\"ds-media-box\"><img src=\"/assets/example.jpg\" alt=\"Suasana klinik\"></div><figcaption class=\"ds-caption\">Suasana pelayanan Klinik Bunda Sejahtera.</figcaption></figure>",
+      "css": ".ds-media { margin: 0; border: 1px solid var(--book-rule, #e5e7eb); background: var(--book-sheet, #ffffff); } .ds-media-box { aspect-ratio: 4 / 5; overflow: hidden; background: var(--book-paper, #f4f6f9); } .ds-media-box img { display: block; width: 100%; height: 100%; object-fit: cover; } .ds-caption { padding: 12px 16px; border-top: 1px solid var(--book-rule, #e5e7eb); color: var(--book-muted, #4b5563); font: 400 12px/1.5 'Plus Jakarta Sans', sans-serif; }"
+    },
+    {
+      "name": "Map Frame",
+      "kind": "card",
+      "refersTo": "ruled-row",
+      "description": "A restrained square map frame with a real iframe or fallback.",
+      "html": "<div class=\"ds-map\"><iframe title=\"Lokasi klinik\" src=\"https://www.google.com/maps/embed?pb=example\"></iframe></div>",
+      "css": ".ds-map { position: relative; min-height: 384px; overflow: hidden; border: 1px solid var(--book-rule, #e5e7eb); background: var(--book-paper, #f4f6f9); } .ds-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Admin Teal Continuity",
+    "overview": "The public pages inherit the clinic's existing administration theme: a cool gray ground, white working surfaces, a confident teal primary, and orange reserved for genuine warning or emphasis. The ruled structure, checkbox rows, square corners, and tabular facts remain; only the material palette changed from warm cream to the same teal system staff already recognize.\n\nThe source of truth is the active admin theme in public/css/adminlte-custom.css: #147D73 primary, #0F665E hover, #E6F4F2 soft wash, #FF8A1C accent, #F4F6F9 content ground, and the dark-teal sidebar family. The public site uses the flat dark value instead of the admin gradient so the result reads as a calm health record, not admin chrome, logins, or dashboard widgets.",
+    "keyCharacteristics": [
+      "Two-page spread on admin gray, with white sheet pages and hairline rules.",
+      "Square corners and printed-record edges; no rounded cards or glass surfaces.",
+      "Checkbox rows and ruled tables carry services, facilities, team, and stories.",
+      "Teal marks primary actions and active meaning; orange appears only as a true accent.",
+      "CMS facts are treated as record entries, never embellished with invented claims."
+    ],
+    "rules": [
+      { "name": "The Teal Action Rule", "body": "Primary Teal is the only public conversion color. Consultation stamps use it in place of the rejected oxblood stamp; orange never becomes a decorative call-to-action.", "section": "colors" },
+      { "name": "The Panel Contrast Rule", "body": "Primary Teal lives on white and gray surfaces. Inside the flat Primary Dark consultation panel, use white labels and white/90 body copy so every line clears contrast.", "section": "colors" },
+      { "name": "The No Cream Rule", "body": "Bone paper, warm sheet, and cream grounds are rejected. Public surfaces stay cool and white against the admin gray ground.", "section": "colors" },
+      { "name": "The No Kicker Rule", "body": "No tracked uppercase label sits as its own block directly above a heading. If the words matter, they belong in the heading or in a row after it.", "section": "typography" },
+      { "name": "The Tabular Record Rule", "body": "Counts, ratings, folios, and figures use tabular numerals so the page reads like a maintained record.", "section": "typography" },
+      { "name": "The Flat Page Rule", "body": "Depth comes from material value and rules, never from floating card elevation.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use the CMS name, contact values, services, facilities, team, and testimonials as the record of truth.",
+      "Do let ruled rows and checkbox marks carry rhythm instead of section numbers.",
+      "Do use tabular numerals and quiet metadata to make facts feel maintained.",
+      "Do keep the primary WhatsApp action visible in the first viewport and reachable in the footer.",
+      "Do record provenance on rasters that ship, including pre-existing uploads."
+    ],
+    "donts": [
+      "Don't add kickers or eyebrows above headings.",
+      "Don't use cream, bone paper, oxblood, or the rejected booklet palette.",
+      "Don't use rounded cards, glass blur, grain, gradient text, ghost shadows, or same-size icon tiles.",
+      "Don't invent credentials, addresses, hours, prices, outcomes, or doctor identities.",
+      "Don't use the conflicting Mutiara Bunda admin logo on public pages.",
+      "Don't attach a local photo to a named person unless the CMS record resolves to that image."
+    ]
+  }
+}

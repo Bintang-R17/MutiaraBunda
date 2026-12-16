@@ -42,7 +42,7 @@
                         <button type="submit" class="btn btn-theme-primary">
                             <i class="fas fa-search"></i> Tampilkan
                         </button>
-                        <button type="button" class="btn btn-success" onclick="window.print()">
+                        <button type="button" class="btn btn-theme-outline" onclick="window.print()">
                             <i class="fas fa-print"></i> Cetak
                         </button>
                     </div>
@@ -158,7 +158,7 @@
                             <td>{{ $item->nama_kk }}</td>
                             <td>
                                 @if($item->no_telp)
-                                    <a href="tel:{{ $item->no_telp }}" class="btn btn-sm btn-success">
+                                    <a href="tel:{{ $item->no_telp }}" class="btn btn-theme-outline btn-sm">
                                         <i class="fas fa-phone"></i> {{ $item->no_telp }}
                                     </a>
                                 @else

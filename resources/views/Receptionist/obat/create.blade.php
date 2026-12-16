@@ -8,7 +8,7 @@
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Tambah Obat</h1>
         <p class="text-muted mb-0 small">Form input data obat baru</p>
     </div>
-    <a href="{{ route('administrasi.obat.index') }}" class="btn btn-outline-secondary btn-sm">
+    <a href="{{ route('administrasi.obat.index') }}" class="btn btn-theme-outline btn-sm">
         <x-heroicon name="arrow-left" class="w-4 h-4 inline-block" /> Kembali
     </a>
 </div>
@@ -58,7 +58,7 @@
 
         <div class="card-footer" style="background-color: var(--mb-gray-50, #f9fafb);">
             <div class="d-flex justify-content-end gap-2">
-                <a href="{{ route('administrasi.obat.index') }}" class="btn btn-outline-secondary">
+                <a href="{{ route('administrasi.obat.index') }}" class="btn btn-theme-outline">
                     <x-heroicon name="x-mark" class="w-4 h-4 inline-block" /> Batal
                 </a>
                 <button type="submit" class="btn btn-theme-primary">

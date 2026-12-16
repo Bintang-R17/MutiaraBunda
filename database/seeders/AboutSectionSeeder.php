@@ -15,9 +15,11 @@ class AboutSectionSeeder extends Seeder
         AboutSection::updateOrCreate(
             ['id' => 1],
             [
-                'title' => 'Tentang BPM Mutiara Bunda',
-                'lead_text' => 'BPM Mutiara Bunda adalah praktik mandiri bidan terpercaya yang telah melayani masyarakat Boyolali dan sekitarnya sejak tahun 2010.',
-                'description' => 'Dengan tim bidan dan tenaga medis profesional yang berpengalaman, kami menyediakan layanan kesehatan komprehensif mulai dari pemeriksaan ibu dan anak, pemeriksaan kehamilan, persalinan, KB, imunisasi, hingga layanan konsultasi kesehatan. Fasilitas modern dan lingkungan yang bersih serta nyaman menjadi prioritas kami untuk memberikan pelayanan kesehatan terbaik bagi Anda dan keluarga.',
+                'title' => 'Kesehatan dimulai dari rumah.',
+                'lead_text' => 'Kami percaya perawatan yang baik dimulai dari kepercayaan yang dibangun perlahan, satu kunjungan dalam satu waktu.',
+                'description' => 'Klinik Bunda Sejahtera hadir sebagai ruang aman bagi ibu, bayi, dan keluarga. Kami menggabungkan layanan kebidanan yang profesional dengan sikap ramah, agar setiap pertanyaan kecil mendapat jawaban yang jelas.',
+                'vision' => 'Menjadi klinik ibu dan anak yang dipercaya keluarga, dengan layanan aman, nyaman, dan berpusat pada kesehatan jangka panjang.',
+                'mission' => 'Mendampingi setiap fase kehamilan dan tumbuh kembang anak melalui pemeriksaan rutin, edukasi, dan fasilitas yang bersih serta modern.',
                 'image_path' => null, // Upload via Admin Panel: Marketing > About Section
                 'patients_count' => 5000,
                 'doctors_count' => 8,

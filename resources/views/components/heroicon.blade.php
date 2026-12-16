@@ -77,6 +77,32 @@ $icons = [
     'arrow-trending-up' => '<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" />',
     
     'scale' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0 0 12 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 0 1-2.031.352 5.988 5.988 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971Zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0 2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 0 1-2.031.352 5.989 5.989 0 0 1-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971Z" />',
+
+    'map-pin' => '<path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />',
+
+    'envelope' => '<path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />',
+
+    'whatsapp' => '<path stroke-linecap="round" stroke-linejoin="round" d="M20.25 11.25a8.25 8.25 0 0 1-12.31 7.19L3 21l2.56-4.94A8.25 8.25 0 1 1 20.25 11.25Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M8.7 9.3a7.5 7.5 0 0 1 6 6" />',
+
+    'baby' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 10.5h.008v.008H9v-.008ZM15 10.5h.008v.008H15v-.008ZM9 15c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2" />',
+
+    'heart-pulse' => '<path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M4 12.5h4l1.5-3 2.5 6 1.5-3H20" />',
+
+    'arrow-right' => '<path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16m-6-6 6 6-6 6" />',
+
+    'sparkles' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M18.75 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z" />',
+
+    'chat-bubble' => '<path stroke-linecap="round" stroke-linejoin="round" d="M20.25 12a8.25 8.25 0 0 1-8.25 8.25 8.2 8.2 0 0 1-3.5-.78L3.75 21l1.53-5A8.25 8.25 0 1 1 20.25 12Z" />',
+
+    'clipboard-document-check' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l2.25 2.25 4.5-4.5M9 4.5H5.625c-.621 0-1.125.504-1.125 1.125v14.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V10.5a6 6 0 0 0-6-6H9Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M9 4.5V3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V4.5" />',
+
+    'shield-check' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l2.25 2.25 4.5-4.5M12 3l7.5 3v5.25c0 4.97-3.08 8.9-7.5 10.5-4.42-1.6-7.5-5.53-7.5-10.5V6L12 3Z" />',
+
+    'user-group' => '<path stroke-linecap="round" stroke-linejoin="round" d="M18 18.75v-1.5a3.75 3.75 0 0 0-3.75-3.75h-6A3.75 3.75 0 0 0 4.5 17.25v1.5M12 9.75a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.5 18.75v-1.5a3.75 3.75 0 0 0-2.25-3.44M16.5 4.28a3 3 0 0 1 0 5.44" />',
+
+    'cake' => '<path stroke-linecap="round" stroke-linejoin="round" d="M4.5 21h15M6 21v-7.5h12V21M6 13.5c0-1.5 1.125-2.25 3-2.25s3 .75 3 2.25c0-1.5 1.125-2.25 3-2.25s3 .75 3 2.25M12 4.5v2.25M9 5.25v1.5M15 5.25v1.5" />',
+
+    'lock-closed' => '<path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V7.5a4.5 4.5 0 1 0-9 0v3M5.25 10.5h13.5a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5V12a1.5 1.5 0 0 1 1.5-1.5Z" />',
 ];
 
 $path = $icons[$name] ?? '';

@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 
 use App\Models\HeroSection;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use App\Support\Media;
 
 class HeroSectionController extends Controller
 {
@@ -33,7 +33,7 @@ class HeroSectionController extends Controller
             'secondary_button_link' => 'nullable|string|max:255',
             'badge_1_text' => 'nullable|string|max:100',
             'badge_2_text' => 'nullable|string|max:100',
-            'hero_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'hero_image' => 'nullable|' . Media::IMAGE_RULE,
             'clinic_experience' => 'nullable|string|max:50',
             'doctors_count' => 'required|integer|min:0',
             'is_active' => 'nullable|boolean',
@@ -43,8 +43,7 @@ class HeroSectionController extends Controller
 
         // Handle image upload
         if ($request->hasFile('hero_image')) {
-            $imagePath = $request->file('hero_image')->store('hero', 'public');
-            $validated['hero_image'] = $imagePath;
+            $validated['hero_image'] = Media::store($request->file('hero_image'), 'hero');
         }
 
         // If this section is set as active, deactivate others
@@ -80,7 +79,7 @@ class HeroSectionController extends Controller
             'secondary_button_link' => 'nullable|string|max:255',
             'badge_1_text' => 'nullable|string|max:100',
             'badge_2_text' => 'nullable|string|max:100',
-            'hero_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'hero_image' => 'nullable|' . Media::IMAGE_RULE,
             'clinic_experience' => 'nullable|string|max:50',
             'doctors_count' => 'required|integer|min:0',
             'is_active' => 'nullable|boolean',
@@ -89,15 +88,7 @@ class HeroSectionController extends Controller
         $validated['is_active'] = $request->has('is_active');
 
         // Handle image upload
-        if ($request->hasFile('hero_image')) {
-            // Delete old image
-            if ($hero->hero_image) {
-                Storage::disk('public')->delete($hero->hero_image);
-            }
-            
-            $imagePath = $request->file('hero_image')->store('hero', 'public');
-            $validated['hero_image'] = $imagePath;
-        }
+        $validated['hero_image'] = Media::fromRequest($request, 'hero_image', $hero->hero_image, 'hero');
 
         // If this section is set as active, deactivate others
         if ($validated['is_active'] && !$hero->is_active) {
@@ -113,9 +104,7 @@ class HeroSectionController extends Controller
     public function destroy(HeroSection $hero)
     {
         // Delete image if exists
-        if ($hero->hero_image) {
-            Storage::disk('public')->delete($hero->hero_image);
-        }
+        Media::delete($hero->hero_image);
 
         $hero->delete();
 

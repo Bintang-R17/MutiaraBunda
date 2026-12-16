@@ -52,7 +52,7 @@
             <button type="submit" class="btn btn-sm btn-theme-primary mr-2">
                 <i class="fas fa-filter"></i> Filter
             </button>
-            <a href="{{ route('administrasi.imunisasi.index') }}" class="btn btn-sm btn-secondary">
+            <a href="{{ route('administrasi.imunisasi.index') }}" class="btn btn-sm btn-theme-outline">
                 <i class="fas fa-redo"></i> Reset
             </a>
         </form>
@@ -113,7 +113,7 @@
                     </td>
                     <td>
                         <a href="{{ route('administrasi.imunisasi.show', $registration->id) }}" 
-                           class="btn btn-sm btn-info" title="Detail">
+                           class="btn btn-sm btn-flat btn-flat-blue" title="Detail">
                             <i class="fas fa-eye"></i>
                         </a>
                     </td>

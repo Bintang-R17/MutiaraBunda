@@ -17,3 +17,7 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# Dump database lokal/produksi (berisi data pasien) - jangan pernah di-commit
+/backup/
+*.sql

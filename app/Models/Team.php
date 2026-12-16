@@ -49,35 +49,6 @@ class Team extends Model
         ]];
     }
 
-    public function getScheduleSummaryAttribute(): string
-    {
-        $entries = $this->schedule_entries;
-
-        if (empty($entries)) {
-            return '-';
-        }
-
-        $labels = [];
-
-        foreach ($entries as $entry) {
-            $day = trim((string) ($entry['day'] ?? ''));
-            $start = trim((string) ($entry['start'] ?? ''));
-            $end = trim((string) ($entry['end'] ?? ''));
-
-            if ($day === '' && $start === '' && $end === '') {
-                continue;
-            }
-
-            if ($start !== '' && $end !== '') {
-                $labels[] = $day . ' ' . $start . ' - ' . $end;
-            } else {
-                $labels[] = $day !== '' ? $day : ($entry['label'] ?? '-');
-            }
-        }
-
-        return $labels ? implode(', ', $labels) : '-';
-    }
-
     /**
      * Scope to get active team members
      */

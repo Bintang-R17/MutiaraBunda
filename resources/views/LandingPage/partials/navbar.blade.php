@@ -1,32 +1,27 @@
-<nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-20">
-            <!-- Logo -->
-            <div class="flex-shrink-0 flex items-center">
-                <a href="{{ route('home') }}" class="font-serif text-2xl font-bold tracking-tight text-clinic-tealDark">
-                    {{ $siteSetting?->site_name ?? 'Mutiara Bunda' }}
-                </a>
-            </div>
-            
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex space-x-8 items-center">
-                <a href="{{ route('home') }}" class="text-sm font-medium text-slate-600 hover:text-clinic-teal transition-colors">Beranda</a>
-                <a href="{{ route('home') }}#layanan" class="text-sm font-medium text-slate-600 hover:text-clinic-teal transition-colors">Layanan</a>
-                <a href="{{ route('home') }}#fasilitas" class="text-sm font-medium text-slate-600 hover:text-clinic-teal transition-colors">Fasilitas</a>
-                <a href="{{ route('home') }}#bidan" class="text-sm font-medium text-slate-600 hover:text-clinic-teal transition-colors">Tim Kami</a>
-                <a href="{{ route('home') }}#kontak" class="text-sm font-medium text-slate-600 hover:text-clinic-teal transition-colors">Kontak</a>
-                
-                <a href="{{ route('home') }}#kontak" class="inline-flex items-center justify-center px-6 py-2.5 border border-transparent text-sm font-medium rounded-full text-white bg-clinic-teal hover:bg-clinic-tealDark shadow-sm hover:shadow-md transition-all duration-300">
-                    Konsultasi WA
-                </a>
-            </div>
-            
-            <!-- Mobile menu button -->
-            <div class="md:hidden flex items-center">
-                <button type="button" class="text-slate-500 hover:text-clinic-teal focus:outline-none">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
+<header class="header" id="header">
+    <div class="wrap header-in">
+        <a href="#beranda" class="brand" aria-label="{{ $siteName }}, ke beranda">
+            <span class="mark">
+                @if ($logoUrl)
+                    <img src="{{ $logoUrl }}" alt="">
+                @else
+                    <svg aria-hidden="true"><use href="#i-logo"/></svg>
+                @endif
+            </span>
+            <span><b>{{ $siteName }}</b><small>{{ $siteTagline }}</small></span>
+        </a>
+        <nav class="nav" aria-label="Navigasi utama">
+            @foreach ($navLinks as $href => $label)
+                <a href="{{ $href }}">{{ $label }}</a>
+            @endforeach
+        </nav>
+        <a href="{{ $wa('Halo Kak, saya ingin bertanya tentang layanan di praktik bidan.') }}" class="btn btn-orange btn-sm" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Tanya via WhatsApp</a>
+        <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Buka menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
-</nav>
+    <nav class="wrap mnav" id="mnav" aria-label="Navigasi seluler">
+        @foreach ($navLinks as $href => $label)
+            <a href="{{ $href }}">{{ $label }}</a>
+        @endforeach
+        <a href="{{ $wa('Halo Kak, saya ingin bertanya tentang layanan di praktik bidan.') }}" class="btn btn-orange" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+    </nav>
+</header>

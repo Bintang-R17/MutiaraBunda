@@ -13,6 +13,8 @@ class AboutSection extends Model
         'title',
         'lead_text',
         'description',
+        'vision',
+        'mission',
         'image_path',
         'patients_count',
         'doctors_count',

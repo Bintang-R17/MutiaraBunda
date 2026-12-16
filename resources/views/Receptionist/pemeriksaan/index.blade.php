@@ -55,7 +55,7 @@
     </div>
 
     <div class="col-md-4 col-sm-6 mb-3">
-        <div class="card border-0" style="background-color: var(--mb-success-soft, #f0fdf4);">
+        <div class="card border-0" style="background-color: var(--mb-success-soft);">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
@@ -71,7 +71,7 @@
     </div>
 
     <div class="col-md-4 col-sm-6 mb-3">
-        <div class="card border-0" style="background-color: var(--mb-warning-soft, #fef3c7);">
+        <div class="card border-0" style="background-color: var(--mb-warning-soft);">
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-start">
                     <div>
@@ -126,7 +126,7 @@
                     <button type="submit" class="btn btn-theme-primary w-100 mr-2 filter-action-btn">
                         <i class="fas fa-search mr-1"></i> Filter
                     </button>
-                    <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-light w-100 border filter-action-btn" style="background-color: var(--mb-gray-100, #f3f4f6); color: var(--mb-gray-700, #374151); border-color: var(--mb-gray-300, #d1d5db) !important;">
+                    <a href="{{ route('administrasi.pemeriksaan.index') }}" class="btn btn-theme-outline w-100 filter-action-btn" data-loading-link>
                         Reset
                     </a>
                 </div>
@@ -165,11 +165,11 @@
                     <td>{{ $item->diagnosa }}</td>
                     <td>
                         @if($item->status === 'completed')
-                            <span class="badge" style="background-color: #d1fae5; color: #065f46; font-weight: 500;">
+                            <span class="badge" style="background-color: var(--mb-success-badge-soft); color: var(--mb-success-badge-ink); font-weight: 500;">
                                 Selesai
                             </span>
                         @else
-                            <span class="badge" style="background-color: var(--mb-gray-100, #f3f4f6); color: var(--mb-gray-700, #374151); font-weight: 500;">
+                            <span class="badge" style="background-color: var(--mb-gray-100); color: var(--mb-gray-700); font-weight: 500;">
                                 {{ ucfirst($item->status) }}
                             </span>
                         @endif
@@ -177,37 +177,37 @@
                     <td class="text-center">
                         <div class="d-flex justify-content-center align-items-center" style="gap: 0.35rem;">
                             <a href="{{ route('administrasi.pemeriksaan.show', $item->id_pemeriksaan) }}"
-                               class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
-                               style="background-color: rgba(20, 125, 115, 0.12); color: #147d73; width: 32px; height: 32px; padding: 0;"
+                               class="btn btn-icon-primary btn-sm"
                                data-toggle="tooltip"
+                               aria-label="Lihat detail pemeriksaan {{ $item->pasien->nama ?? '' }}"
                                title="Detail">
-                                <i class="fas fa-eye"></i>
+                                <i class="fas fa-eye" aria-hidden="true"></i>
                             </a>
                             
                             @if($item->status === 'pending')
                                 <a href="{{ route('administrasi.pemeriksaan.complete', $item->id_pemeriksaan) }}"
-                                   class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
-                                   style="background-color: rgba(16, 185, 129, 0.12); color: #10b981; width: 32px; height: 32px; padding: 0;"
+                                   class="btn btn-icon-primary btn-sm"
                                    data-toggle="tooltip"
+                                   aria-label="Lengkapi pemeriksaan {{ $item->pasien->nama ?? '' }}"
                                    title="Lengkapi Pemeriksaan">
-                                    <i class="fas fa-file-medical"></i>
+                                    <i class="fas fa-file-medical" aria-hidden="true"></i>
                                 </a>
                             @else
                                 <a href="{{ route('administrasi.pemeriksaan.edit', $item->id_pemeriksaan) }}"
-                                   class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
-                                   style="background-color: rgba(245, 158, 11, 0.12); color: #d97706; width: 32px; height: 32px; padding: 0;"
+                                   class="btn btn-icon-amber btn-sm"
                                    data-toggle="tooltip"
+                                   aria-label="Ubah pemeriksaan {{ $item->pasien->nama ?? '' }}"
                                    title="Edit">
-                                    <i class="fas fa-edit"></i>
+                                    <i class="fas fa-edit" aria-hidden="true"></i>
                                 </a>
                             @endif
                             
                             <a href="{{ route('administrasi.pemeriksaan.print', $item->id_pemeriksaan) }}"
-                               class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
-                               style="background-color: rgba(59, 130, 246, 0.12); color: #3b82f6; width: 32px; height: 32px; padding: 0;"
+                               class="btn btn-icon-blue btn-sm"
                                data-toggle="tooltip"
+                               aria-label="Preview struk pemeriksaan {{ $item->pasien->nama ?? '' }}"
                                title="Preview Struk">
-                                <i class="fas fa-print"></i>
+                                <i class="fas fa-print" aria-hidden="true"></i>
                             </a>
                         </div>
                     </td>
@@ -270,10 +270,6 @@
     /* Table */
     .table-hover tbody tr:hover { background-color: var(--mb-gray-50, #f9fafb); }
     
-    /* Button Refinements */
-    .btn-outline-secondary { color: var(--mb-gray-500, #6b7280); border-color: var(--mb-gray-300, #d1d5db); }
-    .btn-outline-secondary:hover { background-color: var(--mb-gray-50, #f9fafb); color: var(--mb-gray-700, #374151); border-color: var(--mb-gray-400, #9ca3af); }
-
     /* Match filter button height with Bootstrap form-control */
     .filter-action-btn {
         height: calc(2.25rem + 2px);

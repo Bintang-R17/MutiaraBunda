@@ -11,10 +11,10 @@
     <div class="card-header">
         <h3 class="card-title">Informasi Section About</h3>
         <div class="card-tools">
-            <a href="{{ route('management.about.edit', $about) }}" class="btn btn-warning btn-sm">
+            <a href="{{ route('management.about.edit', $about) }}" class="btn btn-flat btn-flat-amber btn-sm">
                 <i class="fas fa-edit"></i> Edit
             </a>
-            <a href="{{ route('management.about.index') }}" class="btn btn-secondary btn-sm">
+            <a href="{{ route('management.about.index') }}" class="btn btn-theme-outline btn-sm">
                 <i class="fas fa-arrow-left"></i> Kembali
             </a>
         </div>
@@ -37,10 +37,18 @@
                             <td>{{ $about->description }}</td>
                         </tr>
                         <tr>
+                            <th>Visi</th>
+                            <td>{{ $about->vision ?: '-' }}</td>
+                        </tr>
+                        <tr>
+                            <th>Misi</th>
+                            <td>{{ $about->mission ?: '-' }}</td>
+                        </tr>
+                        <tr>
                             <th>Gambar</th>
                             <td>
                                 @if($about->image_path)
-                                <img src="{{ asset($about->image_path) }}" alt="About Image" class="img-fluid" style="max-width: 400px;">
+                                <img src="{{ \App\Support\Media::url($about->image_path) }}" alt="About Image" class="img-fluid" style="max-width: 400px;">
                                 @else
                                 <span class="badge badge-secondary">No Image</span>
                                 @endif
@@ -141,16 +149,16 @@
                         <form action="{{ route('management.about.toggle-active', $about) }}" method="POST" class="mb-2">
                             @csrf
                             @method('PATCH')
-                            <button type="submit" class="btn btn-{{ $about->is_active ? 'secondary' : 'success' }} btn-block">
-                                <i class="fas fa-{{ $about->is_active ? 'toggle-off' : 'toggle-on' }}"></i>
+                            <button type="submit" class="btn btn-toggle btn-block" aria-pressed="{{ $about->is_active ? 'true' : 'false' }}">
+                                <i class="fas fa-{{ $about->is_active ? 'toggle-off' : 'toggle-on' }}" aria-hidden="true"></i>
                                 {{ $about->is_active ? 'Nonaktifkan' : 'Aktifkan' }} Section
                             </button>
                         </form>
 
-                        <form action="{{ route('management.about.destroy', $about) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus section ini?')">
+                        <form action="{{ route('management.about.destroy', $about) }}" method="POST" data-confirm="Apakah Anda yakin ingin menghapus section ini?" data-loading>
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-block">
+                            <button type="submit" class="btn btn-flat btn-flat-danger btn-block">
                                 <i class="fas fa-trash"></i> Hapus Section
                             </button>
                         </form>

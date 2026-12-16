@@ -3,7 +3,10 @@
 @section('title', 'Detail Fasilitas')
 
 @section('content_header')
-    <h1>Detail Fasilitas</h1>
+    <div class="admin-page-heading">
+        <h1>Detail Fasilitas</h1>
+        <p>Informasi fasilitas yang tampil pada halaman publik.</p>
+    </div>
 @stop
 
 @section('content')
@@ -13,10 +16,10 @@
             <div class="card-header">
                 <h3 class="card-title">Informasi Fasilitas</h3>
                 <div class="card-tools">
-                    <a href="{{ route('management.facilities.edit', $facility->id) }}" class="btn btn-sm btn-warning">
+                    <a href="{{ route('management.facilities.edit', $facility->id) }}" class="btn btn-sm btn-theme-outline">
                         <i class="fas fa-edit"></i> Edit
                     </a>
-                    <a href="{{ route('management.facilities.index') }}" class="btn btn-sm btn-secondary">
+                    <a href="{{ route('management.facilities.index') }}" class="btn btn-sm btn-flat-neutral">
                         <i class="fas fa-arrow-left"></i> Kembali
                     </a>
                 </div>
@@ -24,9 +27,15 @@
             <div class="card-body">
                 <div class="row mb-3">
                     <div class="col-md-12 text-center">
-                        <div class="icon-preview" style="font-size: 4rem; color: #007bff;">
-                            <i class="{{ $facility->icon }}"></i>
+                        @php($facilityImage = \App\Support\Media::url($facility->image))
+                        @if($facilityImage)
+                        <img src="{{ $facilityImage }}" alt="{{ $facility->title }}" class="img-fluid rounded" style="max-height: 280px;">
+                        @else
+                        <div class="icon-preview text-theme-primary" style="font-size: 4rem;">
+                            <i class="{{ $facility->icon ?: 'far fa-image' }}"></i>
                         </div>
+                        <small class="text-muted d-block">Belum ada foto fasilitas</small>
+                        @endif
                     </div>
                 </div>
 

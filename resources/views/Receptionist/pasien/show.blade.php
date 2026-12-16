@@ -210,7 +210,7 @@
         <div class="d-flex justify-content-between align-items-center">
             <div>
                 <form action="{{ route('administrasi.pasien.destroy', $pasien->id) }}" method="POST" class="d-inline"
-                      onsubmit="return confirm('Yakin hapus pasien {{ $pasien->nama }}? Data tidak dapat dikembalikan.')">
+                      data-confirm="Yakin hapus pasien {{ $pasien->nama }}? Data tidak dapat dikembalikan." data-loading>
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-link text-danger btn-sm p-0">
@@ -219,7 +219,7 @@
                 </form>
             </div>
             <div>
-                <a href="{{ route('administrasi.pemeriksaan.create', ['pasien_id' => $pasien->id]) }}" class="btn btn-success btn-sm">
+                <a href="{{ route('administrasi.pemeriksaan.create', ['pasien_id' => $pasien->id]) }}" class="btn btn-theme-primary btn-sm" data-loading-link>
                     <x-heroicon name="plus" class="w-4 h-4 inline-block" /> Tambah Pemeriksaan Baru
                 </a>
             </div>

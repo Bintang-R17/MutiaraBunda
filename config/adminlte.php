@@ -189,7 +189,7 @@ return [
     'classes_auth_body' => '',
     'classes_auth_footer' => '',
     'classes_auth_icon' => '',
-    'classes_auth_btn' => 'btn-flat btn-primary',
+    'classes_auth_btn' => 'btn-theme-primary',
 
     /*
     |--------------------------------------------------------------------------
@@ -419,6 +419,26 @@ return [
                     'icon' => 'fas fa-user-nurse',
                 ],
                 [
+                    'text' => 'Jadwal Dokter',
+                    'route' => 'management.doctor-visits.index',
+                    'icon' => 'fas fa-user-md',
+                ],
+                [
+                    'text' => 'Layanan & Harga',
+                    'route' => 'management.treatments.index',
+                    'icon' => 'fas fa-spa',
+                ],
+                [
+                    'text' => 'Galeri Kegiatan',
+                    'route' => 'management.gallery.index',
+                    'icon' => 'fas fa-images',
+                ],
+                [
+                    'text' => 'FAQ',
+                    'route' => 'management.faqs.index',
+                    'icon' => 'fas fa-question-circle',
+                ],
+                [
                     'text' => 'Hubungi Kami',
                     'route' => 'management.contact.index',
                     'icon' => 'fas fa-address-book',
@@ -476,6 +496,11 @@ return [
                     'type' => 'css',
                     'asset' => true,
                     'location' => 'css/adminlte-custom.css',
+                ],
+                [
+                    'type' => 'js',
+                    'asset' => true,
+                    'location' => 'js/admin-ui.js',
                 ],
             ],
         ],

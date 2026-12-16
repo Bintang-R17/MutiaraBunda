@@ -9,7 +9,7 @@
         <p class="text-muted mb-0 small">Pilih jenis laporan yang ingin Anda akses</p>
     </div>
     <div>
-        <a href="{{ route('management.dashboard') }}" class="btn btn-outline-secondary btn-sm shadow-sm">
+        <a href="{{ route('management.dashboard') }}" class="btn btn-theme-outline btn-sm shadow-sm">
             <i class="fas fa-chart-line mr-1"></i> Kembali ke Dashboard
         </a>
     </div>
@@ -74,7 +74,7 @@
                     <div class="small text-muted"><i class="fas fa-check text-info mr-2"></i> Segmentasi Umur & Perilaku Pasien</div>
                 </div>
 
-                <a href="{{ route('administrasi.laporan.keuangan') }}" class="btn btn-success btn-block py-2 font-weight-bold">
+                <a href="{{ route('administrasi.laporan.keuangan') }}" class="btn btn-theme-primary btn-block py-2 font-weight-bold" data-loading-link>
                     <i class="fas fa-money-bill-wave mr-2"></i> BUKA LAPORAN KEUANGAN
                 </a>
             </div>
@@ -109,13 +109,7 @@
         border-radius: 0.5rem;
     }
     
-    .btn-success {
-        background-color: var(--mb-success, #10b981);
-        border-color: var(--mb-success, #10b981);
-        border-radius: 0.5rem;
-    }
-    
-    .btn-outline-secondary { border-radius: 0.5rem; }
+    .btn-theme-outline { border-radius: 0.5rem; }
     
     .icon-box {
         display: flex;

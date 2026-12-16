@@ -103,14 +103,6 @@ class Baby extends Model
     }
 
     /**
-     * Accessor: Jenis kelamin lengkap
-     */
-    public function getJenisKelaminLengkapAttribute(): string
-    {
-        return $this->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan';
-    }
-
-    /**
      * Scope: Search by name
      */
     public function scopeSearch(Builder $query, string $term): Builder

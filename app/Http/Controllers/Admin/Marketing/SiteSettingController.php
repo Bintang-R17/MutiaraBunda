@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin\Marketing;
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use App\Support\Media;
 
 class SiteSettingController extends Controller
 {
@@ -35,12 +35,13 @@ class SiteSettingController extends Controller
             'site_name' => 'required|string|max:255',
             'site_subtitle' => 'nullable|string|max:255',
             'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'favicon' => 'nullable|image|mimes:ico,png|max:512',
+            'favicon' => 'nullable|file|mimes:ico,png|max:512',
+            'building_photo' => 'nullable|' . Media::IMAGE_RULE,
             'phone' => 'nullable|string|max:20',
             'phone_alt' => 'nullable|string|max:20',
             'email' => 'nullable|email|max:255',
             'email_alt' => 'nullable|email|max:255',
-            'whatsapp' => 'nullable|string|max:20',
+            'whatsapp' => 'nullable|string|max:255', // nomor atau link wa.me; landing mengambil digitnya
             'address' => 'nullable|string',
             'google_maps_url' => 'nullable|url',
             'google_maps_embed' => 'nullable|string',
@@ -54,17 +55,10 @@ class SiteSettingController extends Controller
             'is_active' => 'nullable|boolean',
         ]);
 
-        // Handle logo upload
-        if ($request->hasFile('logo')) {
-            $logoPath = $request->file('logo')->store('site-settings/logo', 'public');
-            $validated['logo_path'] = 'storage/' . $logoPath;
-        }
-
-        // Handle favicon upload
-        if ($request->hasFile('favicon')) {
-            $faviconPath = $request->file('favicon')->store('site-settings/favicon', 'public');
-            $validated['favicon_path'] = 'storage/' . $faviconPath;
-        }
+        $validated['logo_path'] = $request->hasFile('logo') ? Media::store($request->file('logo'), 'site-settings/logo') : null;
+        $validated['favicon_path'] = $request->hasFile('favicon') ? Media::store($request->file('favicon'), 'site-settings/favicon') : null;
+        $validated['building_photo'] = $request->hasFile('building_photo') ? Media::store($request->file('building_photo'), 'site-settings/building') : null;
+        unset($validated['logo'], $validated['favicon']);
 
         // Set social media as JSON
         $validated['social_media'] = [
@@ -113,12 +107,13 @@ class SiteSettingController extends Controller
             'site_name' => 'required|string|max:255',
             'site_subtitle' => 'nullable|string|max:255',
             'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'favicon' => 'nullable|image|mimes:ico,png|max:512',
+            'favicon' => 'nullable|file|mimes:ico,png|max:512',
+            'building_photo' => 'nullable|' . Media::IMAGE_RULE,
             'phone' => 'nullable|string|max:20',
             'phone_alt' => 'nullable|string|max:20',
             'email' => 'nullable|email|max:255',
             'email_alt' => 'nullable|email|max:255',
-            'whatsapp' => 'nullable|string|max:20',
+            'whatsapp' => 'nullable|string|max:255', // nomor atau link wa.me; landing mengambil digitnya
             'address' => 'nullable|string',
             'google_maps_url' => 'nullable|url',
             'google_maps_embed' => 'nullable|string',
@@ -132,27 +127,10 @@ class SiteSettingController extends Controller
             'is_active' => 'nullable|boolean',
         ]);
 
-        // Handle logo upload
-        if ($request->hasFile('logo')) {
-            // Delete old logo
-            if ($siteSetting->logo_path && Storage::disk('public')->exists(str_replace('storage/', '', $siteSetting->logo_path))) {
-                Storage::disk('public')->delete(str_replace('storage/', '', $siteSetting->logo_path));
-            }
-            
-            $logoPath = $request->file('logo')->store('site-settings/logo', 'public');
-            $validated['logo_path'] = 'storage/' . $logoPath;
-        }
-
-        // Handle favicon upload
-        if ($request->hasFile('favicon')) {
-            // Delete old favicon
-            if ($siteSetting->favicon_path && Storage::disk('public')->exists(str_replace('storage/', '', $siteSetting->favicon_path))) {
-                Storage::disk('public')->delete(str_replace('storage/', '', $siteSetting->favicon_path));
-            }
-            
-            $faviconPath = $request->file('favicon')->store('site-settings/favicon', 'public');
-            $validated['favicon_path'] = 'storage/' . $faviconPath;
-        }
+        $validated['logo_path'] = Media::fromRequest($request, 'logo', $siteSetting->logo_path, 'site-settings/logo');
+        $validated['favicon_path'] = Media::fromRequest($request, 'favicon', $siteSetting->favicon_path, 'site-settings/favicon');
+        $validated['building_photo'] = Media::fromRequest($request, 'building_photo', $siteSetting->building_photo, 'site-settings/building');
+        unset($validated['logo'], $validated['favicon']);
 
         // Set social media as JSON
         $validated['social_media'] = [
@@ -183,15 +161,9 @@ class SiteSettingController extends Controller
      */
     public function destroy(SiteSetting $siteSetting)
     {
-        // Delete logo if exists
-        if ($siteSetting->logo_path && Storage::disk('public')->exists(str_replace('storage/', '', $siteSetting->logo_path))) {
-            Storage::disk('public')->delete(str_replace('storage/', '', $siteSetting->logo_path));
-        }
-
-        // Delete favicon if exists
-        if ($siteSetting->favicon_path && Storage::disk('public')->exists(str_replace('storage/', '', $siteSetting->favicon_path))) {
-            Storage::disk('public')->delete(str_replace('storage/', '', $siteSetting->favicon_path));
-        }
+        Media::delete($siteSetting->logo_path);
+        Media::delete($siteSetting->favicon_path);
+        Media::delete($siteSetting->building_photo);
 
         $siteSetting->delete();
 

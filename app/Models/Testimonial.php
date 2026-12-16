@@ -30,12 +30,4 @@ class Testimonial extends Model
     {
         return $query->where('is_active', true);
     }
-
-    /**
-     * Scope untuk mengurutkan berdasarkan rating tertinggi
-     */
-    public function scopeHighestRated($query)
-    {
-        return $query->orderBy('rating', 'desc');
-    }
 }

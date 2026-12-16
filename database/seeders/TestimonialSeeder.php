@@ -14,57 +14,52 @@ class TestimonialSeeder extends Seeder
     {
         $testimonials = [
             [
-                'name' => 'Siti Nurhaliza',
+                'name' => 'Ibu Alya',
                 'photo' => null,
                 'rating' => 5.0,
-                'message' => 'Pelayanan di BPM Mutiara Bunda sangat baik. Bidan dan stafnya ramah serta profesional. Fasilitas juga lengkap dan bersih.',
-                'service' => 'Pemeriksaan Umum',
+                'message' => 'Pertama kali ke sini saya agak gugup, tetapi bidannya menjelaskan setiap langkah dengan sabar. Pulang dari pemeriksaan saya merasa jauh lebih tenang.',
+                'service' => 'Pemeriksaan kehamilan',
                 'is_active' => true,
             ],
             [
-                'name' => 'Ahmad Rizki',
+                'name' => 'Ibu Dinda',
+                'photo' => null,
+                'rating' => 5.0,
+                'message' => 'Seluruh proses persalinan terasa sudah tertata. Saya merasa didampingi, bukan dijadikan pasien yang hanya menerima instruksi.',
+                'service' => 'Persalinan',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Bapak Farhan',
+                'photo' => null,
+                'rating' => 5.0,
+                'message' => 'Anak saya biasanya takut ke tempat baru, tapi di sini ruangannya hangat dan petugasnya ramah. Jadwal imunisasinya juga selalu diingatkan.',
+                'service' => 'Imunisasi anak',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Ibu Nabila',
                 'photo' => null,
                 'rating' => 4.5,
-                'message' => 'Saya sangat puas dengan penanganan kesehatan anak saya. Tenaga kesehatannya sangat sabar dan telaten dalam menjelaskan kondisi kesehatan.',
-                'service' => 'Spesialis Anak',
+                'message' => 'Banyak pertanyaan kecil yang tidak saya berani tanya di tempat lain. Di sini semua dijawab dengan jelas tanpa merasa terburu-buru.',
+                'service' => 'Konsultasi bayi',
                 'is_active' => true,
             ],
             [
-                'name' => 'Maya Indah',
+                'name' => 'Ibu Rania',
                 'photo' => null,
                 'rating' => 5.0,
-                'message' => 'Proses pemeriksaan cepat dan ruang tunggu nyaman. Harga yang ditawarkan juga terjangkau dengan kualitas pelayanan yang baik.',
-                'service' => 'Kebidanan',
-                'is_active' => true,
-            ],
-            [
-                'name' => 'Budi Santoso',
-                'photo' => null,
-                'rating' => 4.5,
-                'message' => 'BPM yang nyaman dengan pelayanan yang memuaskan. Tim medisnya sangat profesional dan menjelaskan dengan detail tentang kondisi kesehatan saya.',
-                'service' => 'Pemeriksaan Umum',
-                'is_active' => true,
-            ],
-            [
-                'name' => 'Dewi Lestari',
-                'photo' => null,
-                'rating' => 5.0,
-                'message' => 'Sangat puas dengan pelayanan imunisasi anak di sini. Perawatnya ramah dan anak saya tidak takut. Harga juga sangat terjangkau.',
-                'service' => 'Imunisasi Anak',
-                'is_active' => true,
-            ],
-            [
-                'name' => 'Rudi Hartono',
-                'photo' => null,
-                'rating' => 4.0,
-                'message' => 'Lokasi strategis dan mudah dijangkau. Ruang tunggu nyaman dengan AC. Proses administrasi juga cepat dan tidak berbelit-belit.',
-                'service' => 'Pemeriksaan Umum',
+                'message' => 'Ruang tunggunya nyaman dan proses pendaftarannya singkat. Saya dapat mengajak anak saya tanpa merasa ribet.',
+                'service' => 'Kesehatan umum',
                 'is_active' => true,
             ],
         ];
 
         foreach ($testimonials as $testimonial) {
-            Testimonial::create($testimonial);
+            Testimonial::updateOrCreate(
+                ['name' => $testimonial['name']],
+                $testimonial
+            );
         }
     }
 }

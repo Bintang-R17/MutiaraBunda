@@ -42,8 +42,8 @@
                         <button type="submit" class="btn btn-theme-primary">
                             <i class="fas fa-search"></i> Tampilkan
                         </button>
-                        <a href="{{ route('administrasi.laporan.pemeriksaan.export', ['bulan' => $bulan, 'tahun' => $tahun]) }}" class="btn btn-success">
-                            <i class="fas fa-file-excel"></i> Export Excel
+                        <a href="{{ route('administrasi.laporan.pemeriksaan.export', ['bulan' => $bulan, 'tahun' => $tahun]) }}" class="btn btn-theme-outline" data-loading-link>
+                            <i class="fas fa-file-excel" aria-hidden="true"></i> Export Excel
                         </a>
                     </div>
                 </div>
@@ -114,11 +114,7 @@
                             <td>{{ $item->visit->patient->no_telp ?? '-' }}</td>
                             <td>{{ $item->visit->patient->tanggal_lahir ? \Carbon\Carbon::parse($item->visit->patient->tanggal_lahir)->format('d/m/Y') : '-' }}</td>
                             <td class="text-center">
-                                @if($item->visit->patient->jenis_kelamin == 'L')
-                                    <span class="badge badge-theme-primary">L</span>
-                                @else
-                                    <span class="badge badge-pink">P</span>
-                                @endif
+                                <span class="badge badge-theme-soft">{{ $item->visit->patient->jenis_kelamin == 'L' ? 'L' : 'P' }}</span>
                             </td>
                             <td class="text-center">
                                 <span class="badge badge-info">{{ $item->kunjungan_ke }}</span>

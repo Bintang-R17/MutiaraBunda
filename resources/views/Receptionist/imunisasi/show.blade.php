@@ -8,7 +8,7 @@
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Detail Vaksinasi</h1>
         <p class="text-muted mb-0 small">Informasi lengkap registrasi vaksinasi</p>
     </div>
-    <a href="{{ route('administrasi.imunisasi.index') }}" class="btn btn-outline-secondary btn-sm">
+    <a href="{{ route('administrasi.imunisasi.index') }}" class="btn btn-theme-outline btn-sm">
         <i class="fas fa-arrow-left"></i> Kembali
     </a>
 </div>
@@ -186,7 +186,7 @@
 <div class="row mt-3">
     <div class="col-md-12">
         <div class="float-right">
-            <a href="{{ route('administrasi.imunisasi.index') }}" class="btn btn-secondary">
+            <a href="{{ route('administrasi.imunisasi.index') }}" class="btn btn-theme-outline">
                 <i class="fas fa-list"></i> Ke Daftar Vaksinasi
             </a>
             @if($registration->isCompleted())

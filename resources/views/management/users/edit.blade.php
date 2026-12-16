@@ -21,7 +21,7 @@
             @error('role')<div class="text-danger">{{ $message }}</div>@enderror
         </div>
 
-        <button class="btn btn-success mt-2">Simpan</button>
-        <a href="{{ route('management.users.index') }}" class="btn btn-secondary mt-2">Batal</a>
+        <button class="btn btn-theme-primary mt-2">Simpan</button>
+        <a href="{{ route('management.users.index') }}" class="btn btn-theme-outline mt-2">Batal</a>
     </form>
 @stop

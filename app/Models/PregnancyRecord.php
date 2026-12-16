@@ -74,33 +74,4 @@ class PregnancyRecord extends Model
             return 'Normal';
         }
     }
-
-    /**
-     * Cek apakah ibu hamil mengalami KEK
-     */
-    public function isKEK(): bool
-    {
-        return $this->lila && $this->lila < 23.5;
-    }
-
-    /**
-     * Get perkiraan lahir (dari usia kehamilan sekarang)
-     */
-    public function getEstimasiLahirAttribute(): ?\Carbon\Carbon
-    {
-        if ($this->hpl) {
-            return $this->hpl;
-        }
-
-        if ($this->hpht) {
-            return $this->hpht->copy()->addDays(280);
-        }
-
-        if ($this->usia_kehamilan) {
-            $sisaMinggu = 40 - $this->usia_kehamilan;
-            return now()->addWeeks($sisaMinggu);
-        }
-
-        return null;
-    }
 }

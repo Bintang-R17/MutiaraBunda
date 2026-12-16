@@ -8,7 +8,7 @@
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Edit Pasien</h1>
         <p class="text-muted mb-0 small">Ubah data pasien yang sudah ada</p>
     </div>
-    <a href="{{ route('administrasi.pasien.index') }}" class="btn btn-outline-secondary btn-sm">
+    <a href="{{ route('administrasi.pasien.index') }}" class="btn btn-theme-outline btn-sm">
         <x-heroicon name="arrow-left" class="w-4 h-4 inline-block" /> Kembali
     </a>
 </div>
@@ -291,7 +291,7 @@
 
         <div class="card-footer" style="background-color: var(--mb-gray-50, #f9fafb);">
             <div class="d-flex justify-content-end gap-2">
-                <button type="reset" class="btn btn-outline-secondary">
+                <button type="reset" class="btn btn-theme-outline">
                     <x-heroicon name="arrow-path" class="w-4 h-4 inline-block" /> Reset
                 </button>
                 <button type="submit" class="btn btn-theme-primary">

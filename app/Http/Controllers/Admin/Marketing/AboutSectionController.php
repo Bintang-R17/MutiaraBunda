@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 
 use App\Models\AboutSection;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use App\Support\Media;
 
 class AboutSectionController extends Controller
 {
@@ -36,7 +36,9 @@ class AboutSectionController extends Controller
             'title' => 'required|string|max:255',
             'lead_text' => 'required|string',
             'description' => 'required|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'vision' => 'nullable|string',
+            'mission' => 'nullable|string',
+            'image' => 'nullable|' . Media::IMAGE_RULE,
             'patients_count' => 'required|integer|min:0',
             'doctors_count' => 'required|integer|min:0',
             'experience_years' => 'required|integer|min:0',
@@ -49,8 +51,7 @@ class AboutSectionController extends Controller
 
         // Handle image upload
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('about-sections', 'public');
-            $validated['image_path'] = 'storage/' . $imagePath;
+            $validated['image_path'] = Media::store($request->file('image'), 'about-sections');
         }
 
         // Convert checkbox to boolean
@@ -96,7 +97,9 @@ class AboutSectionController extends Controller
             'title' => 'required|string|max:255',
             'lead_text' => 'required|string',
             'description' => 'required|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'vision' => 'nullable|string',
+            'mission' => 'nullable|string',
+            'image' => 'nullable|' . Media::IMAGE_RULE,
             'patients_count' => 'required|integer|min:0',
             'doctors_count' => 'required|integer|min:0',
             'experience_years' => 'required|integer|min:0',
@@ -108,15 +111,7 @@ class AboutSectionController extends Controller
         ]);
 
         // Handle image upload
-        if ($request->hasFile('image')) {
-            // Delete old image
-            if ($about->image_path && Storage::disk('public')->exists(str_replace('storage/', '', $about->image_path))) {
-                Storage::disk('public')->delete(str_replace('storage/', '', $about->image_path));
-            }
-            
-            $imagePath = $request->file('image')->store('about-sections', 'public');
-            $validated['image_path'] = 'storage/' . $imagePath;
-        }
+        $validated['image_path'] = Media::fromRequest($request, 'image', $about->image_path, 'about-sections');
 
         // Convert checkbox to boolean
         $validated['service_24h'] = $request->has('service_24h');
@@ -144,9 +139,7 @@ class AboutSectionController extends Controller
     public function destroy(AboutSection $about)
     {
         // Delete image if exists
-        if ($about->image_path && Storage::disk('public')->exists(str_replace('storage/', '', $about->image_path))) {
-            Storage::disk('public')->delete(str_replace('storage/', '', $about->image_path));
-        }
+        Media::delete($about->image_path);
 
         $about->delete();
 

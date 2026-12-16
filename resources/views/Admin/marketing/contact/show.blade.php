@@ -13,10 +13,10 @@
             <div class="card-header">
                 <h3 class="card-title">Informasi Kontak</h3>
                 <div class="card-tools">
-                    <a href="{{ route('management.contact.edit', $contact->id) }}" class="btn btn-sm btn-warning">
+                    <a href="{{ route('management.contact.edit', $contact->id) }}" class="btn btn-sm btn-flat btn-flat-amber">
                         <i class="fas fa-edit"></i> Edit
                     </a>
-                    <a href="{{ route('management.contact.index') }}" class="btn btn-sm btn-secondary">
+                    <a href="{{ route('management.contact.index') }}" class="btn btn-sm btn-theme-outline">
                         <i class="fas fa-arrow-left"></i> Kembali
                     </a>
                 </div>

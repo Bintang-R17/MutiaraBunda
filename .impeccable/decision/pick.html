@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIA Booklet</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#E8E6DE;color:#26302C;font-family:Arial,Helvetica,sans-serif}
+  header{height:76px;padding:0 64px;display:flex;align-items:center;justify-content:space-between;background:#F2F0E9;border-bottom:1px solid #C8CEC4}
+  .brand{font-size:23px;font-weight:700}
+  .links{font-size:17px;color:#526057}
+  main{padding:44px 64px}
+  .book{display:grid;grid-template-columns:1fr 1fr;background:#F9F7F0;min-height:650px;border:1px solid #C8CEC4;box-shadow:0 22px 50px -34px rgba(38,48,44,.45)}
+  .page{padding:44px 48px;border-right:1px solid #C8CEC4}
+  .page:last-child{border-right:0}
+  .kicker{font-size:17px;letter-spacing:.16em;text-transform:uppercase;color:#3C6E5E}
+  h1{font-size:56px;line-height:1.05;letter-spacing:-.035em;margin:20px 0 14px;font-weight:500}
+  p{font-size:19px;line-height:1.5;color:#57635A;max-width:500px}
+  .timeline{margin-top:34px;border-top:1px solid #C8CEC4}
+  .row{display:flex;align-items:center;gap:18px;padding:17px 0;border-bottom:1px solid #DDE0D6;font-size:21px}
+  .box{width:22px;height:22px;border:2px solid #3C6E5E;display:inline-block}
+  .done{background:#3C6E5E}
+  .stamp{margin-top:34px;width:max-content;padding:18px 28px;border:3px double #8A3A36;color:#8A3A36;font-size:21px;font-weight:700;transform:rotate(-2deg)}
+  .service{padding:22px 0;border-bottom:1px solid #DDE0D6}
+  .service b{font-size:23px}
+  .service span{display:block;margin-top:6px;font-size:17px;color:#57635A}
+  .note{margin-top:32px;font-size:18px;color:#8A3A36;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="brand">Klinik Bunda Sejahtera</div><div class="links">Layanan · Cerita kami · Tim · Kontak</div></header>
+<main>
+  <div class="book">
+    <section class="page">
+      <span class="kicker">Buku perjalanan kesehatan</span>
+      <h1>Setiap fase mendapat tempat.</h1>
+      <p>Catatan perjalanan ibu dan anak, dari pemeriksaan pertama sampai tumbuh kembang.</p>
+      <div class="timeline">
+        <div class="row"><i class="box done"></i>Kehamilan</div>
+        <div class="row"><i class="box"></i>Persalinan</div>
+        <div class="row"><i class="box"></i>Imunisasi anak</div>
+        <div class="row"><i class="box"></i>Konsultasi keluarga</div>
+      </div>
+      <div class="stamp">Chat bidan →</div>
+    </section>
+    <section class="page">
+      <span class="kicker">Layanan hari ini</span>
+      <div class="service"><b>Pemeriksaan kehamilan</b><span>Pantau kesehatan ibu dan janin bersama bidan.</span></div>
+      <div class="service"><b>Persalinan &amp; pemulihan</b><span>Pendampingan persalinan dan perawatan pasca melahirkan.</span></div>
+      <div class="service"><b>Imunisasi anak</b><span>Jadwal imunisasi sesuai usia, dijelaskan dengan tenang.</span></div>
+      <div class="service"><b>Keluarga berencana</b><span>Pilihan kontrasepsi yang dijelaskan jelas.</span></div>
+      <div class="note">Satu halaman, satu langkah berikutnya.</div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

@@ -23,24 +23,6 @@ class ChildRecord extends Model
     }
 
     /**
-     * Get umur anak dalam bulan (dari patient tanggal_lahir)
-     */
-    public function getUmurBulanAttribute(): int
-    {
-        $tanggalLahir = $this->visit->patient->tanggal_lahir;
-        return \Carbon\Carbon::parse($tanggalLahir)->diffInMonths(now());
-    }
-
-    /**
-     * Get umur anak dalam tahun
-     */
-    public function getUmurTahunAttribute(): float
-    {
-        $tanggalLahir = $this->visit->patient->tanggal_lahir;
-        return round(\Carbon\Carbon::parse($tanggalLahir)->diffInYears(now(), true), 1);
-    }
-
-    /**
      * Check apakah suhu demam
      */
     public function isDemam(): bool

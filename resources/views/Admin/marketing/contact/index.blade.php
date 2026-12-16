@@ -11,7 +11,7 @@
     <div class="card-header">
         <h3 class="card-title">Daftar Section Contact</h3>
         <div class="card-tools">
-            <a href="{{ route('management.contact.create') }}" class="btn btn-primary btn-sm">
+            <a href="{{ route('management.contact.create') }}" class="btn btn-theme-primary btn-sm">
                 <i class="fas fa-plus"></i> Tambah Section
             </a>
         </div>
@@ -63,25 +63,27 @@
                         <td>{{ $contact->updated_at->diffForHumans() }}</td>
                         <td>
                             <div class="btn-group" role="group">
-                                <a href="{{ route('management.contact.show', $contact) }}" class="btn btn-info btn-sm" title="Detail">
+                                <a href="{{ route('management.contact.show', $contact) }}" class="btn btn-flat btn-flat-blue btn-sm" title="Detail">
                                     <i class="fas fa-eye"></i>
                                 </a>
-                                <a href="{{ route('management.contact.edit', $contact) }}" class="btn btn-warning btn-sm" title="Edit">
+                                <a href="{{ route('management.contact.edit', $contact) }}" class="btn btn-flat btn-flat-amber btn-sm" title="Edit">
                                     <i class="fas fa-edit"></i>
                                 </a>
                                 <form action="{{ route('management.contact.toggle-active', $contact) }}" method="POST" class="d-inline">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="btn btn-{{ $contact->is_active ? 'secondary' : 'success' }} btn-sm" 
+                                    <button type="submit" class="btn btn-toggle btn-sm"
+                                            aria-pressed="{{ $contact->is_active ? 'true' : 'false' }}"
+                                            aria-label="{{ $contact->is_active ? 'Nonaktifkan' : 'Aktifkan' }} kontak"
                                             title="{{ $contact->is_active ? 'Nonaktifkan' : 'Aktifkan' }}">
-                                        <i class="fas fa-{{ $contact->is_active ? 'toggle-off' : 'toggle-on' }}"></i>
+                                        <i class="fas fa-{{ $contact->is_active ? 'toggle-off' : 'toggle-on' }}" aria-hidden="true"></i>
                                     </button>
                                 </form>
                                 <form action="{{ route('management.contact.destroy', $contact) }}" method="POST" class="d-inline" 
-                                      onsubmit="return confirm('Apakah Anda yakin ingin menghapus section ini?')">
+                                      data-confirm="Apakah Anda yakin ingin menghapus section ini?" data-loading>
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm" title="Hapus">
+                                    <button type="submit" class="btn btn-flat btn-flat-danger btn-sm" title="Hapus">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </form>

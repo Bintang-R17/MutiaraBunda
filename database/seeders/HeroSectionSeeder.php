@@ -15,17 +15,17 @@ class HeroSectionSeeder extends Seeder
         HeroSection::updateOrCreate(
             ['id' => 1],
             [
-                'title' => 'Kesehatan Keluarga Anda',
-                'highlighted_text' => 'Prioritas Kami',
-                'description' => 'BPM Mutiara Bunda memberikan pelayanan kesehatan ibu dan anak terbaik dengan pendekatan holistik, didukung oleh tim bidan profesional dan fasilitas modern untuk kenyamanan Anda dan keluarga.',
-                'primary_button_text' => 'Lihat Layanan',
-                'primary_button_link' => '#layanan',
-                'secondary_button_text' => 'Hubungi Kami',
-                'secondary_button_link' => '#kontak',
-                'badge_1_text' => 'Berpengalaman 14+ Tahun',
-                'badge_2_text' => 'Fasilitas Modern & Lengkap',
+                'title' => 'Menemani Bunda dari kehamilan',
+                'highlighted_text' => 'hingga si kecil tumbuh.',
+                'description' => 'Praktik mandiri bidan untuk pemeriksaan kehamilan, persalinan, imunisasi, dan kesehatan keluarga. Dilengkapi USG bersama dokter kandungan, Spa Baby & Mom, serta kelas yoga ibu hamil.',
+                'primary_button_text' => 'Tanya via WhatsApp',
+                'primary_button_link' => 'https://wa.me/6281000000000',
+                'secondary_button_text' => 'Lihat layanan',
+                'secondary_button_link' => '#kehamilan',
+                'badge_1_text' => 'Klinik ibu & anak',
+                'badge_2_text' => 'Dampingi setiap langkah',
                 'hero_image' => null, // Upload via Admin Panel: Marketing > Hero Section
-                'clinic_experience' => '14+ tahun',
+                'clinic_experience' => '14',
                 'doctors_count' => 8,
                 'is_active' => true,
             ]

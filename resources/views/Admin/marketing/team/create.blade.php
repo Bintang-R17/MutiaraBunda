@@ -5,7 +5,7 @@
 @section('content_header')
     <div class="d-flex justify-content-between align-items-center">
         <h1 class="m-0">Tambah Tim Bidan</h1>
-        <a href="{{ route('management.marketing.team.index') }}" class="btn btn-secondary">
+        <a href="{{ route('management.marketing.team.index') }}" class="btn btn-theme-outline">
             <i class="fas fa-arrow-left"></i> Kembali
         </a>
     </div>
@@ -98,14 +98,14 @@
                                                 <input type="time" class="form-control" name="schedule[{{ $index }}][end]" value="{{ $schedule['end'] ?? '' }}">
                                             </div>
                                             <div class="form-group col-md-2 mb-0 d-flex align-items-end">
-                                                <button type="button" class="btn btn-outline-danger btn-block remove-schedule-row">Hapus</button>
+                                                <button type="button" class="btn btn-flat btn-flat-danger btn-block remove-schedule-row">Hapus</button>
                                             </div>
                                         </div>
                                     </div>
                                 @endforeach
                             </div>
 
-                            <button type="button" class="btn btn-outline-primary btn-sm" id="addScheduleRow">
+                            <button type="button" class="btn btn-theme-outline btn-sm" id="addScheduleRow">
                                 <i class="fas fa-plus"></i> Tambah Jadwal
                             </button>
 
@@ -176,10 +176,10 @@
                         </div>
                     </div>
                     <div class="card-footer">
-                        <button type="submit" class="btn btn-primary btn-block">
+                        <button type="submit" class="btn btn-theme-primary btn-block">
                             <i class="fas fa-save"></i> Simpan
                         </button>
-                        <a href="{{ route('management.marketing.team.index') }}" class="btn btn-secondary btn-block">
+                        <a href="{{ route('management.marketing.team.index') }}" class="btn btn-theme-outline btn-block">
                             <i class="fas fa-times"></i> Batal
                         </a>
                     </div>
@@ -221,7 +221,7 @@
                     <input type="time" class="form-control" name="schedule[${index}][end]" value="${schedule.end || ''}">
                 </div>
                 <div class="form-group col-md-2 mb-0 d-flex align-items-end">
-                    <button type="button" class="btn btn-outline-danger btn-block remove-schedule-row">Hapus</button>
+                    <button type="button" class="btn btn-flat btn-flat-danger btn-block remove-schedule-row">Hapus</button>
                 </div>
             </div>
         `;

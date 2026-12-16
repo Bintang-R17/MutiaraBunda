@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-11-25T19:46:36.584Z",
+        "reason": "Admin-derived public design keeps one self-hosted typeface deliberately."
+      }
+    ]
+  }
+}

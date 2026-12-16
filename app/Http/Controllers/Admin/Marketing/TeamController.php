@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin\Marketing;
 use App\Http\Controllers\Controller;
 use App\Models\Team;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use App\Support\Media;
 
 class TeamController extends Controller
 {
@@ -41,7 +41,7 @@ class TeamController extends Controller
             'schedule.*.start' => 'nullable|string|max:20',
             'schedule.*.end' => 'nullable|string|max:20',
             'education' => 'nullable|string|max:255',
-            'photo' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'photo' => 'nullable|' . Media::IMAGE_RULE,
             'is_active' => 'boolean',
             'display_order' => 'integer|min:0',
         ]);
@@ -50,7 +50,7 @@ class TeamController extends Controller
 
         // Handle photo upload
         if ($request->hasFile('photo')) {
-            $validated['photo'] = $request->file('photo')->store('teams', 'public');
+            $validated['photo'] = Media::store($request->file('photo'), 'teams');
         }
 
         Team::create($validated);
@@ -90,7 +90,7 @@ class TeamController extends Controller
             'schedule.*.start' => 'nullable|string|max:20',
             'schedule.*.end' => 'nullable|string|max:20',
             'education' => 'nullable|string|max:255',
-            'photo' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'photo' => 'nullable|' . Media::IMAGE_RULE,
             'is_active' => 'boolean',
             'display_order' => 'integer|min:0',
         ]);
@@ -98,13 +98,7 @@ class TeamController extends Controller
         $validated['schedule'] = $this->normalizeSchedule($request->input('schedule', []));
 
         // Handle photo upload
-        if ($request->hasFile('photo')) {
-            // Delete old photo
-            if ($team->photo) {
-                Storage::disk('public')->delete($team->photo);
-            }
-            $validated['photo'] = $request->file('photo')->store('teams', 'public');
-        }
+        $validated['photo'] = Media::fromRequest($request, 'photo', $team->photo, 'teams');
 
         $team->update($validated);
 
@@ -118,9 +112,7 @@ class TeamController extends Controller
     public function destroy(Team $team)
     {
         // Delete photo
-        if ($team->photo) {
-            Storage::disk('public')->delete($team->photo);
-        }
+        Media::delete($team->photo);
 
         $team->delete();
 

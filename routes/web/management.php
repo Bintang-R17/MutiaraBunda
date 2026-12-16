@@ -9,6 +9,10 @@ use App\Http\Controllers\Admin\Marketing\HeroSectionController;
 use App\Http\Controllers\Admin\Marketing\ServiceController;
 use App\Http\Controllers\Admin\Marketing\SiteSettingController;
 use App\Http\Controllers\Admin\Marketing\TeamController;
+use App\Http\Controllers\Admin\Marketing\DoctorVisitController;
+use App\Http\Controllers\Admin\Marketing\TreatmentController;
+use App\Http\Controllers\Admin\Marketing\FaqController;
+use App\Http\Controllers\Admin\Marketing\GalleryPostController;
 
 Route::prefix('management')->name('management.')->middleware('auth')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
@@ -78,6 +82,46 @@ Route::prefix('management')->name('management.')->middleware('auth')->group(func
             Route::put('/{siteSetting}', [SiteSettingController::class, 'update'])->name('update');
             Route::delete('/{siteSetting}', [SiteSettingController::class, 'destroy'])->name('destroy');
             Route::patch('/{siteSetting}/toggle-active', [SiteSettingController::class, 'toggleActive'])->name('toggle-active');
+        });
+
+        Route::prefix('doctor-visits')->name('doctor-visits.')->group(function () {
+            Route::get('/', [DoctorVisitController::class, 'index'])->name('index');
+            Route::get('/create', [DoctorVisitController::class, 'create'])->name('create');
+            Route::post('/', [DoctorVisitController::class, 'store'])->name('store');
+            Route::get('/{doctorVisit}/edit', [DoctorVisitController::class, 'edit'])->name('edit');
+            Route::put('/{doctorVisit}', [DoctorVisitController::class, 'update'])->name('update');
+            Route::delete('/{doctorVisit}', [DoctorVisitController::class, 'destroy'])->name('destroy');
+            Route::patch('/{doctorVisit}/toggle-active', [DoctorVisitController::class, 'toggleActive'])->name('toggle-active');
+        });
+
+        Route::prefix('treatments')->name('treatments.')->group(function () {
+            Route::get('/', [TreatmentController::class, 'index'])->name('index');
+            Route::get('/create', [TreatmentController::class, 'create'])->name('create');
+            Route::post('/', [TreatmentController::class, 'store'])->name('store');
+            Route::get('/{treatment}/edit', [TreatmentController::class, 'edit'])->name('edit');
+            Route::put('/{treatment}', [TreatmentController::class, 'update'])->name('update');
+            Route::delete('/{treatment}', [TreatmentController::class, 'destroy'])->name('destroy');
+            Route::patch('/{treatment}/toggle-active', [TreatmentController::class, 'toggleActive'])->name('toggle-active');
+        });
+
+        Route::prefix('faqs')->name('faqs.')->group(function () {
+            Route::get('/', [FaqController::class, 'index'])->name('index');
+            Route::get('/create', [FaqController::class, 'create'])->name('create');
+            Route::post('/', [FaqController::class, 'store'])->name('store');
+            Route::get('/{faq}/edit', [FaqController::class, 'edit'])->name('edit');
+            Route::put('/{faq}', [FaqController::class, 'update'])->name('update');
+            Route::delete('/{faq}', [FaqController::class, 'destroy'])->name('destroy');
+            Route::patch('/{faq}/toggle-active', [FaqController::class, 'toggleActive'])->name('toggle-active');
+        });
+
+        Route::prefix('gallery')->name('gallery.')->group(function () {
+            Route::get('/', [GalleryPostController::class, 'index'])->name('index');
+            Route::get('/create', [GalleryPostController::class, 'create'])->name('create');
+            Route::post('/', [GalleryPostController::class, 'store'])->name('store');
+            Route::get('/{gallery}/edit', [GalleryPostController::class, 'edit'])->name('edit');
+            Route::put('/{gallery}', [GalleryPostController::class, 'update'])->name('update');
+            Route::delete('/{gallery}', [GalleryPostController::class, 'destroy'])->name('destroy');
+            Route::patch('/{gallery}/toggle-active', [GalleryPostController::class, 'toggleActive'])->name('toggle-active');
         });
 
         Route::prefix('team')->name('marketing.team.')->group(function () {

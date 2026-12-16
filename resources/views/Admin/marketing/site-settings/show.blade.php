@@ -11,10 +11,10 @@
     <div class="card-header">
         <h3 class="card-title">{{ $siteSetting->site_name }}</h3>
         <div class="card-tools">
-            <a href="{{ route('management.site-settings.edit', $siteSetting) }}" class="btn btn-warning btn-sm">
+            <a href="{{ route('management.site-settings.edit', $siteSetting) }}" class="btn btn-flat btn-flat-amber btn-sm">
                 <i class="fas fa-edit"></i> Edit
             </a>
-            <a href="{{ route('management.site-settings.index') }}" class="btn btn-secondary btn-sm">
+            <a href="{{ route('management.site-settings.index') }}" class="btn btn-theme-outline btn-sm">
                 <i class="fas fa-arrow-left"></i> Kembali
             </a>
         </div>
@@ -23,9 +23,13 @@
         <div class="row">
             <div class="col-md-4 text-center mb-4">
                 @if($siteSetting->logo_path)
-                    <img src="{{ asset($siteSetting->logo_path) }}" alt="Logo" class="img-fluid img-thumbnail mb-3" style="max-height: 160px;">
+                    <img src="{{ \App\Support\Media::url($siteSetting->logo_path) }}" alt="Logo" class="img-fluid img-thumbnail mb-3" style="max-height: 160px;">
                 @else
                     <div class="border rounded p-5 text-muted mb-3"><i class="fas fa-hospital fa-3x"></i><br>Belum ada logo</div>
+                @endif
+                @php($buildingUrl = \App\Support\Media::url($siteSetting->building_photo))
+                @if($buildingUrl)
+                    <img src="{{ $buildingUrl }}" alt="Foto gedung" class="img-fluid rounded mb-3" style="max-height: 200px;">
                 @endif
                 @if($siteSetting->is_active)
                     <span class="badge badge-success"><i class="fas fa-check-circle"></i> Aktif</span>

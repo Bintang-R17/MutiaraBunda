@@ -3,8 +3,6 @@
 namespace App\Console\Commands;
 
 use App\Models\Pasien;
-use App\Models\Pemeriksaan;
-use App\Models\Visit;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 

@@ -42,7 +42,7 @@
                         <button type="submit" class="btn btn-theme-primary">
                             <i class="fas fa-search"></i> Tampilkan
                         </button>
-                        <button type="button" class="btn btn-success" onclick="window.print()">
+                        <button type="button" class="btn btn-theme-outline" onclick="window.print()">
                             <i class="fas fa-print"></i> Cetak
                         </button>
                     </div>

@@ -11,7 +11,7 @@
     <div class="card-header">
         <h3 class="card-title">Form Edit Section About</h3>
         <div class="card-tools">
-            <a href="{{ route('management.about.index') }}" class="btn btn-secondary btn-sm">
+            <a href="{{ route('management.about.index') }}" class="btn btn-theme-outline btn-sm">
                 <i class="fas fa-arrow-left"></i> Kembali
             </a>
         </div>
@@ -69,12 +69,34 @@
                         @enderror
                     </div>
 
+                    <!-- Vision -->
+                    <div class="form-group">
+                        <label for="vision">Visi</label>
+                        <textarea class="form-control @error('vision') is-invalid @enderror"
+                                  id="vision" name="vision" rows="3"
+                                  placeholder="Contoh: Menjadi klinik ibu dan anak yang dipercaya keluarga.">{{ old('vision', $about->vision) }}</textarea>
+                        @error('vision')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <!-- Mission -->
+                    <div class="form-group">
+                        <label for="mission">Misi</label>
+                        <textarea class="form-control @error('mission') is-invalid @enderror"
+                                  id="mission" name="mission" rows="3"
+                                  placeholder="Contoh: Mendampingi kesehatan ibu dan anak melalui pelayanan yang ramah.">{{ old('mission', $about->mission) }}</textarea>
+                        @error('mission')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
+
                     <!-- Current Image -->
                     @if($about->image_path)
                     <div class="form-group">
                         <label>Gambar Saat Ini</label>
                         <div>
-                            <img src="{{ asset($about->image_path) }}" alt="Current Image" class="img-thumbnail" style="max-width: 300px;">
+                            <img src="{{ \App\Support\Media::url($about->image_path) }}" alt="Current Image" class="img-thumbnail" style="max-width: 300px;">
                         </div>
                     </div>
                     @endif
@@ -212,10 +234,10 @@
         </div>
 
         <div class="card-footer">
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-theme-primary">
                 <i class="fas fa-save"></i> Update
             </button>
-            <a href="{{ route('management.about.index') }}" class="btn btn-secondary">
+            <a href="{{ route('management.about.index') }}" class="btn btn-theme-outline">
                 <i class="fas fa-times"></i> Batal
             </a>
         </div>

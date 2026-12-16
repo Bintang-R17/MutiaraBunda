@@ -13,7 +13,7 @@
             <div class="card-header">
                 <h3 class="card-title">Form Tambah Hero Section</h3>
                 <div class="card-tools">
-                    <a href="{{ route('management.hero.index') }}" class="btn btn-sm btn-secondary">
+                    <a href="{{ route('management.hero.index') }}" class="btn btn-sm btn-theme-outline">
                         <i class="fas fa-arrow-left"></i> Kembali
                     </a>
                 </div>
@@ -107,8 +107,8 @@
                             <div class="form-group">
                                 <label for="badge_1_text">Badge 1 Text</label>
                                 <input type="text" class="form-control @error('badge_1_text') is-invalid @enderror" 
-                                       id="badge_1_text" name="badge_1_text" value="{{ old('badge_1_text') }}"
-                                       placeholder="Contoh: Berpengalaman 10+ th">
+                                       id="badge_1_text" name="badge_1_text" value="{{ old('badge_1_text', 'Klinik ibu & anak') }}"
+                                       placeholder="Contoh: Klinik ibu & anak">
                                 @error('badge_1_text')
                                     <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
@@ -117,18 +117,18 @@
                             <div class="form-group">
                                 <label for="badge_2_text">Badge 2 Text</label>
                                 <input type="text" class="form-control @error('badge_2_text') is-invalid @enderror" 
-                                       id="badge_2_text" name="badge_2_text" value="{{ old('badge_2_text') }}"
-                                       placeholder="Contoh: Fasilitas Modern">
+                                       id="badge_2_text" name="badge_2_text" value="{{ old('badge_2_text', 'Dampingi setiap langkah') }}"
+                                       placeholder="Contoh: Dampingi setiap langkah">
                                 @error('badge_2_text')
                                     <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
                             </div>
 
                             <div class="form-group">
-                                <label for="clinic_experience">Pengalaman BPM</label>
+                                <label for="clinic_experience">Tahun pengalaman</label>
                                 <input type="text" class="form-control @error('clinic_experience') is-invalid @enderror" 
-                                       id="clinic_experience" name="clinic_experience" value="{{ old('clinic_experience') }}"
-                                       placeholder="Contoh: 10+ tahun">
+                                       id="clinic_experience" name="clinic_experience" value="{{ old('clinic_experience', '14') }}"
+                                       placeholder="Contoh: 14 (tanpa kata tahun)">
                                 @error('clinic_experience')
                                     <span class="invalid-feedback">{{ $message }}</span>
                                 @enderror
@@ -137,7 +137,7 @@
                             <div class="form-group">
                                 <label for="doctors_count">Jumlah Bidan <span class="text-danger">*</span></label>
                                 <input type="number" class="form-control @error('doctors_count') is-invalid @enderror" 
-                                       id="doctors_count" name="doctors_count" value="{{ old('doctors_count', 10) }}" 
+                                       id="doctors_count" name="doctors_count" value="{{ old('doctors_count', 8) }}"
                                        min="0" required>
                                 @error('doctors_count')
                                     <span class="invalid-feedback">{{ $message }}</span>
@@ -167,10 +167,10 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-theme-primary">
                         <i class="fas fa-save"></i> Simpan
                     </button>
-                    <a href="{{ route('management.hero.index') }}" class="btn btn-secondary">
+                    <a href="{{ route('management.hero.index') }}" class="btn btn-theme-outline">
                         <i class="fas fa-times"></i> Batal
                     </a>
                 </div>

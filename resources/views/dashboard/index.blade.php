@@ -16,25 +16,25 @@
 {{-- Navigation Tabs --}}
 <div class="card border-0 shadow-sm">
     <div class="card-header bg-white border-bottom">
-        <ul class="nav nav-pills nav-pills-modern">
-            <li class="nav-item">
-                <a class="nav-link active js-dashboard-tab" href="#" data-target="overview-panel">
-                    <x-heroicon name="chart-pie" class="w-4 h-4 inline-block" /> Overview
+        <ul class="nav nav-pills nav-pills-modern" role="tablist" aria-label="Bagian dashboard">
+            <li class="nav-item" role="presentation">
+                <a id="tab-overview" class="nav-link active js-dashboard-tab" href="#overview-panel" data-target="overview-panel" role="tab" aria-controls="overview-panel" aria-selected="true" tabindex="0">
+                    <x-heroicon name="chart-pie" class="w-4 h-4 inline-block" aria-hidden="true" /> Overview
                 </a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link js-dashboard-tab" href="#" data-target="insights-panel">
-                    <x-heroicon name="light-bulb" class="w-4 h-4 inline-block" /> Insights
+            <li class="nav-item" role="presentation">
+                <a id="tab-insights" class="nav-link js-dashboard-tab" href="#insights-panel" data-target="insights-panel" role="tab" aria-controls="insights-panel" aria-selected="false" tabindex="-1">
+                    <x-heroicon name="light-bulb" class="w-4 h-4 inline-block" aria-hidden="true" /> Insights
                 </a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link js-dashboard-tab" href="#" data-target="business-panel">
-                    <x-heroicon name="currency-dollar" class="w-4 h-4 inline-block" /> Business
+            <li class="nav-item" role="presentation">
+                <a id="tab-business" class="nav-link js-dashboard-tab" href="#business-panel" data-target="business-panel" role="tab" aria-controls="business-panel" aria-selected="false" tabindex="-1">
+                    <x-heroicon name="currency-dollar" class="w-4 h-4 inline-block" aria-hidden="true" /> Business
                 </a>
             </li>
-            <li class="nav-item">
-                <a class="nav-link js-dashboard-tab" href="#" data-target="patients-panel">
-                    <x-heroicon name="users" class="w-4 h-4 inline-block" /> Patients
+            <li class="nav-item" role="presentation">
+                <a id="tab-patients" class="nav-link js-dashboard-tab" href="#patients-panel" data-target="patients-panel" role="tab" aria-controls="patients-panel" aria-selected="false" tabindex="-1">
+                    <x-heroicon name="users" class="w-4 h-4 inline-block" aria-hidden="true" /> Patients
                 </a>
             </li>
         </ul>
@@ -43,71 +43,18 @@
         <div class="dashboard-panels">
             
             {{-- TAB 1: OVERVIEW --}}
-            <div class="dashboard-panel is-active" id="overview-panel">
-                <!-- Today's Metrics -->
+            <div class="dashboard-panel is-active" id="overview-panel" role="tabpanel" aria-labelledby="tab-overview">
                 <div class="row mb-4">
-    <div class="col-lg-3 col-6 mb-3">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-start mb-3">
-                    <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Pemeriksaan</span>
-                    <x-heroicon name="clipboard-document-list" class="w-5 h-5 text-gray-400" />
+                    <x-kpi-card title="Pemeriksaan" value="{{ $pemeriksaanHariIni }}" icon="clipboard-document-list" subtitle="Hari ini" />
+                    <x-kpi-card title="Pasien" value="{{ $pasienHariIni }}" icon="users" subtitle="Hari ini" />
+                    <x-kpi-card title="Pendapatan" value="Rp {{ number_format($pendapatanHariIni / 1000, 0) }}k" icon="currency-dollar" subtitle="Hari ini" />
+                    <x-kpi-card title="Pending Hari Ini" value="{{ $pemeriksaanPending }}" icon="clock" tone="{{ $pemeriksaanPending > 0 ? 'danger' : 'success' }}">
+                        <span class="{{ $pemeriksaanPending > 0 ? 'text-danger' : 'text-success' }}">
+                            {{ $pemeriksaanPending > 0 ? 'Perlu tindak lanjut' : 'Semua tertangani' }}
+                        </span>
+                        <span class="text-muted"> • Total pending: {{ $totalPemeriksaanPending ?? 0 }}</span>
+                    </x-kpi-card>
                 </div>
-                <h2 class="mb-1 font-weight-bold text-gray-900" style="font-size: 2rem;">
-                    {{ $pemeriksaanHariIni }}
-                </h2>
-                <p class="text-muted small mb-0">Hari ini</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-lg-3 col-6 mb-3">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-start mb-3">
-                    <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Pasien</span>
-                    <x-heroicon name="users" class="w-5 h-5 text-gray-400" />
-                </div>
-                <h2 class="mb-1 font-weight-bold text-gray-900" style="font-size: 2rem;">
-                    {{ $pasienHariIni }}
-                </h2>
-                <p class="text-muted small mb-0">Hari ini</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-lg-3 col-6 mb-3">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-start mb-3">
-                    <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Pendapatan</span>
-                    <x-heroicon name="currency-dollar" class="w-5 h-5 text-gray-400" />
-                </div>
-                <h2 class="mb-1 font-weight-bold text-primary" style="font-size: 2rem;">
-                    Rp {{ number_format($pendapatanHariIni / 1000, 0) }}k
-                </h2>
-                <p class="text-muted small mb-0">Hari ini</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-lg-3 col-6 mb-3">
-        <div class="card border-0 shadow-sm h-100">
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-start mb-3">
-                    <span class="text-uppercase text-muted small font-weight-medium" style="font-size: 11px; letter-spacing: 0.5px;">Pending Hari Ini</span>
-                    <x-heroicon name="clock" class="w-5 h-5 text-gray-400" />
-                </div>
-                <h2 class="mb-1 font-weight-bold" style="font-size: 2rem; color: {{ $pemeriksaanPending > 0 ? 'var(--mb-danger, #ef4444)' : 'var(--mb-success, #10b981)' }};">
-                    {{ $pemeriksaanPending }}
-                </h2>
-                <p class="text-muted small mb-0">
-                    <span class="{{ $pemeriksaanPending > 0 ? 'text-danger' : 'text-success' }}">
-                        {{ $pemeriksaanPending > 0 ? '⚠ Action required' : '✓ All clear' }}
-                    </span>
-                    <span class="text-muted"> • Total pending: {{ $totalPemeriksaanPending ?? 0 }}</span>
-                </p>
-            </div>
-        </div>
-    </div>
-</div>
 
                 <!-- 7-Day Charts -->
 <div class="row mb-4">
@@ -162,10 +109,10 @@
                                         </div>
                                     </div>
                                     <div class="btn-group shadow-sm">
-                                        <a href="{{ route('administrasi.laporan.comprehensive') }}" class="btn btn-theme-primary btn-sm px-3">
+                                        <a href="{{ route('administrasi.laporan.comprehensive') }}" class="btn btn-theme-primary btn-sm px-3" data-loading-link>
                                             <i class="fas fa-layer-group mr-1"></i> Laporan Terintegrasi
                                         </a>
-                                        <a href="{{ route('administrasi.laporan.keuangan') }}" class="btn btn-theme-outline btn-sm px-3 ml-2">
+                                        <a href="{{ route('administrasi.laporan.keuangan') }}" class="btn btn-theme-outline btn-sm px-3" data-loading-link>
                                             <i class="fas fa-wallet mr-1"></i> Keuangan
                                         </a>
                                     </div>
@@ -177,7 +124,7 @@
             </div>
             
             {{-- TAB 2: INSIGHTS --}}
-            <div class="dashboard-panel" id="insights-panel">
+            <div class="dashboard-panel" id="insights-panel" role="tabpanel" aria-labelledby="tab-insights">
                 <div class="row mb-4">
                     <div class="col-md-12">
                         <div class="card border-0 shadow-sm">
@@ -203,7 +150,7 @@
                         @forelse($diagnosaTerbanyak as $item)
                         <tr>
                             <td>{{ $item->diagnosa }}</td>
-                            <td class="text-right"><span class="badge" style="background-color: var(--mb-primary-soft, #e6f4f2); color: var(--mb-primary, #147d73);">{{ $item->total }}</span></td>
+                            <td class="text-right"><span class="badge badge-theme-soft">{{ $item->total }}</span></td>
                         </tr>
                         @empty
                         <tr>
@@ -228,7 +175,7 @@
                         @forelse($obatTerbanyak as $item)
                         <tr>
                             <td>{{ $item->obat_id }}</td>
-                            <td class="text-right"><span class="badge" style="background-color: var(--mb-primary-soft, #e6f4f2); color: var(--mb-primary, #147d73);">{{ $item->total }}</span></td>
+                            <td class="text-right"><span class="badge badge-theme-soft">{{ $item->total }}</span></td>
                         </tr>
                         @empty
                         <tr>
@@ -253,7 +200,7 @@
                         @forelse($pemeriksaAktif as $item)
                         <tr>
                             <td>{{ $item->nama_pemeriksa }}</td>
-                            <td class="text-right"><span class="badge" style="background-color: var(--mb-primary-soft, #e6f4f2); color: var(--mb-primary, #147d73);">{{ $item->total }}</span></td>
+                            <td class="text-right"><span class="badge badge-theme-soft">{{ $item->total }}</span></td>
                         </tr>
                         @empty
                         <tr>
@@ -269,7 +216,7 @@
             </div>
             
             {{-- TAB 3: BUSINESS --}}
-            <div class="dashboard-panel" id="business-panel">
+            <div class="dashboard-panel" id="business-panel" role="tabpanel" aria-labelledby="tab-business">
                 <div class="row mb-4">
                     <div class="col-md-12">
                         <div class="card border-0 shadow-sm">
@@ -278,7 +225,7 @@
                                     <h5 class="mb-1 font-weight-bold text-gray-900">Business Snapshot</h5>
                                     <p class="mb-0 text-muted small">Gambaran cepat performa bisnis 30-60 hari terakhir.</p>
                                 </div>
-                                <span class="badge" style="background-color: var(--mb-primary-soft, #e6f4f2); color: var(--mb-primary, #147d73);">Auto Update</span>
+                                <span class="badge badge-theme-soft">Auto Update</span>
                             </div>
                         </div>
                     </div>
@@ -346,7 +293,7 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-4">
-                        <div class="p-3 rounded" style="background-color: var(--mb-gray-50, #f9fafb); border-left: 3px solid var(--mb-primary, #147d73);">
+                        <div class="admin-note">
                             <div class="d-flex align-items-center mb-2">
                                 <x-heroicon name="clock" class="w-5 h-5 text-gray-400 mr-2" />
                                 <small class="text-muted font-weight-medium">Jam Tersibuk</small>
@@ -355,7 +302,7 @@
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="p-3 rounded" style="background-color: var(--mb-gray-50, #f9fafb); border-left: 3px solid var(--mb-success, #10b981);">
+                        <div class="admin-note">
                             <div class="d-flex align-items-center mb-2">
                                 <x-heroicon name="calendar-days" class="w-5 h-5 text-gray-400 mr-2" />
                                 <small class="text-muted font-weight-medium">Hari Tersibuk</small>
@@ -364,7 +311,7 @@
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="p-3 rounded" style="background-color: var(--mb-gray-50, #f9fafb); border-left: 3px solid var(--mb-gray-500, #6b7280);">
+                        <div class="admin-note">
                             <div class="d-flex align-items-center mb-2">
                                 <x-heroicon name="calendar" class="w-5 h-5 text-gray-400 mr-2" />
                                 <small class="text-muted font-weight-medium">Minggu Tersibuk</small>
@@ -426,7 +373,7 @@
             </div>
             
             {{-- TAB 4: PATIENTS --}}
-            <div class="dashboard-panel" id="patients-panel">
+            <div class="dashboard-panel" id="patients-panel" role="tabpanel" aria-labelledby="tab-patients">
                 <div class="row mb-4">
                     <div class="col-md-12">
                         <div class="card border-0 shadow-sm">
@@ -460,7 +407,7 @@
                         @foreach($topPatients as $item)
                         <tr>
                             <td>{{ $item->pasien->nama ?? 'Unknown' }}</td>
-                            <td><span class="badge" style="background-color: var(--mb-primary-soft, #e6f4f2); color: var(--mb-primary, #147d73);">{{ $item->total_visits }}</span></td>
+                            <td><span class="badge badge-theme-soft">{{ $item->total_visits }}</span></td>
                             <td class="font-weight-semibold text-gray-900">Rp {{ number_format($item->total_spent, 0, ',', '.') }}</td>
                         </tr>
                         @endforeach
@@ -568,9 +515,7 @@
     
     /* Brand Colors - Strategic Use Only */
     .text-primary { color: var(--mb-primary, #147d73) !important; }
-    .text-accent { color: var(--mb-success, #10b981) !important; }
     .bg-primary { background-color: var(--mb-primary, #147d73) !important; }
-    .bg-accent { background-color: var(--mb-success, #10b981) !important; }
     
     /* Tab Navigation - Modern Clean Style */
     .nav-pills-modern .nav-link {
@@ -579,7 +524,6 @@
         padding: 0.5rem 1rem;
         color: var(--mb-gray-500, #6b7280);
         font-weight: 500;
-        transition: all 0.2s;
         border: 1px solid transparent;
     }
     .nav-pills-modern .nav-link:hover {
@@ -597,9 +541,12 @@
 
     /* Custom tab panel visibility controller */
     .dashboard-panel {
+        display: block;
+    }
+    .dashboard-panels.js-tabs-ready .dashboard-panel {
         display: none;
     }
-    .dashboard-panel.is-active {
+    .dashboard-panels.js-tabs-ready .dashboard-panel.is-active {
         display: block;
     }
     
@@ -618,20 +565,10 @@
     .font-weight-medium { font-weight: 500; }
     .font-weight-semibold { font-weight: 600; }
     
-    /* Table Styling */
-    .table-hover tbody tr:hover {
-        background-color: var(--mb-gray-50, #f9fafb);
-    }
-    
     /* Badge Consistency */
     .badge-secondary {
         background-color: var(--mb-gray-500, #6b7280);
         color: white;
-    }
-    
-    /* Smooth Transitions */
-    .card, .nav-link, .btn {
-        transition: all 0.2s ease-in-out;
     }
 </style>
 @endpush
@@ -642,25 +579,46 @@
 document.addEventListener('DOMContentLoaded', function () {
     const tabLinks = document.querySelectorAll('.js-dashboard-tab');
     const tabPanes = document.querySelectorAll('.dashboard-panel');
+    const tabContainer = document.querySelector('.dashboard-panels');
 
     if (!tabLinks.length || !tabPanes.length) {
         return;
     }
 
+    if (tabContainer) {
+        tabContainer.classList.add('js-tabs-ready');
+    }
+
+    function findTab(targetId) {
+        let found = null;
+        tabLinks.forEach(function (link) {
+            if (link.getAttribute('data-target') === targetId) {
+                found = link;
+            }
+        });
+        return found;
+    }
+
+    function setTabState(link, isActive) {
+        link.classList.toggle('active', isActive);
+        link.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        link.setAttribute('tabindex', isActive ? '0' : '-1');
+    }
+
     function activateTab(targetId, pushHistory = false) {
         const targetPane = document.getElementById(targetId);
+        const targetLink = findTab(targetId);
 
-        if (!targetPane || !targetPane.classList.contains('dashboard-panel')) {
+        if (!targetPane || !targetPane.classList.contains('dashboard-panel') || !targetLink) {
             return;
         }
 
         tabLinks.forEach(function (link) {
-            link.classList.toggle('active', link.getAttribute('data-target') === targetId);
+            setTabState(link, link === targetLink);
         });
 
         tabPanes.forEach(function (pane) {
-            const isTarget = pane.id === targetId;
-            pane.classList.toggle('is-active', isTarget);
+            pane.classList.toggle('is-active', pane.id === targetId);
         });
 
         if (pushHistory) {
@@ -668,17 +626,43 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    tabLinks.forEach(function (link) {
+    tabLinks.forEach(function (link, index) {
         link.addEventListener('click', function (event) {
             event.preventDefault();
-            activateTab(this.getAttribute('data-target'), true);
+            activateTab(link.getAttribute('data-target'), true);
+            link.focus();
+        });
+
+        link.addEventListener('keydown', function (event) {
+            let nextIndex = null;
+
+            if (event.key === 'ArrowRight') {
+                nextIndex = (index + 1) % tabLinks.length;
+            } else if (event.key === 'ArrowLeft') {
+                nextIndex = (index - 1 + tabLinks.length) % tabLinks.length;
+            } else if (event.key === 'Home') {
+                nextIndex = 0;
+            } else if (event.key === 'End') {
+                nextIndex = tabLinks.length - 1;
+            }
+
+            if (nextIndex === null) {
+                return;
+            }
+
+            event.preventDefault();
+            const nextLink = tabLinks[nextIndex];
+            activateTab(nextLink.getAttribute('data-target'), true);
+            nextLink.focus();
         });
     });
 
     // Honor URL hash on first load if user opens a specific tab directly.
     const initialHash = window.location.hash.replace('#', '');
-    if (initialHash && document.getElementById(initialHash)) {
+    if (findTab(initialHash)) {
         activateTab(initialHash, false);
+    } else {
+        activateTab(tabLinks[0].getAttribute('data-target'), false);
     }
 
     // Guard charts so a CDN/load issue won't break tab interactions.

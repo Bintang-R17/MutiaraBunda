@@ -11,7 +11,7 @@
     <div class="card-header">
         <h3 class="card-title">Form Edit Site Setting</h3>
         <div class="card-tools">
-            <a href="{{ route('management.site-settings.index') }}" class="btn btn-secondary btn-sm">
+            <a href="{{ route('management.site-settings.index') }}" class="btn btn-theme-outline btn-sm">
                 <i class="fas fa-arrow-left"></i> Kembali
             </a>
         </div>
@@ -66,7 +66,7 @@
                             <div class="form-group">
                                 <label>Logo Saat Ini</label>
                                 <div>
-                                    <img src="{{ asset($siteSetting->logo_path) }}" alt="Current Logo" class="img-thumbnail" style="max-width: 200px;">
+                                    <img src="{{ \App\Support\Media::url($siteSetting->logo_path) }}" alt="Current Logo" class="img-thumbnail" style="max-width: 200px;">
                                     <p class="text-muted mt-2"><small>Upload file baru untuk mengganti logo</small></p>
                                 </div>
                             </div>
@@ -94,7 +94,7 @@
                             <div class="form-group">
                                 <label>Favicon Saat Ini</label>
                                 <div>
-                                    <img src="{{ asset($siteSetting->favicon_path) }}" alt="Current Favicon" class="img-thumbnail" style="max-width: 64px;">
+                                    <img src="{{ \App\Support\Media::url($siteSetting->favicon_path) }}" alt="Current Favicon" class="img-thumbnail" style="max-width: 64px;">
                                     <p class="text-muted mt-2"><small>Upload file baru untuk mengganti favicon</small></p>
                                 </div>
                             </div>
@@ -116,6 +116,13 @@
                                 @enderror
                                 <div id="faviconPreview" class="mt-2"></div>
                             </div>
+
+                            @include('Admin.marketing._shared.image-field', [
+                                'name' => 'building_photo',
+                                'label' => 'Foto gedung / tampak depan',
+                                'path' => $siteSetting->building_photo,
+                                'help' => 'Tampil di bagian "Kontak" landing page agar pengunjung mudah mengenali lokasi. JPG/PNG/WebP maks. 4 MB.',
+                            ])
                         </div>
                     </div>
 
@@ -346,10 +353,10 @@
         </div>
 
         <div class="card-footer">
-            <button type="submit" class="btn btn-primary">
+            <button type="submit" class="btn btn-theme-primary">
                 <i class="fas fa-save"></i> Update
             </button>
-            <a href="{{ route('management.site-settings.index') }}" class="btn btn-secondary">
+            <a href="{{ route('management.site-settings.index') }}" class="btn btn-theme-outline">
                 <i class="fas fa-times"></i> Batal
             </a>
         </div>

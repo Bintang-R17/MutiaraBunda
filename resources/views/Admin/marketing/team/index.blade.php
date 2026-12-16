@@ -5,7 +5,7 @@
 @section('content_header')
     <div class="d-flex justify-content-between align-items-center">
         <h1 class="m-0">Tim Bidan</h1>
-        <a href="{{ route('management.marketing.team.create') }}" class="btn btn-primary">
+        <a href="{{ route('management.marketing.team.create') }}" class="btn btn-theme-primary">
             <i class="fas fa-plus"></i> Tambah Tim Bidan
         </a>
     </div>
@@ -47,7 +47,7 @@
                             <td>{{ $loop->iteration }}</td>
                             <td>
                                 @if($team->photo)
-                                    <img src="{{ asset('storage/' . $team->photo) }}" 
+                                    <img src="{{ \App\Support\Media::url($team->photo) }}" 
                                          alt="{{ $team->name }}" 
                                          class="img-thumbnail"
                                          style="width: 50px; height: 50px; object-fit: cover;">
@@ -72,20 +72,20 @@
                             <td>
                                 <div class="btn-group">
                                     <a href="{{ route('management.marketing.team.show', $team) }}" 
-                                       class="btn btn-sm btn-info" title="Detail">
+                                       class="btn btn-sm btn-flat btn-flat-blue" title="Detail">
                                         <i class="fas fa-eye"></i>
                                     </a>
                                     <a href="{{ route('management.marketing.team.edit', $team) }}" 
-                                       class="btn btn-sm btn-warning" title="Edit">
+                                       class="btn btn-sm btn-flat btn-flat-amber" title="Edit">
                                         <i class="fas fa-edit"></i>
                                     </a>
                                     <form action="{{ route('management.marketing.team.destroy', $team) }}" 
                                           method="POST" 
-                                          onsubmit="return confirm('Yakin ingin menghapus data ini?')"
+                                          data-confirm="Yakin ingin menghapus data ini?" data-loading
                                           class="d-inline">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-danger" title="Hapus">
+                                        <button type="submit" class="btn btn-sm btn-flat btn-flat-danger" title="Hapus">
                                             <i class="fas fa-trash"></i>
                                         </button>
                                     </form>
@@ -98,7 +98,7 @@
                                 <div class="py-3">
                                     <i class="fas fa-users fa-3x text-muted mb-3"></i>
                                     <p class="text-muted">Belum ada data tim bidan.</p>
-                                    <a href="{{ route('management.marketing.team.create') }}" class="btn btn-primary">
+                                    <a href="{{ route('management.marketing.team.create') }}" class="btn btn-theme-primary">
                                         <i class="fas fa-plus"></i> Tambah Tim Bidan
                                     </a>
                                 </div>

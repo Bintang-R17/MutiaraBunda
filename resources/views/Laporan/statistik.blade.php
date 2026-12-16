@@ -50,10 +50,10 @@
                         <button type="submit" class="btn btn-theme-primary">
                             <i class="fas fa-search"></i> Tampilkan
                         </button>
-                        <button type="button" class="btn btn-success" onclick="window.print()">
+                        <button type="button" class="btn btn-theme-outline" onclick="window.print()">
                             <i class="fas fa-print"></i> Print
                         </button>
-                        <a href="{{ route('administrasi.laporan.index') }}" class="btn btn-outline-secondary">
+                        <a href="{{ route('administrasi.laporan.index') }}" class="btn btn-theme-outline">
                             <i class="fas fa-arrow-left"></i> Kembali
                         </a>
                     </div>
@@ -256,8 +256,8 @@
                 datasets: [{
                     data: [@foreach($jenisKunjungan as $item) {{ $item->jumlah }}, @endforeach],
                     backgroundColor: [
-                        '#007bff', '#28a745', '#ffc107', '#dc3545', '#17a2b8',
-                        '#6c757d', '#fd7e14', '#20c997', '#6610f2', '#e83e8c'
+                        '#147d73', '#ff8a1c', '#0f665e', '#4b5563', '#d9f2ee',
+                        '#9fd6cf', '#e5e7eb', '#0d5f57', '#f4f6f9', '#6b7280'
                     ]
                 }]
             },

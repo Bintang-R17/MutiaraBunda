@@ -13,6 +13,7 @@ class Facility extends Model
         'icon',
         'title',
         'description',
+        'image',
         'display_order',
         'is_active',
     ];

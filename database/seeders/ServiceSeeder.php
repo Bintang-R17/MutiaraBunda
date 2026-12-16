@@ -14,45 +14,48 @@ class ServiceSeeder extends Seeder
     {
         $services = [
             [
-                'icon' => 'bi bi-heart-pulse-fill',
-                'title' => 'Pemeriksaan Umum',
-                'description' => 'Layanan pemeriksaan kesehatan umum untuk semua anggota keluarga dengan bidan berpengalaman.',
+                'icon' => 'heart-pulse',
+                'title' => 'Pemeriksaan Kehamilan',
+                'description' => 'Pantau tumbuh kembang janin dan kesehatan ibu melalui pemeriksaan rutin, edukasi, dan diskusi yang tenang bersama bidan kami.',
                 'display_order' => 1,
             ],
             [
-                'icon' => 'bi bi-people-fill',
-                'title' => 'Kesehatan Anak',
-                'description' => 'Pelayanan kesehatan khusus untuk anak dengan tenaga medis yang ramah dan profesional.',
+                'icon' => 'baby',
+                'title' => 'Persalinan & Pemulihan',
+                'description' => 'Pendampingan persalinan yang aman disusul perawatan pasca melahirkan untuk ibu dan bayi di ruang yang nyaman.',
                 'display_order' => 2,
             ],
             [
-                'icon' => 'bi bi-heart-fill',
-                'title' => 'Kebidanan & Kandungan',
-                'description' => 'Layanan kesehatan ibu dan anak, termasuk pemeriksaan kehamilan dan persalinan.',
+                'icon' => 'shield-check',
+                'title' => 'Imunisasi Anak',
+                'description' => 'Jadwal imunisasi dan tumbuh kembang anak dipantau sesuai usia, dengan penjelasan orang tua tanpa terburu-buru.',
                 'display_order' => 3,
             ],
             [
-                'icon' => 'bi bi-capsule',
-                'title' => 'Apotek',
-                'description' => 'Apotek lengkap dengan obat-obatan berkualitas dan pelayanan farmasi profesional.',
+                'icon' => 'clipboard-document-check',
+                'title' => 'Kesehatan Umum',
+                'description' => 'Konsultasi keluhan sehari-hari, pemeriksaan tanda vital, dan rujukan bila diperlukan.',
                 'display_order' => 4,
             ],
             [
-                'icon' => 'bi bi-activity',
-                'title' => 'Laboratorium',
-                'description' => 'Fasilitas laboratorium modern untuk berbagai jenis pemeriksaan dan tes kesehatan.',
+                'icon' => 'sparkles',
+                'title' => 'Keluarga Berencana',
+                'description' => 'Pilihan kontrasepsi yang dijelaskan jelas, disesuaikan dengan kebutuhan dan rencana keluarga Anda.',
                 'display_order' => 5,
             ],
             [
-                'icon' => 'bi bi-calendar-check',
-                'title' => 'Pelayanan 24 Jam',
-                'description' => 'Layanan kesehatan 24 jam untuk kebutuhan medis darurat Anda dan keluarga.',
+                'icon' => 'clipboard-document-check',
+                'title' => 'Laboratorium & Apotek',
+                'description' => 'Pemeriksaan penunjang dan obat dalam satu tempat agar perawatan tetap sederhana dan berkesinambungan.',
                 'display_order' => 6,
             ],
         ];
 
         foreach ($services as $service) {
-            Service::create(array_merge($service, ['is_active' => true]));
+            Service::updateOrCreate(
+                ['title' => $service['title']],
+                array_merge($service, ['is_active' => true])
+            );
         }
     }
 }

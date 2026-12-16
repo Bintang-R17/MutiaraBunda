@@ -27,7 +27,7 @@
                     <td>{{ $u->username }}</td>
                     <td>{{ $u->role }}</td>
                     <td>
-                        <a href="{{ route('management.users.edit', $u->id) }}" class="btn btn-sm btn-primary">Ubah Role</a>
+                        <a href="{{ route('management.users.edit', $u->id) }}" class="btn btn-sm btn-theme-primary">Ubah Role</a>
                     </td>
                 </tr>
             @endforeach

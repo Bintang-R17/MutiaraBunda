@@ -36,6 +36,10 @@ class DatabaseSeeder extends Seeder
             TeamSeeder::class,
             ContactSectionSeeder::class,
             TestimonialSeeder::class,
+            TreatmentSeeder::class,
+            FaqSeeder::class,
+            GalleryPostSeeder::class,
+            DoctorVisitSeeder::class,
         ]);
     }
 }

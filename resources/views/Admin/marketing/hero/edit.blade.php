@@ -13,7 +13,7 @@
             <div class="card-header">
                 <h3 class="card-title">Form Edit Hero Section</h3>
                 <div class="card-tools">
-                    <a href="{{ route('management.hero.index') }}" class="btn btn-sm btn-secondary">
+                    <a href="{{ route('management.hero.index') }}" class="btn btn-sm btn-theme-outline">
                         <i class="fas fa-arrow-left"></i> Kembali
                     </a>
                 </div>
@@ -149,7 +149,7 @@
                                 <label for="hero_image">Gambar Hero</label>
                                 @if($hero->hero_image)
                                     <div class="mb-2">
-                                        <img src="{{ asset('storage/' . $hero->hero_image) }}" alt="Current Hero" class="img-thumbnail" style="max-width: 200px;">
+                                        <img src="{{ \App\Support\Media::url($hero->hero_image) }}" alt="Current Hero" class="img-thumbnail" style="max-width: 200px;">
                                     </div>
                                 @endif
                                 <div class="custom-file">
@@ -173,10 +173,10 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-theme-primary">
                         <i class="fas fa-save"></i> Update
                     </button>
-                    <a href="{{ route('management.hero.index') }}" class="btn btn-secondary">
+                    <a href="{{ route('management.hero.index') }}" class="btn btn-theme-outline">
                         <i class="fas fa-times"></i> Batal
                     </a>
                 </div>

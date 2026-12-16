@@ -8,7 +8,7 @@
         <h1 class="h3 mb-1 text-gray-900 font-weight-bold">Detail Bayi</h1>
         <p class="text-muted mb-0 small">Informasi lengkap data bayi</p>
     </div>
-    <a href="{{ route('administrasi.bayi.index') }}" class="btn btn-outline-secondary btn-sm">
+    <a href="{{ route('administrasi.bayi.index') }}" class="btn btn-theme-outline btn-sm">
         <i class="fas fa-arrow-left"></i> Kembali
     </a>
 </div>
@@ -38,11 +38,7 @@
                     <tr>
                         <th>Jenis Kelamin</th>
                         <td>
-                            @if($baby->jenis_kelamin === 'L')
-                                <span class="badge badge-info">Laki-laki</span>
-                            @else
-                                <span class="badge badge-pink">Perempuan</span>
-                            @endif
+                            <span class="badge badge-theme-soft">{{ $baby->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}</span>
                         </td>
                     </tr>
                     <tr>
@@ -110,7 +106,7 @@
                         <small class="text-muted">Total Kunjungan</small>
                         <h3>{{ $baby->immunizationRegistrations->count() }} Kali</h3>
                     </div>
-                    <a href="{{ route('administrasi.imunisasi.index') }}?baby_id={{ $baby->id }}" class="btn btn-sm btn-success btn-block">
+                    <a href="{{ route('administrasi.imunisasi.index') }}?baby_id={{ $baby->id }}" class="btn btn-theme-primary btn-sm btn-block" data-loading-link>
                         <i class="fas fa-list"></i> Lihat Riwayat
                     </a>
                 @else
@@ -127,11 +123,3 @@
 </div>
 
 @stop
-
-@push('css')
-<style>
-    .text-gray-900 { color: var(--mb-gray-900, #111827) !important; }
-    .font-weight-bold { font-weight: 700; }
-    .badge-pink { background-color: #ec4899; color: white; }
-</style>
-@endpush

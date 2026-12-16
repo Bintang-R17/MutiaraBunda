@@ -14,65 +14,68 @@ class FacilitySeeder extends Seeder
     {
         $facilities = [
             [
-                'icon' => 'bi-tv',
-                'title' => 'Ruang Tunggu Nyaman',
-                'description' => 'Area tunggu yang luas dan nyaman dengan AC',
+                'icon' => 'sparkles',
+                'title' => 'Ruang Tunggu yang Tenang',
+                'description' => 'Tempat duduk yang lapang, cahaya lembut, dan bacaan anak agar menunggu terasa lebih ringan.',
                 'display_order' => 1,
                 'is_active' => true,
             ],
             [
-                'icon' => 'bi-shield-plus',
-                'title' => 'Unit Gawat Darurat',
-                'description' => 'Siap siaga 24 jam untuk kondisi darurat',
+                'icon' => 'shield-check',
+                'title' => 'Ruang Pemeriksaan Privat',
+                'description' => 'Setiap konsultasi dilakukan dalam ruang tersendiri untuk menjaga kenyamanan dan kerahasiaan.',
                 'display_order' => 2,
                 'is_active' => true,
             ],
             [
-                'icon' => 'bi-capsule',
-                'title' => 'Apotek',
-                'description' => 'Obat-obatan lengkap dan konsultasi farmasi',
+                'icon' => 'baby',
+                'title' => 'Ruang Persalinan',
+                'description' => 'Area persalinan yang bersih dan hangat, didukung peralatan dasar untuk pendampingan ibu dan bayi.',
                 'display_order' => 3,
                 'is_active' => true,
             ],
             [
-                'icon' => 'bi-clipboard2-pulse',
-                'title' => 'Radiologi',
-                'description' => 'Peralatan X-Ray dan USG modern',
+                'icon' => 'sparkles',
+                'title' => 'Apotek Internal',
+                'description' => 'Obat dan vitamin yang diresepkan dapat diambil langsung setelah pemeriksaan.',
                 'display_order' => 4,
                 'is_active' => true,
             ],
             [
-                'icon' => 'fas fa-mosque',
-                'title' => 'Mushola',
-                'description' => 'Tempat Sholat yang nyaman',
+                'icon' => 'clipboard-document-check',
+                'title' => 'Laboratorium',
+                'description' => 'Pemeriksaan penunjang rutin tersedia di lokasi untuk hasil yang lebih cepat dan mudah dipantau.',
                 'display_order' => 5,
                 'is_active' => true,
             ],
             [
-                'icon' => 'bi-wifi',
-                'title' => 'Free Wi-Fi',
-                'description' => 'Koneksi internet cepat di seluruh area',
+                'icon' => 'sparkles',
+                'title' => 'Mushola',
+                'description' => 'Ruang kecil untuk beristirahat dan berdoa, tersedia bagi keluarga yang membutuhkan.',
                 'display_order' => 6,
                 'is_active' => true,
             ],
             [
-                'icon' => 'bi-p-circle',
-                'title' => 'Area Parkir Luas',
-                'description' => 'Parkir aman dan nyaman untuk pasien',
+                'icon' => 'sparkles',
+                'title' => 'Koneksi & Area Kerja',
+                'description' => 'Wi-Fi dan sudut kerja sederhana membuat waktu tunggu tetap produktif.',
                 'display_order' => 7,
                 'is_active' => true,
             ],
             [
-                'icon' => 'bi-geo-alt',
-                'title' => 'Lokasi Strategis',
-                'description' => 'Lokasi yang dapat mudah ditemukan',
+                'icon' => 'map-pin',
+                'title' => 'Area Parkir',
+                'description' => 'Akses parkir yang mudah dijangkau, dekat dengan pintu masuk utama klinik.',
                 'display_order' => 8,
                 'is_active' => true,
             ],
         ];
 
         foreach ($facilities as $facility) {
-            Facility::create($facility);
+            Facility::updateOrCreate(
+                ['title' => $facility['title']],
+                $facility
+            );
         }
     }
 }

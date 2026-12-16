@@ -13,7 +13,7 @@
             <div class="card-header">
                 <h3 class="card-title">Form Tambah Kontak</h3>
                 <div class="card-tools">
-                    <a href="{{ route('management.contact.index') }}" class="btn btn-sm btn-secondary">
+                    <a href="{{ route('management.contact.index') }}" class="btn btn-sm btn-theme-outline">
                         <i class="fas fa-arrow-left"></i> Kembali
                     </a>
                 </div>
@@ -168,10 +168,10 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-theme-primary">
                         <i class="fas fa-save"></i> Simpan
                     </button>
-                    <a href="{{ route('management.contact.index') }}" class="btn btn-secondary">
+                    <a href="{{ route('management.contact.index') }}" class="btn btn-theme-outline">
                         <i class="fas fa-times"></i> Batal
                     </a>
                 </div>

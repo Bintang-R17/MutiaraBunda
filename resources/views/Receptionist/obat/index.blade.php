@@ -29,11 +29,11 @@
                            placeholder="Cari obat..." 
                            value="{{ request('search') }}">
                     <div class="input-group-append">
-                        <button type="submit" class="btn btn-outline-secondary">
+                        <button type="submit" class="btn btn-theme-outline" aria-label="Cari obat">
                             <x-heroicon name="magnifying-glass" class="w-4 h-4 inline-block" />
                         </button>
                         @if(request('search'))
-                            <a href="{{ route('administrasi.obat.index') }}" class="btn btn-outline-secondary">
+                            <a href="{{ route('administrasi.obat.index') }}" class="btn btn-theme-outline" aria-label="Reset pencarian obat" data-loading-link>
                                 <x-heroicon name="x-mark" class="w-4 h-4 inline-block" />
                             </a>
                         @endif
@@ -64,9 +64,9 @@
                                         <div class="d-flex justify-content-center align-items-center" style="gap: 0.35rem;">
                                             <!-- Edit: Amber Tonal Button -->
                                             <a href="{{ route('administrasi.obat.edit', $o->id) }}" 
-                                               class="btn btn-sm border-0 d-flex align-items-center justify-content-center"
-                                               style="background-color: rgba(245, 158, 11, 0.12); color: #d97706; width: 32px; height: 32px; padding: 0;"
+                                               class="btn btn-icon-amber btn-sm"
                                                data-toggle="tooltip"
+                                               aria-label="Ubah obat {{ $o->nama }}"
                                                title="Edit">
                                                 <x-heroicon name="pencil" class="w-4 h-4" />
                                             </a>
@@ -75,13 +75,13 @@
                                             <form action="{{ route('administrasi.obat.destroy', $o->id) }}" 
                                                   method="POST" 
                                                   class="m-0 p-0"
-                                                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus obat ini?');">
+                                                  data-confirm="Apakah Anda yakin ingin menghapus obat ini?" data-loading>
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" 
-                                                        class="btn btn-sm border-0 d-flex align-items-center justify-content-center shadow-none"
-                                                        style="background-color: rgba(239, 68, 68, 0.12); color: #ef4444; width: 32px; height: 32px; padding: 0;"
+                                                        class="btn btn-icon-danger btn-sm"
                                                         data-toggle="tooltip"
+                                                        aria-label="Hapus obat {{ $o->nama }}"
                                                         title="Hapus">
                                                     <x-heroicon name="trash" class="w-4 h-4" />
                                                 </button>
@@ -142,10 +142,6 @@
     
     /* Table */
     .table-hover tbody tr:hover { background-color: var(--mb-gray-50, #f9fafb); }
-    
-    /* Button Outline Danger */
-    .btn-outline-danger { color: var(--mb-danger, #ef4444); border-color: var(--mb-danger, #ef4444); }
-    .btn-outline-danger:hover { background-color: var(--mb-danger, #ef4444); color: white; }
 </style>
 @endpush
 
